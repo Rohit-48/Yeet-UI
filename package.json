@@ -9,7 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "gsap": "^3.15.1"
+    "gsap": "^3.15.1",
+    "posthog-js": "^1.456.2"
   },
   "devDependencies": {
     "vite": "^8.3.8"

@@ -8,6 +8,7 @@
    ============================================ */
 import gsap from "gsap";
 import { sound } from "./sound.js";
+import { capture, logInfo } from "./posthog.js";
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -301,7 +302,10 @@ export function kbdTest(el) {
       stats();
       el.classList.add("is-done");
       sound.play("chaching");
-      el.dispatchEvent(new CustomEvent("kbd:result", { detail: { wpm: parseInt(wpmEl.textContent, 10), accuracy: parseInt(accEl.textContent, 10), seconds: parseFloat(timeEl.textContent) } }));
+      const result = { wpm: parseInt(wpmEl.textContent, 10), accuracy: parseInt(accEl.textContent, 10), seconds: parseFloat(timeEl.textContent) };
+      el.dispatchEvent(new CustomEvent("kbd:result", { detail: result }));
+      capture("typing_test_completed", result);
+      logInfo("typing test completed", result);
     } else stats();
   });
   el.querySelector("[data-restart]").addEventListener("click", () => { reset(); k.clear(); });

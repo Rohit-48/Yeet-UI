@@ -11,6 +11,7 @@
    Any [data-search-open] element opens it.
    ============================================ */
 import gsap from "gsap";
+import { capture } from "./posthog.js";
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -221,6 +222,7 @@ export function createSearch({
       return;
     }
     record(input.value.trim() || r.item.title);
+    capture("search_result_selected", { result_group: r.item.group || "Results" });
     gsap.fromTo(r.el, { scale: 0.96 }, { scale: 1, duration: 0.2 });
     close(() => (onSelect ? onSelect(r.item) : r.item.href && (location.hash = r.item.href)));
   }
