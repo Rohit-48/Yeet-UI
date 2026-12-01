@@ -18,6 +18,7 @@ import { Draggable } from "gsap/Draggable";
 import { InertiaPlugin } from "gsap/InertiaPlugin";
 import { yeet } from "./components.js";
 import { components, colors } from "./registry.js";
+import "./posthog.js";
 
 gsap.registerPlugin(ScrollTrigger, Flip, Draggable, InertiaPlugin);
 
