@@ -18,7 +18,7 @@ import { Draggable } from "gsap/Draggable";
 import { InertiaPlugin } from "gsap/InertiaPlugin";
 import { yeet } from "./components.js";
 import { components, colors } from "./registry.js";
-import "./posthog.js";
+import { track } from "./analytics.js";
 
 gsap.registerPlugin(ScrollTrigger, Flip, Draggable, InertiaPlugin);
 
@@ -248,6 +248,7 @@ function search() {
     groupOrder: ["Pages", "Components", "Props & classes", "Tokens", "Usage"],
     storageKey: "yeet-ui:searches",
     onSelect: (item) => {
+      track("search_result_selected", { result_group: item.group || "Results" });
       const u = new URL(item.href, location.href);
       if (norm(u.pathname) !== norm(location.pathname)) return go(u.href);
       if (!u.hash) return window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });

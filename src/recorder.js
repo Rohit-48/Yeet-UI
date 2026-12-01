@@ -6,7 +6,6 @@
    signal and plays a little synth tape loop instead.
    ============================================ */
 import { sound, audioContext } from "./sound.js";
-import { capture, logInfo } from "./posthog.js";
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const DEMO_LEN = 9.6;
@@ -200,9 +199,6 @@ export function recorder(el) {
     const rec = mediaRec;
     if (clip?.url) URL.revokeObjectURL(clip.url);
     clip = { duration: len, url: null, blob: null, demo: !rec };
-    const logAttributes = { duration_seconds: Math.round(len * 10) / 10, recording_source: rec ? "microphone" : "demo" };
-    capture("recording_saved", logAttributes);
-    logInfo("recording saved", logAttributes);
     if (rec && rec.state !== "inactive") {
       const thisClip = clip;
       rec.onstop = () => {

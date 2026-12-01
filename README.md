@@ -220,6 +220,15 @@ yeet-ui/
 
 It then shows up in the Components grid, the Docs page and sidebar, and ⌘K search.
 
+## Analytics (showcase site only)
+
+The showcase site can send product analytics to [PostHog](https://posthog.com). The library files never include tracking: `src/analytics.js` is part of the site and only listens to the events the components already fire.
+
+- **Off by default.** Copy `.env.example` to `.env` and set `VITE_POSTHOG_KEY` and `VITE_POSTHOG_HOST` to turn it on.
+- **Lazy-loaded.** `posthog-js` loads after the page goes idle, and only when the keys are set.
+- **Stores nothing in the browser** by default. For unique-visitor counts without cookies, enable *Cookieless tracking* in your PostHog project settings, then set `VITE_POSTHOG_COOKIELESS=true`.
+- **Events:** `search_result_selected`, `typing_test_completed`, `recording_saved` (real mic recordings only), `demo_checkout_completed`, plus pageviews and unhandled errors. No typed text, audio or product names are sent.
+
 ## Accessibility
 
 - Native inputs sit under the custom toggles and checkboxes, and all interactive parts are real `<button>`s.

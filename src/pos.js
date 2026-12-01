@@ -7,7 +7,6 @@
    ============================================ */
 import gsap from "gsap";
 import { sound } from "./sound.js";
-import { capture, logInfo } from "./posthog.js";
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const wait = (ms) => new Promise((r) => setTimeout(r, reduced() ? Math.min(ms, 120) : ms));
@@ -411,9 +410,6 @@ export function pos(el, opts = {}) {
     changed();
     status("THANK U ♡");
     emit("printed", { receipt: r });
-    const logAttributes = { item_count: count, total_amount: r.total, currency: cfg.currency, has_tip: Boolean(tipRate) };
-    capture("demo_checkout_completed", logAttributes);
-    logInfo("demo checkout completed", logAttributes);
     if (cfg.autoTear > 0 && cfg.tray) tearTimer = setTimeout(() => tear(), cfg.autoTear * 1000);
     return r;
   }
