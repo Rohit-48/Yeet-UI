@@ -2,7 +2,9 @@
 
 **Loud, GSAP-animated UI components for plain HTML. Copy, paste, ship. ⚡**
 
-![yeet/ui hero](public/hero-bg.jpg)
+[![yeet/ui in action: keyboard, typing test, receipt machine, folder box and widgets](media/preview.gif)](media/yeet-ui-headliners.mp4)
+
+▶ **[Watch the full demo with sound](media/yeet-ui-headliners.mp4)** (57 s): every click, thock and printer buzz is synthesized live by the library.
 
 yeet/ui is our in-house component library: loud colors, chunky ink borders, hard offset shadows and smooth [GSAP](https://gsap.com) motion. It's plain HTML classes plus one `yeet.init()` call, so it drops into plain HTML, React, Vue, Astro, or anything else that renders HTML.
 
