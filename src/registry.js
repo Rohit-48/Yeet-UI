@@ -1251,6 +1251,39 @@ cal.el.addEventListener("cal:sticker", (e) => console.log(e.detail)); // { month
     ],
   },
   {
+    id: "pdf-viewer", name: "PDF Viewer", emoji: "📄", category: "Widgets", tile: "wide", color: "pink",
+    desc: "Read real PDFs right in the page. Pages sit on a dotted desk with chunky shadows, a thumbnail rail tracks where you are, and zoom, fit, download and fullscreen are one tap away. Drop any PDF on it to open your own file. Scroll through, or use flip mode for one page at a time with a page-turn. pdf.js is only downloaded when a viewer actually opens a file.",
+    mini: `<div class="y-pdf-mini" aria-hidden="true"><div class="y-pdf-mini__bar"><i></i><b>zine.pdf</b><span>‹ 2 / 5 ›</span></div><div class="y-pdf-mini__body"><div class="y-pdf-mini__rail"><i class="on"></i><i></i><i></i></div><div class="y-pdf-mini__page"><b>yeet/ui</b><i></i><i></i><i class="s"></i></div></div></div>`,
+    groups: [
+      { label: "Scroll", hint: "scroll through · ▤ thumbnails · − fit + zoom · 📂 or drop your own PDF · ← → / + − / 0 on the keyboard", layout: "block", html: `
+<div class="y-pdf" data-pdf="/samples/yeet-zine.pdf"></div>` },
+      { label: "Flip mode", hint: "one page at a time with a page-turn · fits the whole page", layout: "block", html: `
+<div class="y-pdf" data-pdf="/samples/yeet-zine.pdf" data-mode="flip" data-thumbs="false" style="height:560px;--accent:var(--y-pink)"></div>` },
+      { label: "Empty · drop zone", hint: "no data-pdf yet: drop a file or pick one", layout: "block", html: `
+<div class="y-pdf" data-thumbs="false" style="height:340px"></div>` },
+    ],
+    extraCode: [{ lang: "js", label: "control it from JS", src: `
+const viewer = yeet.pdf(document.querySelector("#doc"), { mode: "scroll" });
+await viewer.load("/files/report.pdf");   // a URL, or bytes (Uint8Array)
+viewer.go(3); viewer.next(); viewer.prev();
+viewer.zoom(1.5); viewer.fit();           // zoom 0.25 – 4
+viewer.open(fileFromAnInput);             // a File from <input type=file>
+viewer.download(); viewer.fullscreen();
+
+document.querySelector("#doc").addEventListener("pdf:page", (e) => console.log(e.detail.page));
+document.querySelector("#doc").addEventListener("pdf:load", (e) => console.log(e.detail)); // { pages, title }` }],
+    api: [
+      ["[data-pdf=\"/file.pdf\"]", "attribute", "Root (.y-pdf) plus the file to open. Leave data-pdf off for an empty drop zone. The file must be same-origin or served with CORS."],
+      ["data-mode", "attribute", "scroll (default, continuous pages) · flip (one page at a time with a page-turn)."],
+      ["data-thumbs=\"false\"", "attribute", "Start with the thumbnail rail closed (▤ toggles it)."],
+      ["data-page / data-zoom", "attribute", "Open on this page / at this zoom (1 = 100%). Without data-zoom it fits the width."],
+      ["height · --accent · --desk", "css var", "Viewer height (default 640px), the highlight color, and the desk behind the pages."],
+      ["Keyboard", "attribute", "← → and PgUp / PgDn change page, + / − zoom, 0 fits, Home / End jump. Ctrl/⌘ + wheel zooms."],
+      ["pdf:load / page / zoom / error", "event", "detail has { pages, title } · { page } · { zoom } · { error }."],
+      ["yeet.pdf(el, opts)", "js", "opts: { src, mode, thumbs, page, zoom }. Returns { load, open, go, next, prev, zoom, fit, thumbs, download, fullscreen, destroy, page, pages, scale }."],
+    ],
+  },
+  {
     id: "date-picker", name: "Date Picker", emoji: "📅", category: "Forms", color: "pink",
     desc: "Click the field and a bouncy month pops out. Pick one date or a range with a live hover preview, jump with presets, block past days or weekends, and drive it all from the keyboard. Works with plain forms through a hidden ISO value.",
     mini: `<div class="y-dp__cal" style="padding:.5rem;width:190px;box-shadow:4px 4px 0 var(--y-ink)"><div class="y-dp__head" style="margin:0 0 .3rem"><b class="y-dp__title" style="font-size:.85rem">December</b><span>📅</span></div><div class="y-dp__grid">${Array.from({ length: 14 }, (_, i) => `<span class="y-dp__day" ${i === 9 ? 'aria-selected="true"' : ""} style="font-size:.65rem">${i + 7}</span>`).join("")}</div></div>`,

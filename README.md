@@ -10,7 +10,7 @@ yeet/ui is our in-house component library: loud colors, chunky ink borders, hard
 
 This repo contains the library and a five-page showcase site with live demos, copy-paste code, API tables, design tokens, a theme remixer and ⌘K search.
 
-- **31 components**, from buttons and modals to a date picker, chat messages, a prompt input, a working tape recorder, a POS receipt machine, a mechanical keyboard and a scrapbook calendar
+- **32 components**, from buttons and modals to a PDF viewer, a date picker, chat messages, a prompt input, a working tape recorder, a POS receipt machine, a mechanical keyboard and a scrapbook calendar
 - **3 site templates** built only from yeet/ui parts: an AI chat app, a portfolio and a travel site
 - **No build step required**: CSS classes, `data-*` attributes and one init call
 - **Sounds built in**: every click, beep and printer buzz is synthesized with the Web Audio API, so there are no audio files to ship
@@ -64,6 +64,7 @@ The core is two stylesheets and one script. The rest is optional, so copy it onl
 | `src/kbd.js` + `src/styles/kbd.css` | mechanical keyboard + typing test | Keyboard |
 | `src/calendar.js` + `src/styles/calendar.css` | scrapbook planner calendar | Scrapbook Calendar |
 | `src/kit.js` + `src/styles/kit.css` | button/card/toggle/tab/navbar extras, spinner, field, date picker, dialog, message, prompt input | Date Picker, Dialog, Field, Message, Prompt Input, Spinner |
+| `src/pdf.js` + `src/styles/pdf.css` | PDF viewer (pdf.js, loaded lazily; `npm i pdfjs-dist`) | PDF Viewer |
 
 > `components.js` imports the optional modules. If you leave a module out, remove its `import` line and its `init()` call too.
 
@@ -110,7 +111,7 @@ The docs page has copy-paste HTML and a full API table for every component.
 | **Navigation** | 📑 Tabs · 🔍 Search (⌘K) · 🧭 Navbar |
 | **Overlays** | 🪟 Modal · 💬 Dialog · 💬 Tooltip |
 | **Feedback** | 🍞 Toast · ⏳ Progress · 🌀 Spinner |
-| **Widgets** | 🕰️ Clocks · ⛅ Weather · 🧩 Widget Board · 📼 Field Recorder · 🧾 Receipt Machine · ⌨️ Keyboard · 🗓️ Scrapbook Calendar |
+| **Widgets** | 🕰️ Clocks · ⛅ Weather · 🧩 Widget Board · 📼 Field Recorder · 🧾 Receipt Machine · ⌨️ Keyboard · 🗓️ Scrapbook Calendar · 📄 PDF Viewer |
 
 Buttons, cards, toggles, tabs and navbars also come in extra flavors: outline, soft, 3D, shine and gradient buttons; product, profile, stat and flip cards; emoji, day/night and springy toggles; underline, folder and vertical tabs; and a brutal top bar, a magnifying dock, a mobile tab bar and a sidebar. These live in `src/kit.js` + `src/styles/kit.css`.
 

@@ -3,6 +3,7 @@ import "../styles/tokens.css";
 import "../styles/components.css";
 import "../styles/widgets.css";
 import "../styles/calendar.css";
+import "../styles/pdf.css";
 import "../styles/kit.css";
 import "./templates.css";
 import gsap from "gsap";
