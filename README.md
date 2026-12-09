@@ -10,7 +10,8 @@ yeet/ui is our in-house component library: loud colors, chunky ink borders, hard
 
 This repo contains the library and a five-page showcase site with live demos, copy-paste code, API tables, design tokens, a theme remixer and ⌘K search.
 
-- **24 components**, from buttons and modals to a working tape recorder, a POS receipt machine and a mechanical keyboard
+- **31 components**, from buttons and modals to a date picker, chat messages, a prompt input, a working tape recorder, a POS receipt machine, a mechanical keyboard and a scrapbook calendar
+- **3 site templates** built only from yeet/ui parts: an AI chat app, a portfolio and a travel site
 - **No build step required**: CSS classes, `data-*` attributes and one init call
 - **Sounds built in**: every click, beep and printer buzz is synthesized with the Web Audio API, so there are no audio files to ship
 - **Respects `prefers-reduced-motion`** everywhere
@@ -23,6 +24,7 @@ This repo contains the library and a five-page showcase site with live demos, co
 - [Use it in your project](#use-it-in-your-project)
 - [Components](#components)
 - [The headliners](#the-headliners)
+- [Templates](#templates)
 - [Theming](#theming)
 - [Project structure](#project-structure)
 - [Adding a component](#adding-a-component)
@@ -54,12 +56,14 @@ The core is two stylesheets and one script. The rest is optional, so copy it onl
 | `src/styles/tokens.css` | colors, type, radius, shadows, easings | everything |
 | `src/styles/components.css` | every core `.y-*` class | everything |
 | `src/components.js` | behaviours + `yeet.init()` | everything |
-| `src/sound.js` | synthesized sound kit | Folder Box, Recorder, Receipt Machine, Keyboard |
+| `src/sound.js` | synthesized sound kit | Folder Box, Recorder, Receipt Machine, Keyboard, Calendar |
 | `src/search.js` | ⌘K search palette | Search |
 | `src/widgets.js` + `src/styles/widgets.css` | live clocks, weather, counters | Clocks, Weather, Widget Board |
 | `src/recorder.js` + `src/styles/recorder.css` | tape recorder + blueprint sheet | Field Recorder |
 | `src/pos.js` + `src/styles/pos.css` | POS terminal, receipts, shopping bag | Receipt Machine |
 | `src/kbd.js` + `src/styles/kbd.css` | mechanical keyboard + typing test | Keyboard |
+| `src/calendar.js` + `src/styles/calendar.css` | scrapbook planner calendar | Scrapbook Calendar |
+| `src/kit.js` + `src/styles/kit.css` | button/card/toggle/tab/navbar extras, spinner, field, date picker, dialog, message, prompt input | Date Picker, Dialog, Field, Message, Prompt Input, Spinner |
 
 > `components.js` imports the optional modules. If you leave a module out, remove its `import` line and its `init()` call too.
 
@@ -101,12 +105,14 @@ The docs page has copy-paste HTML and a full API table for every component.
 | Category | Components |
 |---|---|
 | **Actions** | 🔘 Button |
-| **Forms** | ⌨️ Input · 🎚️ Toggle · ✅ Checkbox · 🎛️ Slider |
-| **Display** | 🏷️ Badge & Chip · 🃏 Card · 🪗 Accordion · 🧑‍🎤 Avatar · 🎞️ Marquee · 🗂️ Folder Box |
+| **Forms** | ⌨️ Input · 🧾 Field · 🎚️ Toggle · ✅ Checkbox · 🎛️ Slider · 📅 Date Picker · ✨ Prompt Input |
+| **Display** | 🏷️ Badge & Chip · 🃏 Card · 🪗 Accordion · 🧑‍🎤 Avatar · 🎞️ Marquee · 🗂️ Folder Box · 🗨️ Message |
 | **Navigation** | 📑 Tabs · 🔍 Search (⌘K) · 🧭 Navbar |
-| **Overlays** | 🪟 Modal · 💬 Tooltip |
-| **Feedback** | 🍞 Toast · ⏳ Progress |
-| **Widgets** | 🕰️ Clocks · ⛅ Weather · 🧩 Widget Board · 📼 Field Recorder · 🧾 Receipt Machine · ⌨️ Keyboard |
+| **Overlays** | 🪟 Modal · 💬 Dialog · 💬 Tooltip |
+| **Feedback** | 🍞 Toast · ⏳ Progress · 🌀 Spinner |
+| **Widgets** | 🕰️ Clocks · ⛅ Weather · 🧩 Widget Board · 📼 Field Recorder · 🧾 Receipt Machine · ⌨️ Keyboard · 🗓️ Scrapbook Calendar |
+
+Buttons, cards, toggles, tabs and navbars also come in extra flavors: outline, soft, 3D, shine and gradient buttons; product, profile, stat and flip cards; emoji, day/night and springy toggles; underline, folder and vertical tabs; and a brutal top bar, a magnifying dock, a mobile tab bar and a sidebar. These live in `src/kit.js` + `src/styles/kit.css`.
 
 ## The headliners
 
@@ -166,6 +172,18 @@ A storage box of folder cards with a cat whose eyes follow the cursor. Tap a fol
 ### 🕰️ Clocks · ⛅ Weather · 🧩 Widget Board
 
 Home-screen style widgets. Analog, world and digital clocks run live in any IANA time zone (`data-tz="Asia/Tokyo"`) from one shared ticker. There are weather cards, wind and sunrise cells, and counters that count up as they scroll into view. All of them scale from one variable, `--u`.
+
+## Templates
+
+Full pages built only from yeet/ui components, linked from the home page and the nav. Open one, poke everything, copy the markup.
+
+| Template | Path | Shows off |
+|---|---|---|
+| 💬 **yeet chat** (AI assistant) | `templates/chat.html` | sidebar history + search, streaming replies, prompt input with attachments, settings drawer, share sheet, confirm dialog |
+| 🧑🏾‍🎨 **Rae Okafor** (portfolio) | `templates/portfolio.html` | sticky bar, project filter, case-study drawer, folder tabs, count-up stats, testimonial messages, validated contact form with date picker, dock |
+| ✈️ **Wander** (travel) | `templates/travel.html` | search with range date picker, trip cards with likes, booking dialog with live total, scrapbook trip planner, itinerary tabs, FAQ, newsletter |
+
+Each template's JS and CSS live in `src/templates/`, and `src/templates/base.js` shows the minimal imports a real project needs.
 
 ## Theming
 

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rae Okafor ✦ portfolio template</title>
+  <meta name="description" content="A designer + developer portfolio built with yeet/ui." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body class="ex-folio">
+  <header class="pf-top">
+    <nav class="y-bar pf-bar" aria-label="Main">
+      <a class="y-bar__logo" href="#top">rae<span style="color:var(--y-pink)">✦</span>okafor</a>
+      <div class="y-bar__links"><a href="#work">Work</a><a href="#about">About</a><a href="#words">Kind words</a><a href="#contact">Contact</a></div>
+      <button class="y-btn y-btn--sm y-btn--ink" data-dialog-open="hire">Hire me</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="pf-hero ex-wrap">
+      <div class="pf-hero__text">
+        <span class="y-badge y-badge--dot" style="--bg:var(--y-mint)">available from Feb 2027</span>
+        <h1 class="pf-hero__title">I design + build <span class="ex-scribble">loud</span> websites<br />that people <span class="pf-wiggle">remember</span>.</h1>
+        <p class="ex-lead">Rae Okafor. Independent designer and front-end dev in Lisbon. Brands, launches and interactive sites for teams who'd rather be fun than forgettable.</p>
+        <div class="pf-hero__cta">
+          <a class="y-btn y-btn--lg y-btn--pink y-btn--wiggle" href="#work"><span class="y-btn__emoji">👀</span> See the work</a>
+          <button class="y-btn y-btn--lg y-btn--outline" data-dialog-open="hire">Start a project</button>
+        </div>
+      </div>
+      <div class="pf-hero__art" aria-hidden="true">
+        <div class="pf-blob"></div>
+        <div class="pf-face">🧑🏾‍🎨</div>
+        <span class="pf-sticker" style="--x:2%;--y:8%;--r:-12deg;background:var(--y-lime)">10 yrs</span>
+        <span class="pf-sticker" style="--x:66%;--y:2%;--r:10deg;background:var(--y-yellow)">GSAP nerd</span>
+        <span class="pf-sticker" style="--x:70%;--y:78%;--r:-6deg;background:var(--y-pink)">40+ launches</span>
+        <span class="pf-emoji" style="--x:8%;--y:72%">✦</span>
+        <span class="pf-emoji" style="--x:88%;--y:40%">💿</span>
+      </div>
+    </section>
+
+    <div class="y-marquee" data-marquee style="--bg:var(--y-ink);--fg:var(--y-lime)">
+      <div class="y-marquee__track">
+        <span class="y-marquee__item">Brand identity ✦</span><span class="y-marquee__item">Web design ✦</span><span class="y-marquee__item">Creative dev ✦</span><span class="y-marquee__item">Motion ✦</span><span class="y-marquee__item">Design systems ✦</span><span class="y-marquee__item">Launch sites ✦</span>
+      </div>
+    </div>
+
+    <!-- WORK -->
+    <section class="ex-sec" id="work">
+      <div class="ex-wrap">
+        <div class="pf-head" data-reveal>
+          <div><span class="ex-kicker" style="--bg:var(--y-yellow)">selected work</span><h2 class="ex-h2">Stuff I'm proud of</h2></div>
+          <div class="y-btn-group" data-btn-group id="filter" role="group" aria-label="Filter projects">
+            <button class="y-btn y-btn--sm" aria-pressed="true" value="all">All</button>
+            <button class="y-btn y-btn--sm" aria-pressed="false" value="web">Web</button>
+            <button class="y-btn y-btn--sm" aria-pressed="false" value="brand">Brand</button>
+            <button class="y-btn y-btn--sm" aria-pressed="false" value="motion">Motion</button>
+          </div>
+        </div>
+        <div class="pf-grid" id="projects">
+          <article class="y-card y-card--product pf-proj" data-tilt data-tags="web motion">
+            <div class="y-card__media" style="--media:linear-gradient(135deg,#ffe14d,#ff7a1a)">🍋<span class="y-card__price">2026</span></div>
+            <h3 class="y-card__title">Sour Club</h3>
+            <div class="y-card__meta"><span>Launch site</span><span>· +212% signups</span></div>
+            <div class="y-card__row"><span class="pf-tags"><span class="y-badge">web</span><span class="y-badge" style="--bg:var(--y-pink)">motion</span></span><button class="y-btn y-btn--icon y-btn--sm" data-case="Sour Club" aria-label="Open Sour Club case study">↗</button></div>
+          </article>
+          <article class="y-card y-card--product pf-proj" data-tilt data-tags="brand">
+            <div class="y-card__media" style="--media:linear-gradient(135deg,#3dffc5,#3d5afe)">🐸<span class="y-card__price">2025</span></div>
+            <h3 class="y-card__title">Ribbit Café</h3>
+            <div class="y-card__meta"><span>Brand identity</span><span>· 3 locations</span></div>
+            <div class="y-card__row"><span class="pf-tags"><span class="y-badge" style="--bg:var(--y-mint)">brand</span></span><button class="y-btn y-btn--icon y-btn--sm" data-case="Ribbit Café" aria-label="Open Ribbit Café case study">↗</button></div>
+          </article>
+          <article class="y-card y-card--product pf-proj" data-tilt data-tags="web">
+            <div class="y-card__media" style="--media:linear-gradient(135deg,#ffd1e8,#9b5cff)">🎧<span class="y-card__price">2025</span></div>
+            <h3 class="y-card__title">Loopkit</h3>
+            <div class="y-card__meta"><span>Product site + docs</span><span>· Awwwards SOTD</span></div>
+            <div class="y-card__row"><span class="pf-tags"><span class="y-badge">web</span></span><button class="y-btn y-btn--icon y-btn--sm" data-case="Loopkit" aria-label="Open Loopkit case study">↗</button></div>
+          </article>
+          <article class="y-card y-card--product pf-proj" data-tilt data-tags="motion brand">
+            <div class="y-card__media" style="--media:linear-gradient(135deg,#c6ff3d,#3dffc5)">🌀<span class="y-card__price">2024</span></div>
+            <h3 class="y-card__title">Swirl Studio</h3>
+            <div class="y-card__meta"><span>Logo + motion kit</span><span>· 24 animations</span></div>
+            <div class="y-card__row"><span class="pf-tags"><span class="y-badge" style="--bg:var(--y-mint)">brand</span><span class="y-badge" style="--bg:var(--y-pink)">motion</span></span><button class="y-btn y-btn--icon y-btn--sm" data-case="Swirl Studio" aria-label="Open Swirl Studio case study">↗</button></div>
+          </article>
+          <article class="y-card y-card--product pf-proj" data-tilt data-tags="web">
+            <div class="y-card__media" style="--media:linear-gradient(135deg,#8ecbff,#3d5afe)">🛸<span class="y-card__price">2024</span></div>
+            <h3 class="y-card__title">Orbit Bank</h3>
+            <div class="y-card__meta"><span>Fintech onboarding</span><span>· -38% drop-off</span></div>
+            <div class="y-card__row"><span class="pf-tags"><span class="y-badge">web</span></span><button class="y-btn y-btn--icon y-btn--sm" data-case="Orbit Bank" aria-label="Open Orbit Bank case study">↗</button></div>
+          </article>
+          <article class="y-card y-card--product pf-proj" data-tilt data-tags="motion">
+            <div class="y-card__media" style="--media:linear-gradient(135deg,#ff4fd8,#ff7a1a)">🎬<span class="y-card__price">2023</span></div>
+            <h3 class="y-card__title">Neon Nights</h3>
+            <div class="y-card__meta"><span>Festival titles</span><span>· 1.2M views</span></div>
+            <div class="y-card__row"><span class="pf-tags"><span class="y-badge" style="--bg:var(--y-pink)">motion</span></span><button class="y-btn y-btn--icon y-btn--sm" data-case="Neon Nights" aria-label="Open Neon Nights case study">↗</button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUMBERS -->
+    <section class="ex-wrap pf-stats" data-reveal>
+      <article class="y-card y-card--stat"><span class="y-card__label">launches shipped</span><span class="y-card__big" data-countup="43">43</span><span class="y-badge y-card__delta" style="--bg:var(--y-lime)">since 2016</span></article>
+      <article class="y-card y-card--stat" style="--bg:var(--y-yellow)"><span class="y-card__label" style="color:var(--y-ink)">avg. conversion lift</span><span class="y-card__big" data-countup="64" data-suffix="%">64%</span><span class="y-badge y-card__delta" style="--bg:var(--y-white)">▲ measured</span></article>
+      <article class="y-card y-card--stat" style="--bg:var(--y-ink);color:var(--y-paper)"><span class="y-card__label" style="color:#b7b1bf">coffees / project</span><span class="y-card__big" data-countup="118">118</span><span class="y-badge y-card__delta" style="--bg:var(--y-pink)">send help</span></article>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="ex-sec" id="about">
+      <div class="ex-wrap pf-about">
+        <div data-reveal>
+          <span class="ex-kicker" style="--bg:var(--y-pink)">about</span>
+          <h2 class="ex-h2">Half designer,<br />half <span class="ex-scribble" style="--hl:var(--y-yellow)">developer</span>.</h2>
+          <p class="ex-lead">I sketch in Figma, prototype in code and sweat the last 10% of motion. You get one person who can take an idea from napkin to deployed, without the hand-off telephone game.</p>
+          <div class="pf-avail">
+            <label class="y-toggle y-toggle--daynight"><input type="checkbox" id="nightToggle" /><span class="y-toggle__track"><span class="y-toggle__thumb"></span></span>Night owl mode</label>
+          </div>
+        </div>
+        <div class="y-tabs y-tabs--folder" data-tabs data-reveal>
+          <div class="y-tabs__list" role="tablist">
+            <button class="y-tabs__tab" role="tab" aria-selected="true">💼 Experience</button>
+            <button class="y-tabs__tab" role="tab" aria-selected="false">🛠️ Toolkit</button>
+            <button class="y-tabs__tab" role="tab" aria-selected="false">🏆 Awards</button>
+          </div>
+          <div class="y-tabs__panel" role="tabpanel">
+            <ul class="pf-list">
+              <li><b>Independent</b><span>2022 – now</span><small>Brands + sites for 30+ studios and startups.</small></li>
+              <li><b>Design lead · Loopkit</b><span>2019 – 2022</span><small>Built the design system and the marketing site.</small></li>
+              <li><b>Front-end dev · Hey Agency</b><span>2016 – 2019</span><small>Campaign microsites, a lot of WebGL, too much coffee.</small></li>
+            </ul>
+          </div>
+          <div class="y-tabs__panel" role="tabpanel" hidden style="--panel:#fff0fa">
+            <div class="pf-chips"><span class="y-badge">Figma</span><span class="y-badge" style="--bg:var(--y-lime)">GSAP</span><span class="y-badge" style="--bg:var(--y-mint)">Vite</span><span class="y-badge" style="--bg:var(--y-pink)">Three.js</span><span class="y-badge">Astro</span><span class="y-badge" style="--bg:var(--y-yellow)">Blender</span><span class="y-badge" style="--bg:var(--y-white)">Webflow</span><span class="y-badge" style="--bg:var(--y-lime)">yeet/ui 😉</span></div>
+          </div>
+          <div class="y-tabs__panel" role="tabpanel" hidden style="--panel:#eafff8">
+            <ul class="pf-list">
+              <li><b>Awwwards · Site of the Day</b><span>×3</span><small>Loopkit, Sour Club, Neon Nights.</small></li>
+              <li><b>CSS Design Awards · UX</b><span>2025</span><small>Orbit Bank onboarding.</small></li>
+              <li><b>Type Directors Club</b><span>2024</span><small>Swirl Studio wordmark.</small></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KIND WORDS -->
+    <section class="ex-sec pf-words" id="words">
+      <div class="ex-wrap">
+        <span class="ex-kicker" style="--bg:var(--y-mint)">kind words</span>
+        <h2 class="ex-h2" data-reveal>Clients said nice things</h2>
+        <div class="y-thread pf-thread" data-reveal>
+          <div class="y-msg"><span class="y-msg__avatar" style="--bg:var(--y-yellow)">🍋</span><div class="y-msg__body"><div class="y-msg__header"><b>Dani · Sour Club</b><time>founder</time></div><div class="y-msg__bubble"><p>Rae turned our "make it pop" brief into a site people literally screenshot and share. Signups tripled in a week.</p></div><div class="y-msg__footer"><span class="y-msg__react">🔥 48</span></div></div></div>
+          <div class="y-msg y-msg--end"><span class="y-msg__avatar" style="--bg:var(--y-pink)">🧑🏾‍🎨</span><div class="y-msg__body"><div class="y-msg__bubble"><p>stoppp 🥹 it was the best brief ever tbh</p></div><div class="y-msg__footer">Seen ✓✓</div></div></div>
+          <div class="y-msg"><span class="y-msg__avatar" style="--bg:#8ecbff">🛸</span><div class="y-msg__body"><div class="y-msg__header"><b>Sam · Orbit Bank</b><time>head of product</time></div><div class="y-msg__bubble"><p>Shipped on time, documented everything, and the animations somehow made a bank feel friendly.</p></div><div class="y-msg__footer"><span class="y-msg__react">💯 22</span><span class="y-msg__react">🙏 9</span></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="ex-sec" id="contact">
+      <div class="ex-wrap pf-contact">
+        <div data-reveal>
+          <span class="ex-kicker" style="--bg:var(--y-lime)">contact</span>
+          <h2 class="ex-h2">Got a loud idea?</h2>
+          <p class="ex-lead">Tell me what you're making. I reply within 2 working days, usually with too many emojis.</p>
+          <div class="pf-dock"><nav class="y-dock" data-dock aria-label="Socials">
+            <a class="y-dock__item" href="#contact" data-label="Instagram" style="--bg:var(--y-pink)">📸</a>
+            <a class="y-dock__item" href="#contact" data-label="Dribbble" style="--bg:var(--y-yellow)">🏀</a>
+            <a class="y-dock__item" href="#contact" data-label="GitHub" style="--bg:var(--y-lime)">🐙</a>
+            <a class="y-dock__item" href="#contact" data-label="LinkedIn" style="--bg:#8ecbff">💼</a>
+            <span class="y-dock__sep"></span>
+            <a class="y-dock__item" href="#contact" data-label="Email">✉️</a>
+          </nav></div>
+        </div>
+        <form class="y-fieldset" id="contactForm" novalidate data-reveal>
+          <legend>New project</legend>
+          <div class="y-fieldset__row">
+            <div class="y-field" data-field="validate"><label class="y-label">Your name</label><input class="y-input" name="name" required autocomplete="name" data-error="I'd love to know who you are 👋" /><span class="y-field__error"></span></div>
+            <div class="y-field" data-field="validate"><label class="y-label">Email</label><input class="y-input" type="email" name="email" required autocomplete="email" data-error="That email looks a bit off" /><span class="y-field__error"></span></div>
+          </div>
+          <fieldset class="y-choices" aria-label="Budget">
+            <legend class="y-label" style="width:100%;margin-bottom:.4rem;padding:0;border:0;background:none;font:700 .85rem var(--y-font-body)">Budget</legend>
+            <label class="y-choice"><input type="radio" name="budget" value="s"><span>&lt; $5k</span></label>
+            <label class="y-choice"><input type="radio" name="budget" value="m" checked><span>$5–15k</span></label>
+            <label class="y-choice"><input type="radio" name="budget" value="l"><span>$15k+</span></label>
+            <label class="y-choice"><input type="radio" name="budget" value="?"><span>🤷 no idea</span></label>
+          </fieldset>
+          <div class="y-field"><label class="y-label">Ideal start date <span class="y-field__opt">optional</span></label><div data-datepicker data-min="today"><input class="y-input" name="start" /></div></div>
+          <div class="y-field" data-field="validate"><label class="y-label">Tell me about it</label><textarea class="y-textarea" name="msg" required maxlength="400" data-count placeholder="we're launching a…" data-error="A few words please, anything helps"></textarea><div class="y-field__foot"><span class="y-hint">Links welcome.</span></div><span class="y-field__error"></span></div>
+          <button class="y-btn y-btn--lg y-btn--pink" type="submit" id="sendBtn">Send it 🚀</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ex-foot"><div class="ex-wrap"><span>© 2027 Rae Okafor (a made-up person). Built with yeet/ui.</span><a href="#top">Back to top ↑</a></div></footer>
+
+  <dialog class="y-dialog" id="hire" aria-labelledby="hireT">
+    <form method="dialog" class="y-dialog__panel">
+      <button class="y-dialog__x" type="button" data-dialog-close aria-label="Close">✕</button>
+      <div class="y-dialog__head"><span class="y-dialog__icon" style="--tone:var(--y-lime)">🤝</span><div><h2 class="y-dialog__title" id="hireT">Quick hello</h2><p class="y-dialog__desc">Drop your email, I'll send my calendar.</p></div></div>
+      <div class="y-dialog__body"><div class="y-field"><label class="y-label">Email</label><input class="y-input" type="email" name="email" required placeholder="you@company.com" /></div></div>
+      <div class="y-dialog__actions"><button class="y-btn y-btn--ghost" value="cancel" formnovalidate>Later</button><button class="y-btn y-btn--pink" value="send">Send 📨</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="y-dialog y-dialog--side" id="caseDlg" aria-labelledby="caseT">
+    <div class="y-dialog__panel">
+      <button class="y-dialog__x" data-dialog-close aria-label="Close">✕</button>
+      <span class="ex-kicker" style="--bg:var(--y-yellow)">case study</span>
+      <h2 class="y-dialog__title" id="caseT" style="font-size:2rem;margin-top:.6rem">Project</h2>
+      <div class="y-dialog__body">
+        <p class="y-dialog__desc">The brief: make it impossible to scroll past. I built a playful identity, a launch site with sound and motion, and a tiny design system the team still uses.</p>
+        <div class="y-tabs y-tabs--line" data-tabs>
+          <div class="y-tabs__list" role="tablist"><span class="y-tabs__pill"></span><button class="y-tabs__tab" role="tab" aria-selected="true">Goal</button><button class="y-tabs__tab" role="tab" aria-selected="false">Process</button><button class="y-tabs__tab" role="tab" aria-selected="false">Result</button></div>
+          <div class="y-tabs__panel" role="tabpanel">Turn a quiet launch into something people talk about.</div>
+          <div class="y-tabs__panel" role="tabpanel" hidden>2 weeks of sketches, 3 prototypes, 1 very long Friday.</div>
+          <div class="y-tabs__panel" role="tabpanel" hidden>Launched on time. Numbers went up and to the right.</div>
+        </div>
+      </div>
+      <div class="y-dialog__actions"><button class="y-btn y-btn--block" data-dialog-close>Nice, close it</button></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/src/templates/portfolio.js"></script>
+</body>
+</html>

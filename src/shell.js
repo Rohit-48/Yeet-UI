@@ -9,6 +9,8 @@ import "./styles/widgets.css";
 import "./styles/recorder.css";
 import "./styles/pos.css";
 import "./styles/kbd.css";
+import "./styles/calendar.css";
+import "./styles/kit.css";
 import "./styles/site.css";
 import "./styles/pages.css";
 import gsap from "gsap";
@@ -267,26 +269,10 @@ export function jumpTo(hash) {
 }
 
 /* ---------- footer ---------- */
-const moods = ["perfect time to ship.", "touch grass, then deploy.", "your css is valid & so are you.", "hydrate. then refactor.", "main character hours.", "zero bugs (we hope).", "vibes: immaculate."];
 
 function footer() {
   const ft = $(".ft");
   if (!ft) return;
-
-  // clock + mood
-  const clock = $("[data-clock]", ft), mood = $("[data-mood]", ft);
-  const tick = () => (clock.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
-  tick(); setInterval(tick, 10000);
-  let m = Math.floor(Math.random() * moods.length);
-  mood.textContent = moods[m];
-  $("[data-vibe]", ft).addEventListener("click", (e) => {
-    m = (m + 1 + Math.floor(Math.random() * (moods.length - 1))) % moods.length;
-    gsap.timeline()
-      .to(mood, { y: -14, opacity: 0, duration: 0.18, ease: "power2.in" })
-      .add(() => (mood.textContent = moods[m]))
-      .fromTo(mood, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(2)" });
-    gsap.fromTo(e.currentTarget, { rotate: -20 }, { rotate: 0, duration: 0.6, ease: "elastic.out(1.2, 0.4)" });
-  });
 
   // headline: letters ripple away from the cursor
   const chars = splitChars($("[data-wave]", ft), "wch");
@@ -331,18 +317,6 @@ function footer() {
       .to(l, { color: "#c6ff3d", duration: 0.6 }, "-=0.4");
   }));
 
-  // sticker playground: drop in with a bounce, then drag + throw
-  const play = $("[data-playground]", ft);
-  const stickers = $$(".ft__sticker", play);
-  stickers.forEach((s) => gsap.set(s, { bottom: gsap.utils.random(0, 70), rotate: gsap.utils.random(-25, 25) }));
-  let z = 10;
-  Draggable.create(stickers, {
-    type: "x,y", bounds: play, inertia: true, edgeResistance: 0.75,
-    onPress() { this.target.style.zIndex = ++z; gsap.to(this.target, { scale: 1.12, duration: 0.2 }); },
-    onRelease() { gsap.to(this.target, { scale: 1, duration: 0.5, ease: "elastic.out(1, 0.4)" }); },
-    onDrag() { gsap.to(this.target, { rotate: gsap.utils.clamp(-35, 35, this.deltaX * 3), duration: 0.3 }); },
-  });
-
   // rocket back to top
   $("[data-rocket]", ft).addEventListener("click", (e) => {
     const r = $("span", e.currentTarget);
@@ -357,11 +331,7 @@ function footer() {
 
   if (reduced) return;
   gsap.from(chars, { yPercent: 110, opacity: 0, rotate: 12, stagger: 0.015, duration: 0.7, ease: "power4.out", scrollTrigger: { trigger: ft, start: "top 70%", once: true } });
-  gsap.from($$(".ft__cols > div, .ft__btns > *", ft), { y: 40, opacity: 0, stagger: 0.08, duration: 0.7, ease: "back.out(1.6)", scrollTrigger: { trigger: ".ft__cols", start: "top 90%", once: true } });
-  gsap.from(stickers, {
-    y: -600, opacity: 0, rotate: () => gsap.utils.random(-180, 180), stagger: { each: 0.07, from: "random" }, duration: 1.3, ease: "bounce.out",
-    scrollTrigger: { trigger: play, start: "top 85%", once: true },
-  });
+  gsap.from($$(".ft__cols > div, .ft__btns > *, .ft__bottom", ft), { y: 40, opacity: 0, stagger: 0.08, duration: 0.7, ease: "back.out(1.6)", scrollTrigger: { trigger: ".ft__cols", start: "top 90%", once: true } });
   gsap.from(letters, { yPercent: 100, stagger: 0.05, ease: "none", scrollTrigger: { trigger: word, start: "top bottom", end: "bottom bottom", scrub: 0.6 } });
   // wordmark squashes with scroll speed
   const skew = gsap.quickTo(word, "skewX", { duration: 0.4, ease: "power3.out" });

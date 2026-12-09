@@ -130,6 +130,17 @@ const voices = {
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
     n.connect(f).connect(g).connect(master);
   },
+  // calendar page flip: soft low swoosh + a papery flutter
+  flip(t) {
+    const n = noise(t, 0.38), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    f.type = "bandpass"; f.Q.value = 0.9;
+    f.frequency.setValueAtTime(2400, t);
+    f.frequency.exponentialRampToValueAtTime(500, t + 0.34);
+    g.gain.setValueAtTime(0.0001, t);
+    for (let i = 0; i < 6; i++) g.gain.exponentialRampToValueAtTime(0.25 + (i % 2) * 0.25, t + 0.02 + i * 0.045);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.36);
+    n.connect(f).connect(g).connect(master);
+  },
   // mechanical key switch: profile thock | clicky | creamy, big = spacebar/enter, up = release
   key(t, { profile = "thock", big = false, up = false, vol = 1 } = {}) {
     const P = {

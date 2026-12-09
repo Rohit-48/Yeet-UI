@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>yeet chat ✦ AI assistant template</title>
+  <meta name="description" content="An AI chat app built with yeet/ui: sidebar, message thread, streaming replies and a prompt input." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body class="ex-chat">
+  <div class="chat">
+    <div class="chat__scrim" data-side-close></div>
+    <aside class="chat__side" id="side" aria-label="Chats">
+      <div class="chat__brand">
+        <span class="chat__logo" aria-hidden="true">✦</span><b>yeet<em>chat</em></b>
+        <button class="y-btn y-btn--icon y-btn--sm y-btn--ghost chat__close" data-side-close aria-label="Close sidebar">✕</button>
+      </div>
+      <button class="y-btn y-btn--block y-btn--3d" id="newChat"><span>＋</span> New chat <span class="y-btn__kbd">⌘J</span></button>
+      <label class="chat__search"><span class="sr-only">Search chats</span><input class="y-input" id="chatSearch" placeholder="🔍 Search chats" /></label>
+      <nav class="y-sidebar chat__history" id="history" aria-label="History">
+        <span class="y-sidebar__label">Today</span>
+        <a class="y-sidebar__item" href="#" data-chat="drop"><i>🛍️</i>Hoodie drop launch copy</a>
+        <a class="y-sidebar__item" href="#" data-chat="gsap"><i>⚡</i>GSAP stagger help</a>
+        <span class="y-sidebar__label">Previous 7 days</span>
+        <a class="y-sidebar__item" href="#" data-chat="trip"><i>🌊</i>Tokyo trip, 5 days</a>
+        <a class="y-sidebar__item" href="#" data-chat="names"><i>🐸</i>Names for a frog café</a>
+        <a class="y-sidebar__item" href="#" data-chat="css"><i>🎨</i>CSS grid but make it cute</a>
+      </nav>
+      <div class="chat__back" data-yeet-back></div>
+      <div class="chat__me">
+        <span class="y-avatar y-avatar--online" style="--bg:var(--y-pink);width:40px;height:40px;font-size:1.2rem">🦄</span>
+        <span class="chat__me-name"><b>Mika</b><small>Free plan · <a href="#" data-dialog-open="upgrade">upgrade</a></small></span>
+        <button class="y-btn y-btn--icon y-btn--sm y-btn--ghost" data-dialog-open="settings" aria-label="Settings">⚙️</button>
+      </div>
+    </aside>
+
+    <main class="chat__main">
+      <header class="chat__top">
+        <button class="y-btn y-btn--icon y-btn--sm chat__burger" id="burger" aria-label="Open chats" aria-controls="side" aria-expanded="false">☰</button>
+        <label class="chat__model"><span class="sr-only">Model</span>
+          <select class="y-select" id="model">
+            <option value="spark">✦ yeet-spark · fast</option>
+            <option value="think">🧠 yeet-think · deep</option>
+            <option value="chaos">🌀 yeet-chaos · unhinged</option>
+          </select>
+        </label>
+        <div class="chat__top-actions">
+          <button class="y-btn y-btn--sm y-btn--outline" data-dialog-open="share">↗ Share</button>
+        </div>
+      </header>
+
+      <section class="chat__scroll" data-thread-scroll>
+        <div class="chat__empty" id="empty">
+          <span class="chat__orb" aria-hidden="true">✦</span>
+          <h1 class="chat__hello"><span id="greet">Hey</span>, Mika.<br />What are we making?</h1>
+          <div class="chat__ideas">
+            <button class="chat__idea" style="--c:var(--y-lime)" data-idea="Write a hype launch tweet for our chrome hoodie drop"><i>🛍️</i><b>Hype a launch</b><small>tweet for a hoodie drop</small></button>
+            <button class="chat__idea" style="--c:var(--y-pink)" data-idea="Show me a GSAP stagger animation for a card grid"><i>⚡</i><b>Code a stagger</b><small>GSAP card grid entrance</small></button>
+            <button class="chat__idea" style="--c:var(--y-yellow)" data-idea="Plan a 3 day trip to Tokyo on a budget"><i>🗼</i><b>Plan a trip</b><small>3 days in Tokyo, cheap</small></button>
+            <button class="chat__idea" style="--c:var(--y-mint)" data-idea="Explain CSS container queries like I'm 5"><i>🧸</i><b>Explain like I'm 5</b><small>CSS container queries</small></button>
+          </div>
+        </div>
+        <div class="chat__thread" data-thread id="thread"></div>
+      </section>
+
+      <footer class="chat__composer">
+        <form class="y-prompt" data-prompt id="prompt" data-placeholder="Message yeet chat…" data-tools="🌐 Search,🧠 Think"></form>
+        <p class="chat__fine">yeet chat is a demo. Replies are canned, the vibes are real.</p>
+      </footer>
+    </main>
+  </div>
+
+  <dialog class="y-dialog y-dialog--side" id="settings" aria-labelledby="settingsT">
+    <div class="y-dialog__panel">
+      <button class="y-dialog__x" data-dialog-close aria-label="Close">✕</button>
+      <h2 class="y-dialog__title" id="settingsT">Settings</h2>
+      <p class="y-dialog__desc">Make it yours.</p>
+      <div class="y-dialog__body">
+        <label class="y-toggle y-toggle--emoji" style="--off:'🔇';--on:'🔊'"><input type="checkbox" id="setSound" checked /><span class="y-toggle__track"><span class="y-toggle__thumb"></span></span>Sound effects</label>
+        <label class="y-toggle"><input type="checkbox" id="setStream" checked /><span class="y-toggle__track"><span class="y-toggle__thumb"></span></span>Stream replies word by word</label>
+        <label class="y-toggle"><input type="checkbox" id="setEnter" checked /><span class="y-toggle__track"><span class="y-toggle__thumb"></span></span>Show keyboard hints</label>
+        <div class="y-field"><label class="y-label">What should yeet call you?</label><input class="y-input" id="setName" value="Mika" maxlength="24" data-count /></div>
+        <div class="y-field"><label class="y-label">Reply vibe</label>
+          <div class="y-btn-group" data-btn-group role="group" aria-label="Reply vibe"><button class="y-btn y-btn--sm" aria-pressed="false">Chill</button><button class="y-btn y-btn--sm" aria-pressed="true">Balanced</button><button class="y-btn y-btn--sm" aria-pressed="false">Unhinged</button></div>
+        </div>
+        <button class="y-btn y-btn--danger y-btn--sm" style="justify-self:start" id="clearAll">🗑️ Delete all chats</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="y-dialog y-dialog--sheet" id="share" aria-labelledby="shareT">
+    <div class="y-dialog__panel">
+      <h2 class="y-dialog__title" id="shareT">Share this chat</h2>
+      <p class="y-dialog__desc">Anyone with the link can read it.</p>
+      <div class="y-dialog__body">
+        <div class="y-input-group"><input class="y-input" value="https://yeet.chat/s/x7k2-frog" readonly aria-label="Share link" /><button class="y-btn y-btn--sm" id="copyLink" type="button">Copy</button></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="y-dialog" id="upgrade" aria-labelledby="upT">
+    <div class="y-dialog__panel">
+      <button class="y-dialog__x" data-dialog-close aria-label="Close">✕</button>
+      <div class="y-dialog__head"><span class="y-dialog__icon" style="--tone:var(--y-lime)">🚀</span><div><h2 class="y-dialog__title" id="upT">yeet chat Plus</h2><p class="y-dialog__desc">Unlimited chaos model, longer replies, priority vibes.</p></div></div>
+      <div class="y-dialog__actions"><button class="y-btn y-btn--ghost" data-dialog-close>Maybe later</button><button class="y-btn y-btn--pink" data-dialog-close data-confetti>Go Plus · $0 (demo)</button></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/src/templates/chat.js"></script>
+</body>
+</html>

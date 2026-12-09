@@ -1,0 +1,54 @@
+/* Rae Okafor — portfolio example */
+.ex-folio { background-image: radial-gradient(rgb(17 16 20 / .08) 1px, transparent 1.4px); background-size: 24px 24px; transition: background-color .5s, color .5s; }
+.pf-top { position: sticky; top: 0; z-index: 30; padding: 12px 16px 0; }
+.pf-bar { width: min(1180px, 100%); margin-inline: auto; }
+.pf-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 2rem; padding: clamp(40px, 8vw, 100px) 0 clamp(50px, 8vw, 90px); }
+.pf-hero__title { font-size: clamp(2.6rem, 7vw, 5.6rem); line-height: .92; margin: 1rem 0 1.2rem; }
+.pf-wiggle { display: inline-block; color: var(--y-pink); -webkit-text-stroke: 2px var(--y-ink); text-shadow: 4px 4px 0 var(--y-ink); }
+.pf-hero__cta { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.8rem; }
+.pf-hero__art { position: relative; aspect-ratio: 1; max-width: 460px; width: 100%; justify-self: center; }
+.pf-blob { position: absolute; inset: 8%; border-radius: 42% 58% 60% 40% / 45% 40% 60% 55%; background: linear-gradient(135deg, var(--y-lime), var(--y-mint) 45%, var(--y-blue)); border: var(--y-border); box-shadow: 10px 10px 0 var(--y-ink); animation: y-blob 6s ease-in-out infinite; }
+.pf-face { position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(7rem, 18vw, 11rem); filter: drop-shadow(6px 6px 0 rgb(17 16 20 / .25)); }
+.pf-sticker { position: absolute; left: var(--x); top: var(--y); rotate: var(--r); padding: .45em .9em; font: 800 1rem var(--y-font-display); border: var(--y-border); border-radius: 14px; box-shadow: var(--y-shadow-sm); white-space: nowrap; }
+.pf-emoji { position: absolute; left: var(--x); top: var(--y); font-size: 2.4rem; }
+.pf-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+.pf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.6rem; }
+.pf-proj[hidden] { display: none; }
+.pf-tags { display: flex; gap: .35rem; flex-wrap: wrap; }
+.pf-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.4rem; }
+.pf-about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 3rem; align-items: start; }
+.pf-avail { margin-top: 1.6rem; }
+.pf-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.pf-list li { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; padding-bottom: 1rem; border-bottom: 2px dashed rgb(17 16 20 / .18); }
+.pf-list li:last-child { border: 0; padding: 0; }
+.pf-list span { font: 700 .78rem var(--y-font-mono); color: var(--y-muted); }
+.pf-list small { grid-column: 1 / -1; color: var(--y-muted); }
+.pf-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.pf-words { background: var(--y-yellow); border-block: var(--y-border); }
+.pf-thread { max-width: 720px; margin-top: 2rem; }
+.pf-contact { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 3rem; align-items: start; }
+.pf-dock { margin-top: 2.4rem; padding-top: 1.6rem; }
+.pf-contact .y-fieldset { --bg: var(--y-white); }
+
+/* night owl mode: the toggle flips the whole page */
+.ex-folio.is-night { background-color: #18162a; color: var(--y-paper); }
+.ex-folio.is-night .ex-lead, .ex-folio.is-night .pf-list small, .ex-folio.is-night .pf-list span, .ex-folio.is-night .ex-foot { color: #b9b4d6; }
+.ex-folio.is-night .ex-scribble::after { opacity: .9; }
+.ex-folio.is-night .ex-h2, .ex-folio.is-night .pf-hero__title { color: var(--y-paper); }
+.ex-folio.is-night .ex-scribble { color: var(--y-ink); }
+.ex-folio.is-night .y-tabs__panel, .ex-folio.is-night .y-card, .ex-folio.is-night .y-fieldset { color: var(--y-ink); }
+.ex-folio.is-night .pf-words { background: #2b2650; }
+.ex-folio.is-night .pf-words .y-msg__header b { color: var(--y-paper); }
+.ex-folio.is-night .ex-foot { border-color: var(--y-paper); }
+.ex-folio.is-night .y-toggle { color: var(--y-paper); }
+
+@media (max-width: 860px) {
+  .pf-hero, .pf-about, .pf-contact { grid-template-columns: minmax(0, 1fr); }
+  .pf-hero__art { max-width: 340px; order: -1; }
+}
+.ex-folio main { overflow-x: clip; }
+.pf-wiggle { paint-order: stroke fill; }
+@media (max-width: 560px) {
+  .pf-sticker { font-size: .78rem; }
+  .pf-hero__art { max-width: 280px; }
+}

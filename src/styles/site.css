@@ -118,9 +118,15 @@ code { font: 600 .88em var(--y-font-mono); background: rgba(17,16,20,.07); paddi
 .tile.is-hidden { display: none; }
 .tile__preview {
   flex: 1; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: center; padding: 1rem;
-  background-color: var(--tile); pointer-events: none; overflow: hidden;
-  background-image: radial-gradient(rgba(17,16,20,.18) 1.2px, transparent 1.2px); background-size: 16px 16px;
+  position: relative; isolation: isolate; background-color: #fbf8f1; pointer-events: none; overflow: hidden;
+  background-image: radial-gradient(rgba(17,16,20,.12) 1px, transparent 1.2px); background-size: 16px 16px;
 }
+/* calm by default: the accent sweeps in from the bottom on hover */
+.tile__preview::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tile);
+  clip-path: circle(0% at 50% 110%); transition: clip-path .55s var(--y-ease-out);
+}
+.tile:hover .tile__preview::before, .tile:focus-visible .tile__preview::before { clip-path: circle(150% at 50% 110%); }
 .tile__preview > * { flex-shrink: 0; }
 .tile__foot { display: flex; align-items: center; gap: .55rem; padding: .7rem 1rem; border-top: var(--y-border); background: var(--y-white); }
 .tile__emoji { font-size: 1.15rem; }

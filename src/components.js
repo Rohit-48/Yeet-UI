@@ -10,6 +10,8 @@ import { widgets, aclock, zoned, formatNum, ICONS as weatherIcons } from "./widg
 import { recorder, blueprint } from "./recorder.js";
 import { pos, receiptHTML, bag, productHTML } from "./pos.js";
 import { kbd, kbdTest } from "./kbd.js";
+import { calendar } from "./calendar.js";
+import { kitInit, burst, toggleFx, datepicker, dialog, confirmDialog, field, message, thread, prompt, dock, tabbar } from "./kit.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -72,9 +74,11 @@ function tabs(root) {
   const panels = $$(".y-tabs__panel", root);
   const pill = root.querySelector(".y-tabs__pill");
 
+  const vertical = root.classList.contains("y-tabs--vertical");
   const movePill = (tab, instant) => {
+    if (!pill || !tab) return;
     gsap.to(pill, {
-      x: tab.offsetLeft, width: tab.offsetWidth,
+      ...(vertical ? { y: tab.offsetTop, height: tab.offsetHeight } : { x: tab.offsetLeft, width: tab.offsetWidth }),
       duration: instant ? 0 : 0.55, ease: "back.out(1.6)",
     });
   };
@@ -91,9 +95,11 @@ function tabs(root) {
   tabsEls.forEach((t, i) => {
     t.addEventListener("click", () => select(i));
     t.addEventListener("keydown", (e) => {
-      const dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      if (!dir) return;
-      const next = (i + dir + tabsEls.length) % tabsEls.length;
+      const fwd = vertical ? "ArrowDown" : "ArrowRight", back = vertical ? "ArrowUp" : "ArrowLeft";
+      const dir = e.key === fwd ? 1 : e.key === back ? -1 : 0;
+      if (!dir && e.key !== "Home" && e.key !== "End") return;
+      e.preventDefault();
+      const next = e.key === "Home" ? 0 : e.key === "End" ? tabsEls.length - 1 : (i + dir + tabsEls.length) % tabsEls.length;
       tabsEls[next].focus();
       select(next);
     });
@@ -806,6 +812,8 @@ function init(root = document) {
   $$("[data-bag]", root).forEach((el) => bag(el));
   $$("[data-kbd]", root).forEach(kbd);
   $$("[data-kbd-test]", root).forEach(kbdTest);
+  $$("[data-cal]", root).forEach((el) => calendar(el));
+  kitInit(root);
   // <button data-pos-add="#pos" data-name="Hoodie" data-price="48"> / <button data-pos-checkout="#pos">
   $$("[data-pos-add]", root).forEach((b) => b.addEventListener("click", () => {
     const m = document.querySelector(b.dataset.posAdd);
@@ -825,6 +833,33 @@ function init(root = document) {
   $$("[data-filebox-remove]", root).forEach((b) => b.addEventListener("click", () => filebox(document.querySelector(b.dataset.fileboxRemove)).remove()));
   $$("[data-filebox-next]", root).forEach((b) => b.addEventListener("click", () => filebox(document.querySelector(b.dataset.fileboxNext)).next()));
   $$("[data-filebox-open]", root).forEach((b) => b.addEventListener("click", () => filebox(document.querySelector(b.dataset.fileboxOpen)).open()));
+  // message demo: <button data-demo-msg="me|them|ai"> feeds #demoThread
+  const lines = { me: ["ok wait this is actually cute", "ship it 🚀", "can we make it pinker"], them: ["lowkey obsessed", "send me the link!!", "that bounce tho 😭"] };
+  let demoN = 0, demoBusy = false;
+  $$("[data-demo-msg]", root).forEach((b) => b.addEventListener("click", async () => {
+    const t = document.getElementById("demoThread");
+    if (!t || demoBusy) return;
+    const th = thread(t), who = b.dataset.demoMsg, time = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    if (who === "me") th.add({ text: lines.me[demoN++ % 3], align: "end", avatar: "🦄", bg: "var(--y-pink)", time });
+    else if (who === "them") th.add({ text: lines.them[demoN++ % 3], avatar: "🐸", name: "Jules", time });
+    else {
+      demoBusy = true;
+      th.typing(true, { avatar: "✦", bg: "var(--y-yellow)", variant: "plain" });
+      await new Promise((r) => setTimeout(r, 900));
+      await th.stream({ avatar: "✦", bg: "var(--y-yellow)", name: "yeet AI", variant: "plain" }, "Here's a vibe check: your page has bounce, color and sound. Add one dialog for sign-ups, a toggle for dark mode, and you're shipping before lunch. ✦").done;
+      demoBusy = false;
+    }
+  }));
+  const dp = document.getElementById("demoPrompt"), dpOut = document.getElementById("demoPromptOut");
+  if (dp && dpOut && root.contains(dp)) dp.addEventListener("prompt:submit", (e) => {
+    const { text, files } = e.detail;
+    dpOut.textContent = `sent: "${text}"${files.length ? ` + ${files.length} file${files.length > 1 ? "s" : ""}` : ""}`;
+    const p = prompt(dp);
+    p.setBusy(true);
+    toast("Thinking… (press ■ to stop)", { emoji: "🧠", bg: "var(--y-yellow)", duration: 1.4 });
+    const t = setTimeout(() => p.setBusy(false), 2200);
+    dp.addEventListener("prompt:stop", () => { clearTimeout(t); p.setBusy(false); dpOut.textContent += " · stopped"; }, { once: true });
+  });
 
   // modals
   $$("[data-modal-open]", root).forEach((btn) =>
@@ -898,5 +933,5 @@ function init(root = document) {
     }));
 }
 
-export const yeet = { init, toast, openModal, closeModal, magnetic, tilt, nav, filebox, folderHTML, folderItemsHTML, markSlots, sound, widgets, aclock, zoned, formatNum, weatherIcons, recorder, blueprint, pos, receiptHTML, bag, productHTML, kbd, kbdTest, search: createSearch };
+export const yeet = { init, toast, openModal, closeModal, magnetic, tilt, nav, filebox, folderHTML, folderItemsHTML, markSlots, sound, widgets, aclock, zoned, formatNum, weatherIcons, recorder, blueprint, pos, receiptHTML, bag, productHTML, kbd, kbdTest, calendar, burst, toggleFx, datepicker, dialog, confirm: confirmDialog, field, message, thread, prompt, dock, tabbar, search: createSearch };
 window.yeet = yeet;

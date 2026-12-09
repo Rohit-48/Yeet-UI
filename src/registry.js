@@ -30,10 +30,37 @@ export const components = [
 <button class="y-btn" disabled>Disabled</button>` },
       { label: "Magnetic", hint: "move your cursor near it", html: `
 <button class="y-btn y-btn--lg" data-magnetic>🧲 Come closer</button>` },
+      { label: "More styles", hint: "hover + press them", html: `
+<button class="y-btn y-btn--outline">Outline</button>
+<button class="y-btn y-btn--soft">Soft pink</button>
+<button class="y-btn y-btn--soft" style="--tone:var(--y-blue)">Soft blue</button>
+<button class="y-btn y-btn--3d" style="--bg:var(--y-yellow)">Chunky 3D</button>
+<button class="y-btn y-btn--shine y-btn--blue">✨ Shine</button>
+<button class="y-btn y-btn--gradient">Rainbow</button>` },
+      { label: "Icons + extras", html: `
+<button class="y-btn y-btn--icon" aria-label="Like">💖</button>
+<button class="y-btn y-btn--icon y-btn--ink" aria-label="Settings">⚙️</button>
+<button class="y-btn y-btn--wiggle y-btn--pink"><span class="y-btn__emoji">👋</span> Say hi</button>
+<button class="y-btn y-btn--outline">Search <span class="y-btn__kbd">⌘K</span></button>
+<button class="y-btn y-btn--danger">Delete</button>` },
+      { label: "Group + confetti", hint: "pick one · then celebrate", html: `
+<div class="y-btn-group" data-btn-group role="group" aria-label="View">
+  <button class="y-btn y-btn--sm" aria-pressed="true">Day</button>
+  <button class="y-btn y-btn--sm" aria-pressed="false">Week</button>
+  <button class="y-btn y-btn--sm" aria-pressed="false">Month</button>
+</div>
+<button class="y-btn y-btn--pink y-btn--lg" data-confetti>🎉 Ship it</button>` },
+      { label: "Block", layout: "block", html: `
+<div style="max-width:360px;margin-inline:auto"><button class="y-btn y-btn--block y-btn--3d">Continue →</button></div>` },
     ],
     api: [
       [".y-btn", "class", "Base button. Works on <button> and <a>."],
-      [".y-btn--pink / --blue / --ink / --ghost", "modifier", "Color variants."],
+      [".y-btn--pink / --blue / --ink / --ghost / --danger", "modifier", "Color variants."],
+      [".y-btn--outline / --soft / --3d / --shine / --gradient", "modifier", "Style variants. --soft takes --tone for its color."],
+      [".y-btn--icon / --block / --wiggle", "modifier", "Square icon button, full width, wiggling .y-btn__emoji on hover."],
+      [".y-btn__kbd", "element", "Little keyboard hint inside a button."],
+      [".y-btn-group[data-btn-group]", "class", "Segmented buttons; aria-pressed follows the click. data-btn-group=\"multi\" allows many. Fires group:change."],
+      ["data-confetti", "attribute", "Confetti burst + pop on click. Also from JS: yeet.burst(el)."],
       [".y-btn--sm / --lg", "modifier", "Size variants."],
       [".is-loading", "state", "Shows spinner, blocks clicks."],
       ["data-magnetic", "attribute", "Button drifts toward the cursor (GSAP)."],
@@ -88,9 +115,57 @@ export const components = [
   <h3 class="y-card__title">Dark</h3>
   <p class="y-card__body" style="color:#b7b1bf">Moody, mysterious, still slaps.</p>
 </article>` },
+      { label: "Product", hint: "tap the heart", layout: "grid", html: `
+<article class="y-card y-card--product" data-tilt>
+  <div class="y-card__media" style="--media:linear-gradient(135deg,#ffd1e8,#ff4fd8)">👟<span class="y-card__price">$89</span></div>
+  <h3 class="y-card__title">Cloud Runner 2</h3>
+  <div class="y-card__meta"><span>⭐ 4.9</span><span>· 2.1k sold</span></div>
+  <div class="y-card__row"><button class="y-btn y-btn--sm">Add to bag</button><button class="y-like" aria-pressed="false" aria-label="Save">♡</button></div>
+</article>
+<article class="y-card y-card--product" data-tilt>
+  <div class="y-card__media" style="--media:linear-gradient(135deg,#c6ff3d,#3dffc5)">🎧<span class="y-card__price" style="background:var(--y-pink)">-30%</span></div>
+  <h3 class="y-card__title">Bass Bean Pods</h3>
+  <div class="y-card__meta"><span>⭐ 4.7</span><span>· free shipping</span></div>
+  <div class="y-card__row"><button class="y-btn y-btn--sm y-btn--ink">Add to bag</button><button class="y-like" aria-pressed="true" aria-label="Save">♡</button></div>
+</article>` },
+      { label: "Profile + stat", layout: "grid", html: `
+<article class="y-card y-card--profile">
+  <div class="y-card__banner"></div>
+  <span class="y-avatar y-avatar--online" style="--bg:var(--y-yellow)">🦄</span>
+  <div class="y-card__inner">
+    <h3 class="y-card__title">Mika Tanaka</h3>
+    <div class="y-card__handle">@mika.makes</div>
+    <div class="y-card__stats"><div><b>128</b><small>posts</small></div><div><b>14k</b><small>fans</small></div><div><b>312</b><small>likes</small></div></div>
+    <button class="y-btn y-btn--sm y-btn--pink y-like" aria-pressed="false" data-on="Following ✓" data-off="Follow +">Follow +</button>
+  </div>
+</article>
+<article class="y-card y-card--stat">
+  <span class="y-card__label">Revenue · this week</span>
+  <span class="y-card__big" data-countup="48250" data-prefix="$">$48,250</span>
+  <span class="y-badge y-card__delta" style="--bg:var(--y-lime)">▲ 18.4%</span>
+  <svg class="y-card__spark" viewBox="0 0 200 54" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 46 L25 40 L50 43 L75 30 L100 34 L125 20 L150 24 L175 10 L200 6 L200 54 L0 54Z"/><path class="line" pathLength="1" d="M0 46 L25 40 L50 43 L75 30 L100 34 L125 20 L150 24 L175 10 L200 6"/></svg>
+</article>` },
+      { label: "Flip", hint: "click / Enter to flip", layout: "grid", html: `
+<div class="y-card y-card--flip" data-flip>
+  <div class="y-card__flipper">
+    <div class="y-card__face" style="--bg:var(--y-yellow)"><span class="y-card__emoji">🃏</span><h3 class="y-card__title">Pick a card</h3><p class="y-card__body" style="color:var(--y-ink)">Any card. Go on.</p><span class="y-card__hint">tap to flip ↻</span></div>
+    <div class="y-card__face y-card__face--back"><span class="y-card__emoji">🔮</span><h3 class="y-card__title">You'll ship today.</h3><p class="y-card__body" style="color:#b7b1bf">The cards never lie.</p><span class="y-card__hint">tap to flip back</span></div>
+  </div>
+</div>
+<div class="y-card y-card--flip" data-flip>
+  <div class="y-card__flipper">
+    <div class="y-card__face" style="--bg:var(--y-mint)"><span class="y-card__emoji">❓</span><h3 class="y-card__title">Fun fact</h3><p class="y-card__body" style="color:var(--y-ink)">How many sounds does yeet/ui make?</p><span class="y-card__hint">tap to reveal ↻</span></div>
+    <div class="y-card__face y-card__face--back" style="--back:var(--y-pink);color:var(--y-ink)"><span class="y-card__emoji">🔊</span><h3 class="y-card__title">12, all synthesized</h3><p class="y-card__body" style="color:var(--y-ink)">Zero audio files. Web Audio only.</p><span class="y-card__hint">tap to flip back</span></div>
+  </div>
+</div>` },
     ],
     api: [
       [".y-card", "class", "Container with border + big shadow."],
+      [".y-card--product", "modifier", "With .y-card__media (emoji, img or --media gradient), .y-card__price sticker, __meta and __row."],
+      [".y-like", "class", "Heart / follow toggle: aria-pressed, burst + pop. data-on / data-off swap its label."],
+      [".y-card--profile", "modifier", "__banner (--banner), overlapping .y-avatar, __handle, __stats."],
+      [".y-card--stat", "modifier", "__label, __big (count up with data-countup, data-prefix, data-suffix), __delta and an SVG __spark."],
+      [".y-card--flip[data-flip]", "modifier", "Two .y-card__face inside .y-card__flipper (add --back to one). Click / Enter flips."],
       [".y-card__emoji / __title / __body", "element", "Content slots."],
       [".y-card__sticker", "element", "Badge pinned to the top-right corner."],
       ["data-tilt", "attribute", "3D tilt following the cursor (GSAP)."],
@@ -127,17 +202,32 @@ export const components = [
   },
   {
     id: "toggle", name: "Toggle", emoji: "🎚️", category: "Forms", color: "mint",
-    desc: "A real checkbox underneath, so forms and keyboard just work. The thumb does a flip.",
-    mini: `<label class="y-toggle"><input type="checkbox" checked tabindex="-1" /><span class="y-toggle__track"><span class="y-toggle__thumb"></span></span></label>`,
+    desc: "A real checkbox underneath, so forms and keyboard just work. The thumb flips, squashes and stretches like jelly, with a little click sound. Day/night, emoji, label and confetti versions.",
+    mini: `<label class="y-toggle y-toggle--daynight"><input type="checkbox" checked tabindex="-1" /><span class="y-toggle__track"><span class="y-toggle__thumb"></span></span></label><label class="y-toggle"><input type="checkbox" checked tabindex="-1" /><span class="y-toggle__track"><span class="y-toggle__thumb"></span></span></label>`,
     groups: [
-      { label: "States", html: `
+      { label: "States", hint: "flip them: jelly squash + click", html: `
 <label class="y-toggle"><input type="checkbox" checked /><span class="y-toggle__track"><span class="y-toggle__thumb"></span></span>Notifications</label>
-<label class="y-toggle"><input type="checkbox" /><span class="y-toggle__track"><span class="y-toggle__thumb"></span></span>Chaos mode</label>` },
+<label class="y-toggle"><input type="checkbox" /><span class="y-toggle__track"><span class="y-toggle__thumb"></span></span>Chaos mode</label>
+<label class="y-toggle"><input type="checkbox" disabled /><span class="y-toggle__track"><span class="y-toggle__thumb"></span></span>Disabled</label>` },
+      { label: "Animated variants", html: `
+<label class="y-toggle y-toggle--daynight y-toggle--lg"><input type="checkbox" /><span class="y-toggle__track"><span class="y-toggle__thumb"></span></span>Night mode</label>
+<label class="y-toggle y-toggle--emoji y-toggle--lg"><input type="checkbox" /><span class="y-toggle__track"><span class="y-toggle__thumb"></span></span>Vibe check</label>
+<label class="y-toggle y-toggle--emoji" style="--off:'🙈';--on:'🐵'"><input type="checkbox" checked /><span class="y-toggle__track"><span class="y-toggle__thumb"></span></span>Spoilers</label>
+<label class="y-toggle y-toggle--burst y-toggle--ink"><input type="checkbox" /><span class="y-toggle__track"><span class="y-toggle__thumb"></span></span>Confetti on</label>
+<label class="y-toggle y-toggle--label"><input type="checkbox" /><span class="y-toggle__track"><span class="y-toggle__thumb"></span></span>With label</label>` },
+      { label: "Sizes", html: `
+<label class="y-toggle y-toggle--sm"><input type="checkbox" checked /><span class="y-toggle__track"><span class="y-toggle__thumb"></span></span>Small</label>
+<label class="y-toggle"><input type="checkbox" checked /><span class="y-toggle__track"><span class="y-toggle__thumb"></span></span>Default</label>
+<label class="y-toggle y-toggle--lg"><input type="checkbox" checked /><span class="y-toggle__track"><span class="y-toggle__thumb"></span></span>Large</label>` },
     ],
     api: [
-      [".y-toggle", "class", "Label wrapper. Put a checkbox inside."],
+      [".y-toggle", "class", "Label wrapper. Put a checkbox inside. yeet.init() adds the squash-and-stretch + sound."],
       [".y-toggle__track / __thumb", "element", "Visual switch, must follow the input."],
-      ["checked", "attribute", "Native on/off state."],
+      [".y-toggle--daynight / --emoji / --label / --burst / --ink", "modifier", "Sun ↔ moon sky, emoji thumb (--off / --on), ON/OFF text, confetti when switched on, dark track."],
+      [".y-toggle--sm / --lg", "modifier", "Sizes."],
+      ["checked / disabled", "attribute", "Native on/off and disabled state."],
+      ["toggle:change", "event", "Bubbles from the label with { checked }."],
+      ["yeet.toggleFx(label)", "js", "Animate a toggle added after page load."],
     ],
   },
   {
@@ -173,7 +263,7 @@ export const components = [
   },
   {
     id: "tabs", name: "Tabs", emoji: "📑", category: "Navigation", tile: "wide", color: "purple",
-    desc: "A pill indicator that springs between tabs. Arrow keys move between them.",
+    desc: "Layered sections, one panel at a time. A pill indicator springs between tabs, plus underline, full-width, vertical and folder-sheet styles. Arrow keys, Home and End move between them.",
     mini: `<div class="y-tabs__list"><span class="y-tabs__pill" style="width:78px;transform:translateX(5px)"></span><span class="y-tabs__tab" style="color:var(--y-lime)">For you</span><span class="y-tabs__tab">Following</span></div>`,
     groups: [
       { label: "Default", layout: "block", html: `
@@ -188,9 +278,47 @@ export const components = [
   <div class="y-tabs__panel" role="tabpanel" hidden>👯 Posts from your besties. Wholesome only.</div>
   <div class="y-tabs__panel" role="tabpanel" hidden>📈 What everyone's talking about rn.</div>
 </div>` },
+      { label: "Underline", layout: "block", html: `
+<div class="y-tabs y-tabs--line" data-tabs>
+  <div class="y-tabs__list" role="tablist">
+    <span class="y-tabs__pill"></span>
+    <button class="y-tabs__tab" role="tab" aria-selected="true">Overview</button>
+    <button class="y-tabs__tab" role="tab" aria-selected="false">Specs</button>
+    <button class="y-tabs__tab" role="tab" aria-selected="false">Reviews (128)</button>
+  </div>
+  <div class="y-tabs__panel" role="tabpanel">Lightweight, loud, and it ships with zero dependencies besides GSAP.</div>
+  <div class="y-tabs__panel" role="tabpanel" hidden>Vanilla JS · CSS custom properties · 0 frameworks harmed.</div>
+  <div class="y-tabs__panel" role="tabpanel" hidden>⭐⭐⭐⭐⭐ "my landing page finally has a personality"</div>
+</div>` },
+      { label: "Folder (layered sections)", hint: "the picked sheet comes to the front", layout: "block", html: `
+<div class="y-tabs y-tabs--folder" data-tabs>
+  <div class="y-tabs__list" role="tablist">
+    <button class="y-tabs__tab" role="tab" aria-selected="true">📒 Notes</button>
+    <button class="y-tabs__tab" role="tab" aria-selected="false">🎨 Moodboard</button>
+    <button class="y-tabs__tab" role="tab" aria-selected="false">✅ Todo</button>
+  </div>
+  <div class="y-tabs__panel" role="tabpanel"><b>Notes.</b> Layered sections, one at a time, like a real folder.</div>
+  <div class="y-tabs__panel" role="tabpanel" hidden style="--panel:#fff0fa"><b>Moodboard.</b> Pink, chrome, a little chaotic.</div>
+  <div class="y-tabs__panel" role="tabpanel" hidden style="--panel:#eafff8"><b>Todo.</b> 1. ship 2. celebrate 3. repeat.</div>
+</div>` },
+      { label: "Vertical", hint: "↑ ↓ keys", layout: "block", html: `
+<div class="y-tabs y-tabs--vertical" data-tabs>
+  <div class="y-tabs__list" role="tablist" aria-orientation="vertical">
+    <span class="y-tabs__pill"></span>
+    <button class="y-tabs__tab" role="tab" aria-selected="true">👤 Profile</button>
+    <button class="y-tabs__tab" role="tab" aria-selected="false">🔔 Alerts</button>
+    <button class="y-tabs__tab" role="tab" aria-selected="false">🔒 Privacy</button>
+  </div>
+  <div class="y-tabs__panel" role="tabpanel">Your name, your bio, your vibe.</div>
+  <div class="y-tabs__panel" role="tabpanel" hidden>Pings, dings and things.</div>
+  <div class="y-tabs__panel" role="tabpanel" hidden>Who sees what. You're in charge.</div>
+</div>` },
     ],
     api: [
       ["[data-tabs]", "attribute", "Root. Initialised by yeet.init()."],
+      [".y-tabs--line / --block / --vertical / --folder", "modifier", "Underline indicator, full-width, side list, layered folder sheets (no pill needed)."],
+      ["Keyboard", "attribute", "Arrow keys (↑ ↓ when vertical), Home / End."],
+      ["--panel", "css var", "Folder panel color, per panel."],
       [".y-tabs__pill", "element", "Moving indicator, first child of the list."],
       [".y-tabs__tab", "element", "Tab button; aria-selected marks the active one."],
       [".y-tabs__panel", "element", "Panels, matched to tabs by order."],
@@ -512,7 +640,7 @@ box.el.addEventListener("filebox:change", (e) => console.log(e.detail.front, e.d
   },
   {
     id: "navbar", name: "Navbar", emoji: "🧭", category: "Navigation", tile: "wide", color: "yellow",
-    desc: "Floating pill nav: a blob that chases your cursor, rolling link text, a scroll-progress ring on the logo, glass mode + hide-on-scroll when fixed, and a circle-reveal mobile menu. The one at the top of this page is this.",
+    desc: "Floating pill nav: a blob that chases your cursor, rolling link text, a scroll-progress ring on the logo, glass mode + hide-on-scroll when fixed, and a circle-reveal mobile menu. The one at the top of this page is this. Plus a brutal bar, a magnifying dock, a mobile tab bar and an app sidebar.",
     mini: `<nav class="y-nav" style="width:100%"><span class="y-nav__mark" style="width:30px;height:30px">✦</span><div class="y-nav__links" style="margin:0 auto;display:flex"><span class="y-nav__blob" style="opacity:1;width:58px;transform:translateX(4px)"></span><span class="y-nav__link is-hot" style="font-size:.75rem">Shop</span><span class="y-nav__link" style="font-size:.75rem">Drops</span></div></nav>`,
     groups: [
       { label: "Default", hint: "hover the links", layout: "block", html: `
@@ -544,6 +672,40 @@ box.el.addEventListener("filebox:change", (e) => console.log(e.detail.front, e.d
   </div>
   <div class="y-nav__actions"><a class="y-btn y-btn--sm y-btn--ink" href="#hire">Hire us</a></div>
 </nav>` },
+      { label: "Brutal bar", hint: "underline grows on hover", layout: "block", html: `
+<nav class="y-bar" aria-label="Demo">
+  <a class="y-bar__logo" href="#navbar">ZINE✦</a>
+  <div class="y-bar__links"><a href="#navbar" aria-current="page">Issues</a><a href="#navbar">Merch</a><a href="#navbar">Events</a></div>
+  <a class="y-btn y-btn--sm y-btn--ink" href="#navbar">Subscribe</a>
+</nav>` },
+      { label: "Dock", hint: "hover: icons magnify · click: bounce", layout: "block", html: `
+<div style="display:flex;justify-content:center;padding-top:2.5rem">
+<nav class="y-dock" data-dock aria-label="Apps">
+  <button class="y-dock__item" data-label="Finder" data-bounce aria-current="true" style="--bg:#8ecbff">🗂️</button>
+  <button class="y-dock__item" data-label="Music" data-bounce style="--bg:var(--y-pink)">🎧</button>
+  <button class="y-dock__item" data-label="Photos" data-bounce style="--bg:var(--y-yellow)">🌻</button>
+  <button class="y-dock__item" data-label="Notes" data-bounce style="--bg:var(--y-lime)">📝</button>
+  <span class="y-dock__sep"></span>
+  <button class="y-dock__item" data-label="Trash" data-bounce>🗑️</button>
+</nav></div>` },
+      { label: "Tab bar (mobile)", hint: "tap: blob slides, icon hops", layout: "block", html: `
+<div style="display:flex;justify-content:center">
+<nav class="y-tabbar" data-tabbar aria-label="App">
+  <span class="y-tabbar__blob" aria-hidden="true"></span>
+  <a class="y-tabbar__item" href="#" aria-current="page"><i>🏠</i>Home</a>
+  <a class="y-tabbar__item" href="#"><i>🔍</i>Explore</a>
+  <a class="y-tabbar__item" href="#"><i>💬</i>Chats</a>
+  <a class="y-tabbar__item" href="#"><i>👤</i>Me</a>
+</nav></div>` },
+      { label: "Sidebar", layout: "block", html: `
+<nav class="y-sidebar" aria-label="Workspace">
+  <a class="y-sidebar__item" href="#navbar" aria-current="page"><i>🏠</i>Dashboard</a>
+  <a class="y-sidebar__item" href="#navbar"><i>📥</i>Inbox<small>12</small></a>
+  <a class="y-sidebar__item" href="#navbar"><i>📊</i>Analytics</a>
+  <span class="y-sidebar__label">Projects</span>
+  <a class="y-sidebar__item" href="#navbar"><i>🟣</i>Rebrand 2027</a>
+  <a class="y-sidebar__item" href="#navbar"><i>🟢</i>Summer drop</a>
+</nav>` },
     ],
     extraCode: [{ lang: "html", label: "fixed page nav: add these", src: `
 <header class="topbar">
@@ -567,6 +729,10 @@ box.el.addEventListener("filebox:change", (e) => console.log(e.detail.front, e.d
       [".y-nav__burger + .y-nav__sheet", "element", "Mobile menu (under 860px). Burger's aria-controls names the sheet id."],
       [".is-scrolled", "state", "Compact glass look. Added automatically with data-nav-fixed."],
       ["yeet.nav(el)", "js", "Init a navbar added after page load."],
+      [".y-bar / __logo / __links", "class", "Flat brutal bar; links grow an underline, aria-current keeps it."],
+      [".y-dock[data-dock] / .y-dock__item", "class", "Magnifying dock. data-label = tooltip, data-bounce = hop on click, data-magnify = max scale (1.7)."],
+      [".y-tabbar[data-tabbar]", "class", "Bottom app bar: .y-tabbar__blob + .y-tabbar__item (<i> icon + label). Fires tabbar:change."],
+      [".y-sidebar / __item / __label", "class", "Vertical app nav. aria-current marks the page, <small> is a count badge."],
     ],
   },
   {
@@ -1026,6 +1192,376 @@ document.querySelector("[data-kbd-test]").addEventListener("kbd:result", (e) => 
       ["[data-kbd-test=\"#board\"]", "attribute", "Typing test linked to a board: live WPM, accuracy, time; green when done. data-text sets your own line. Fires kbd:result."],
       ["--alpha / --mod / --acc1 / --acc2 / --space", "css var", "Keycap colors (and --alpha-ink, --mod-ink …) to make your own colorway."],
       ["yeet.kbd(el)", "js", "Returns { press, setProfile, setVolume, profile, volume, text, clear, destroy }."],
+    ],
+  },
+  {
+    id: "calendar", name: "Scrapbook Calendar", emoji: "🗓️", category: "Widgets", tile: "wide", color: "blue",
+    desc: "A spiral-bound planner page on grid paper. Your plans turn into washi tape, sticky notes, ticket stubs, stamps and polaroids. Tap a day to circle it in marker, jot a plan on the sticky note, flip months with a papery swoosh, and drag die-cut stickers onto the page. Comes in four themes and three bindings, and works fully from the keyboard.",
+    mini: `<div class="y-cal" data-cal data-demo data-theme="blue" style="--w:300px"></div>`,
+    groups: [
+      { label: "Planner", hint: "tap a day · ← → flip the page · drag stickers from the sheet · arrows / PgUp / PgDn on the keyboard", layout: "block", html: `
+<div class="y-cal" data-cal data-demo style="margin-inline:auto"></div>` },
+      { label: "Themes + bindings", hint: "data-theme = blue · candy · lab   ·   data-binding = top · left · clip", layout: "block", html: `
+<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:3rem;justify-items:center">
+  <div class="y-cal" data-cal data-demo data-theme="blue" data-binding="left" data-week-start="1" data-stickers="⭐,💙,🌊,✨,24/7,SPARKLING" style="--w:680px"></div>
+  <div class="y-cal" data-cal data-demo data-theme="candy" data-stickers="💖,🎂,⭐,🐰,🍰,D-DAY" style="--w:680px"></div>
+  <div class="y-cal" data-cal data-demo data-theme="lab" data-binding="clip" data-stickers="🧪,🔬,💡,🐯,TOP SECRET,CLASSIFIED" style="--w:680px"></div>
+</div>` },
+      { label: "Use case · comeback schedule", hint: "your own plans via data-events (JSON) · fixed month with data-month", layout: "block", html: `
+<div class="y-cal" data-cal data-theme="blue" data-month="2027-01" data-week-start="1" style="margin-inline:auto" data-events='[
+  {"date":"2027-01-04","title":"Prologue","time":"6 PM","kind":"tape"},
+  {"date":"2027-01-08","title":"Concept photo #1","kind":"note","color":"#d9e6ff"},
+  {"date":"2027-01-11","title":"Track list","kind":"ticket"},
+  {"date":"2027-01-15","title":"Highlight medley","kind":"tape","color":"purple"},
+  {"date":"2027-01-18","title":"Pop-up store","time":"1/18 – 1/31","kind":"note","color":"mint"},
+  {"date":"2027-01-20","title":"Teaser","kind":"sticker","emoji":"🎬"},
+  {"date":"2027-01-22","title":"D-DAY!","time":"7 PM","kind":"dday"},
+  {"date":"2027-01-22","title":"MV + album","kind":"tape","color":"pink"},
+  {"date":"2027-01-27","title":"Showcase","kind":"photo","emoji":"🌊"},
+  {"date":"2027-01-31","title":"Closing","kind":"stamp","color":"#1f3fbf"}
+]'></div>` },
+    ],
+    extraCode: [{ lang: "js", label: "control it from JS", src: `
+const cal = yeet.calendar(document.querySelector("[data-cal]"), {
+  events: await fetch("/api/plans").then((r) => r.json()),  // or data-events='[…]'
+});
+cal.add({ date: "2027-01-22", title: "Launch", kind: "dday", time: "7 PM" });
+cal.select("2027-01-22");   // circles it + opens the agenda note
+cal.next(); cal.prev(); cal.today();
+cal.setEvents(list);        // swap everything
+
+cal.el.addEventListener("cal:select", (e) => console.log(e.detail)); // { date, events }
+cal.el.addEventListener("cal:add", (e) => save(e.detail.event));    // typed on the sticky note
+cal.el.addEventListener("cal:sticker", (e) => console.log(e.detail)); // { month, stickers }` }],
+    api: [
+      ["[data-cal]", "attribute", "Root (.y-cal). Leave it empty: yeet.init() builds the binding, page, agenda note and sticker sheet."],
+      ["data-events='[…]'", "attribute", "JSON list of plans: { date: \"YYYY-MM-DD\", title, time?, kind?, color?, emoji?, img? }."],
+      ["kind", "attribute", "How a plan looks: tape (default) · note · ticket · stamp · dday · photo (emoji or img) · sticker (emoji)."],
+      ["color", "attribute", "Any CSS color or a yeet color name (pink, blue, lime, mint, purple, orange, yellow)."],
+      ["data-demo", "attribute", "Fills the shown month with sample plans (handy for prototypes)."],
+      ["data-theme", "attribute", "blue (one-ink zine), candy (lilac + pink), lab (clipboard). Default: yeet."],
+      ["data-binding", "attribute", "top (spiral, default) · left (spiral down the side) · clip (clipboard)."],
+      ["data-month / data-week-start / data-locale", "attribute", "Start month (YYYY-MM), first weekday (0 = Sun, 1 = Mon), and Intl locale for month + weekday names."],
+      ["data-stickers=\"⭐,💙,24/7\"", "attribute", "Comma list for the sticker sheet. Emoji become die-cut stickers, words become pill stickers."],
+      ["--w", "css var", "Planner width (default 760px). Below ~560px, plans collapse to colored dots and live in the agenda note."],
+      ["--paper / --ink / --month / --accent / --circle / --hl / --note / --board", "css var", "Make your own theme."],
+      ["Keyboard", "attribute", "Arrows move between days, Home / End jump to the first / last day, PgUp / PgDn flip the page, Delete peels a focused sticker."],
+      ["cal:select / add / remove / month / sticker", "event", "detail has { date, events } · { event } · { year, month } · { month, stickers }."],
+      ["yeet.calendar(el, opts)", "js", "opts: { events, stickers, weekStart, locale, binding, demo }. Returns { next, prev, today, go, select, add, remove, setEvents, events, selected, month, stickers }."],
+    ],
+  },
+  {
+    id: "date-picker", name: "Date Picker", emoji: "📅", category: "Forms", color: "pink",
+    desc: "Click the field and a bouncy month pops out. Pick one date or a range with a live hover preview, jump with presets, block past days or weekends, and drive it all from the keyboard. Works with plain forms through a hidden ISO value.",
+    mini: `<div class="y-dp__cal" style="padding:.5rem;width:190px;box-shadow:4px 4px 0 var(--y-ink)"><div class="y-dp__head" style="margin:0 0 .3rem"><b class="y-dp__title" style="font-size:.85rem">December</b><span>📅</span></div><div class="y-dp__grid">${Array.from({ length: 14 }, (_, i) => `<span class="y-dp__day" ${i === 9 ? 'aria-selected="true"' : ""} style="font-size:.65rem">${i + 7}</span>`).join("")}</div></div>`,
+    groups: [
+      { label: "Single date", hint: "click the field · arrows / PgUp / PgDn / Esc", html: `
+<div class="y-field" style="width:300px">
+  <span class="y-label">Delivery day</span>
+  <div data-datepicker data-min="today"><input class="y-input" name="delivery" /></div>
+  <span class="y-hint">past days are off the menu</span>
+</div>` },
+      { label: "Range", hint: "pick check-in, hover, pick check-out · or a preset", html: `
+<div class="y-field" style="width:320px">
+  <span class="y-label">Trip dates</span>
+  <div data-datepicker data-mode="range" data-presets data-min="today" data-week-start="1"><input class="y-input" name="trip" /></div>
+</div>` },
+      { label: "Inline · no weekends", layout: "block", html: `
+<div style="display:flex;justify-content:center"><div data-datepicker data-inline data-disable="weekends" data-min="today" style="max-width:300px"></div></div>` },
+    ],
+    extraCode: [{ lang: "js", label: "from JS", src: `
+const dp = yeet.datepicker(document.querySelector("[data-datepicker]"));
+dp.set("2027-01-22");                 // range: dp.set("2027-01-20", "2027-01-27")
+dp.value;                             // "2027-01-22"  ·  range → { start, end }
+dp.el.addEventListener("datepicker:change", (e) => {
+  console.log(e.detail);              // { date, start, end, value: "Jan 22, 2027" }
+});` }],
+    api: [
+      ["[data-datepicker]", "attribute", "Wrapper with an <input class=\"y-input\">. Its name moves to a hidden input holding the ISO date (range: start/end)."],
+      ["data-mode=\"range\"", "attribute", "Pick start + end, hover preview, nights count in the field."],
+      ["data-presets", "attribute", "Range only: Weekend / 1 week / 2 weeks buttons."],
+      ["data-inline", "attribute", "Always-open calendar, no input needed."],
+      ["data-min / data-max", "attribute", "YYYY-MM-DD or \"today\". Days outside are disabled."],
+      ["data-disable=\"weekends\"", "attribute", "Grey out Saturdays and Sundays."],
+      ["data-week-start / data-locale / data-value", "attribute", "First weekday (0 = Sun), Intl locale, starting value (range: a/b)."],
+      ["Keyboard", "attribute", "Enter / ↓ opens, arrows move, PgUp / PgDn change month, Home / End, Esc closes."],
+      ["datepicker:change", "event", "{ date, start, end, value }."],
+      ["yeet.datepicker(el, opts)", "js", "Returns { open, close, set, clear, value, label }."],
+    ],
+  },
+  {
+    id: "dialog", name: "Dialog", emoji: "💬", category: "Overlays", tile: "wide", color: "purple",
+    desc: "Built on the native <dialog>, so focus trapping, Esc and the top layer come free. yeet adds the bounce: pop-in alerts, confirm prompts that return a promise, form dialogs, bottom sheets and side drawers.",
+    mini: `<div class="y-dialog__panel" style="padding:.9rem;width:210px;box-shadow:5px 5px 0 var(--y-ink)"><div class="y-dialog__head" style="margin:0;padding:0;gap:.5rem"><span class="y-dialog__icon" style="width:32px;height:32px;font-size:1rem">🗑️</span><b style="font-family:var(--y-font-display)">Delete it?</b></div></div>`,
+    groups: [
+      { label: "Types", hint: "open each one", html: `
+<button class="y-btn" data-dialog-open="dlgAlert">Alert</button>
+<button class="y-btn y-btn--pink" data-dialog-open="dlgForm">Form dialog</button>
+<button class="y-btn y-btn--blue" data-dialog-open="dlgSheet">Bottom sheet</button>
+<button class="y-btn y-btn--ink" data-dialog-open="dlgSide">Side drawer</button>
+<button class="y-btn y-btn--danger" data-confirm="Delete 3 files?" data-confirm-body="They go to the trash for 30 days." data-confirm-ok="Delete" data-confirm-danger data-confirm-emoji="🗑️">Confirm (danger)</button>
+
+<dialog class="y-dialog" id="dlgAlert" aria-labelledby="dlgAlertT">
+  <div class="y-dialog__panel">
+    <button class="y-dialog__x" data-dialog-close aria-label="Close">✕</button>
+    <div class="y-dialog__head"><span class="y-dialog__icon">🎉</span><div><h2 class="y-dialog__title" id="dlgAlertT">You're in!</h2><p class="y-dialog__desc">Check your inbox for the magic link.</p></div></div>
+    <div class="y-dialog__actions"><button class="y-btn" data-dialog-close>Bet 👍</button></div>
+  </div>
+</dialog>
+
+<dialog class="y-dialog" id="dlgForm" aria-labelledby="dlgFormT">
+  <form method="dialog" class="y-dialog__panel">
+    <button class="y-dialog__x" type="button" data-dialog-close aria-label="Close">✕</button>
+    <div class="y-dialog__head"><span class="y-dialog__icon" style="--tone:var(--y-mint)">✏️</span><div><h2 class="y-dialog__title" id="dlgFormT">Edit profile</h2><p class="y-dialog__desc">Changes show up everywhere.</p></div></div>
+    <div class="y-dialog__body">
+      <label class="y-field"><span class="y-label">Display name</span><input class="y-input" name="name" value="mika" required /></label>
+      <label class="y-field"><span class="y-label">Bio</span><textarea class="y-textarea" name="bio" maxlength="80" data-count>making loud websites</textarea></label>
+    </div>
+    <div class="y-dialog__actions"><button class="y-btn y-btn--ghost" value="cancel" formnovalidate>Cancel</button><button class="y-btn y-btn--pink" value="save">Save</button></div>
+  </form>
+</dialog>
+
+<dialog class="y-dialog y-dialog--sheet" id="dlgSheet" aria-labelledby="dlgSheetT">
+  <div class="y-dialog__panel">
+    <h2 class="y-dialog__title" id="dlgSheetT">Share to…</h2>
+    <div class="y-dialog__body" style="grid-template-columns:repeat(4,1fr);text-align:center;font-size:2rem">
+      <button class="y-btn y-btn--icon" data-dialog-close aria-label="Messages">💬</button><button class="y-btn y-btn--icon y-btn--pink" data-dialog-close aria-label="Camera">📸</button><button class="y-btn y-btn--icon y-btn--blue" data-dialog-close aria-label="Mail">✉️</button><button class="y-btn y-btn--icon y-btn--ink" data-dialog-close aria-label="Copy link">🔗</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="y-dialog y-dialog--side" id="dlgSide" aria-labelledby="dlgSideT">
+  <div class="y-dialog__panel">
+    <button class="y-dialog__x" data-dialog-close aria-label="Close">✕</button>
+    <h2 class="y-dialog__title" id="dlgSideT">Filters</h2>
+    <div class="y-dialog__body">
+      <fieldset class="y-choices"><legend class="y-label" style="width:100%;margin-bottom:.4rem">Vibe</legend>
+        <label class="y-choice"><input type="checkbox" checked><span>🌊 Chill</span></label><label class="y-choice"><input type="checkbox"><span>⚡ Hype</span></label><label class="y-choice"><input type="checkbox"><span>🌙 Late</span></label>
+      </fieldset>
+      <label class="y-toggle"><input type="checkbox" checked /><span class="y-toggle__track"><span class="y-toggle__thumb"></span></span>In stock only</label>
+    </div>
+    <div class="y-dialog__actions"><button class="y-btn y-btn--block" data-dialog-close>Show 42 results</button></div>
+  </div>
+</dialog>` },
+    ],
+    extraCode: [{ lang: "js", label: "from JS", src: `
+yeet.dialog(document.getElementById("dlgForm")).open();
+
+// promise-based confirm, builds + cleans up its own <dialog>
+if (await yeet.confirm({ title: "Delete project?", body: "Can't undo this one.", ok: "Delete", danger: true, emoji: "🗑️" })) {
+  // …delete
+}
+
+document.getElementById("dlgForm").addEventListener("dialog:submit", (e) => {
+  console.log(e.detail);   // { value: "save", data: { name, bio } }
+});` }],
+    api: [
+      ["dialog.y-dialog", "class", "Native <dialog>. Put a .y-dialog__panel (or <form method=\"dialog\" class=\"y-dialog__panel\">) inside."],
+      ["data-dialog-open=\"id\"", "attribute", "On any button: opens that dialog; focus goes back to the button on close."],
+      ["data-dialog-close", "attribute", "Inside: animated close. Esc and backdrop clicks close too (data-static on the dialog stops that)."],
+      [".y-dialog__head / __icon / __title / __desc / __body / __actions / __x", "element", "Layout parts. __icon takes --tone."],
+      [".y-dialog--sheet / --side / --danger", "modifier", "Bottom sheet, right drawer, red alert look."],
+      ["data-confirm=\"Title\"", "attribute", "On a button: confirm dialog (data-confirm-body / -ok / -emoji / -danger). Fires confirm:result { ok }."],
+      ["dialog:open / dialog:close / dialog:submit", "event", "close → { value }, submit → { value, data } from the form."],
+      ["yeet.dialog(el) / yeet.confirm(opts)", "js", "{ open, close(value) } · confirm resolves true / false."],
+    ],
+  },
+  {
+    id: "field", name: "Field", emoji: "🧾", category: "Forms", tile: "wide", color: "blue",
+    desc: "Labels, controls and help text that wire themselves up: ids, aria-describedby, required stars, live character counts and error messages that shake in. Plus textarea, select, input groups, choice pills and fieldsets for grouped inputs.",
+    mini: `<div class="y-input-group" style="width:220px"><span class="y-input-group__addon">@</span><input class="y-input" placeholder="handle" tabindex="-1" /></div>`,
+    groups: [
+      { label: "Anatomy", hint: "type, then tab away", layout: "block", html: `
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem;max-width:760px;margin-inline:auto">
+  <div class="y-field" data-field="validate">
+    <label class="y-label">Email</label>
+    <input class="y-input" type="email" required placeholder="you@slay.com" data-error="That email looks a bit sus 👀" />
+    <span class="y-hint">We only send the good stuff.</span>
+    <span class="y-field__error"></span>
+  </div>
+  <div class="y-field">
+    <label class="y-label">Username <span class="y-field__opt">optional</span></label>
+    <div class="y-input-group"><span class="y-input-group__addon">yeet.so/</span><input class="y-input" placeholder="mika" /></div>
+    <span class="y-hint">Your public link.</span>
+  </div>
+  <div class="y-field">
+    <label class="y-label">Bio</label>
+    <textarea class="y-textarea" maxlength="120" data-count placeholder="say something iconic"></textarea>
+    <div class="y-field__foot"><span class="y-hint">Shows on your profile.</span></div>
+  </div>
+  <div class="y-field">
+    <label class="y-label">Pronouns</label>
+    <select class="y-select"><option>they/them</option><option>she/her</option><option>he/him</option><option>ask me</option></select>
+  </div>
+</div>` },
+      { label: "Grouped inputs", layout: "block", html: `
+<form class="y-fieldset" style="max-width:640px;margin-inline:auto" onsubmit="event.preventDefault()">
+  <legend>Shipping</legend>
+  <div class="y-fieldset__row">
+    <div class="y-field"><label class="y-label">First name</label><input class="y-input" required autocomplete="given-name" /></div>
+    <div class="y-field"><label class="y-label">Last name</label><input class="y-input" required autocomplete="family-name" /></div>
+  </div>
+  <div class="y-field y-field--inline"><label class="y-label">Phone</label><div class="y-input-group"><span class="y-input-group__addon">+1</span><input class="y-input" type="tel" placeholder="555 0123" /><button class="y-btn y-btn--sm" type="button">Verify</button></div></div>
+  <fieldset class="y-choices" aria-label="Speed">
+    <label class="y-choice"><input type="radio" name="ship" checked><span>🐢 Standard · free</span></label>
+    <label class="y-choice"><input type="radio" name="ship"><span>🚀 Express · $9</span></label>
+    <label class="y-choice"><input type="radio" name="ship"><span>⚡ Same day · $19</span></label>
+  </fieldset>
+  <label class="y-check"><input type="checkbox" checked /> Save for next time</label>
+</form>` },
+    ],
+    api: [
+      [".y-field", "class", "Stack of label + control + help. yeet.init() links ids + aria-describedby and marks required with a *."],
+      ["data-field=\"validate\"", "attribute", "Also shows a green ok state once valid."],
+      [".y-field__error", "element", "Filled with data-error (or the browser message) when invalid; replaces the hint."],
+      ["maxlength + data-count", "attribute", "On an input / textarea: live 12/120 counter (goes red at the limit)."],
+      [".y-field__opt / __req / __foot / --inline", "element", "\"optional\" tag, required star, footer row, label-beside-control layout."],
+      [".y-textarea / .y-select", "class", "Matching textarea and select."],
+      [".y-input-group / __addon", "class", "Prefix / suffix addons or a button glued to an input."],
+      [".y-fieldset / __row", "class", "Grouped inputs with a sticker legend; __row auto-fits columns."],
+      [".y-choices / .y-choice", "class", "Radio or checkbox pills."],
+      ["yeet.field(el)", "js", "Wire a field added after page load."],
+    ],
+  },
+  {
+    id: "message", name: "Message", emoji: "🗨️", category: "Display", tile: "wide", color: "lime",
+    desc: "Chat bubbles with an optional avatar, header (name + time), footer (actions, reactions, seen) and start / end / center alignment. A thread adds messages with a pop, shows a typing indicator and can stream a reply in word by word, like an AI assistant.",
+    mini: `<div class="y-msg" style="max-width:220px"><span class="y-msg__avatar">🐸</span><div class="y-msg__body"><div class="y-msg__bubble" style="padding:.4rem .7rem;font-size:.8rem">ok this slaps</div></div></div>`,
+    groups: [
+      { label: "Conversation", layout: "block", html: `
+<div class="y-thread" style="max-width:620px;margin-inline:auto">
+  <div class="y-msg y-msg--center"><div class="y-msg__body"><div class="y-msg__bubble">Today</div></div></div>
+  <div class="y-msg">
+    <span class="y-msg__avatar">🐸</span>
+    <div class="y-msg__body">
+      <div class="y-msg__header"><b>Jules</b><time>9:41</time></div>
+      <div class="y-msg__bubble"><p>did u see the new drop?? 👀</p></div>
+    </div>
+  </div>
+  <div class="y-msg y-msg--stack">
+    <span class="y-msg__avatar">🐸</span>
+    <div class="y-msg__body">
+      <div class="y-msg__bubble"><p>the chrome hoodie is unreal</p></div>
+      <div class="y-msg__footer"><span class="y-msg__react">🔥 3</span><span class="y-msg__react">😭 1</span></div>
+    </div>
+  </div>
+  <div class="y-msg y-msg--end">
+    <span class="y-msg__avatar" style="--bg:var(--y-pink)">🦄</span>
+    <div class="y-msg__body">
+      <div class="y-msg__header"><b>You</b><time>9:42</time></div>
+      <div class="y-msg__bubble"><p>already in my bag. not even sorry</p></div>
+      <div class="y-msg__footer">Seen ✓✓</div>
+    </div>
+  </div>
+  <div class="y-msg y-msg--plain">
+    <span class="y-msg__avatar" style="--bg:var(--y-yellow)">✦</span>
+    <div class="y-msg__body">
+      <div class="y-msg__header"><b>yeet AI</b></div>
+      <div class="y-msg__bubble"><p>Plain style, for assistant replies. Code works too: <code>yeet.init()</code></p></div>
+      <div class="y-msg__footer"><button class="y-msg__action" aria-label="Copy">📋</button><button class="y-msg__action y-like" aria-pressed="false" aria-label="Good reply">👍</button><button class="y-msg__action" aria-label="Retry">↻</button></div>
+    </div>
+  </div>
+</div>` },
+      { label: "Live thread", hint: "add a message · fake a reply that streams in", layout: "block", html: `
+<div style="max-width:620px;margin-inline:auto;display:grid;gap:1rem">
+  <div data-thread id="demoThread" style="min-height:120px"></div>
+  <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+    <button class="y-btn y-btn--sm" data-demo-msg="me">+ my message</button>
+    <button class="y-btn y-btn--sm y-btn--pink" data-demo-msg="them">+ their message</button>
+    <button class="y-btn y-btn--sm y-btn--ink" data-demo-msg="ai">✦ stream a reply</button>
+  </div>
+</div>` },
+    ],
+    extraCode: [{ lang: "js", label: "from JS", src: `
+const t = yeet.thread(document.querySelector("[data-thread]"));
+t.add({ text: "hey!", name: "You", time: "9:41", avatar: "🦄", align: "end" });
+t.typing(true, { avatar: "✦" });
+const reply = t.stream({ avatar: "✦", name: "yeet AI", variant: "plain" }, "Sure, here's the plan…");
+await reply.done;        // reply.stop() cuts it short
+
+// or build one element yourself
+document.body.append(yeet.message({ text: "hi", avatar: "🐸", reactions: ["🔥 2"] }));` }],
+    api: [
+      [".y-msg", "class", "Grid of .y-msg__avatar + .y-msg__body (__header, __bubble, __footer)."],
+      [".y-msg--end / --center", "modifier", "Right aligned (your messages) / centered system pill."],
+      [".y-msg--plain / --stack", "modifier", "No bubble (assistant style) / follow-up message from the same sender."],
+      [".y-msg__action / __react", "element", "Footer buttons (copy, 👍, retry) and reaction pills."],
+      ["--bubble / --bg", "css var", "Bubble color / avatar color."],
+      [".y-typing / .y-caret", "class", "Three bouncing dots / blinking cursor."],
+      ["[data-thread]", "attribute", "role=log, aria-live. yeet.thread(el) → { add, typing, stream, clear }. Put data-thread-scroll on a scrolling parent."],
+      ["yeet.message(opts)", "js", "{ text | html, name, time, avatar, align, variant, actions, reactions } → element."],
+    ],
+  },
+  {
+    id: "prompt-input", name: "Prompt Input", emoji: "✨", category: "Forms", tile: "wide", color: "yellow",
+    desc: "The message box from your favourite AI app. It grows as you type, Enter sends and Shift+Enter adds a line, files come in through 📎, drag-and-drop or paste (with image previews), and the send button turns into stop while a reply is running.",
+    mini: `<div class="y-prompt" style="width:240px;padding:.4rem .5rem;border-radius:18px;box-shadow:4px 4px 0 var(--y-ink)"><div class="y-prompt__bar"><span style="font-size:.8rem;color:#a8a2ad;flex:1">Ask anything…</span><span class="y-prompt__send" style="width:28px;height:28px;font-size:.8rem">↑</span></div></div>`,
+    groups: [
+      { label: "Default", hint: "type, drop a file, hit Enter", layout: "block", html: `
+<div style="display:flex;justify-content:center"><form class="y-prompt" data-prompt id="demoPrompt" data-placeholder="Ask yeet anything…" data-tools="🌐 Search,🧠 Think"></form></div>
+<p class="demo-out" id="demoPromptOut" style="text-align:center;font:600 .8rem var(--y-font-mono);color:var(--y-muted);margin-top:1rem">nothing sent yet</p>` },
+      { label: "Hand-written markup", layout: "block", html: `
+<div style="display:flex;justify-content:center">
+<form class="y-prompt" data-prompt style="max-width:560px">
+  <div class="y-prompt__files"></div>
+  <textarea class="y-prompt__input" rows="1" placeholder="Describe the vibe…" aria-label="Message"></textarea>
+  <div class="y-prompt__bar">
+    <label class="y-prompt__tool y-prompt__tool--icon" title="Attach"><input type="file" accept="image/*" multiple>🖼️</label>
+    <button type="button" class="y-prompt__tool" aria-pressed="true">🎨 Image</button>
+    <button type="submit" class="y-prompt__send" aria-label="Send" disabled style="margin-left:auto">↑</button>
+  </div>
+</form></div>` },
+    ],
+    extraCode: [{ lang: "js", label: "from JS", src: `
+const box = document.querySelector("[data-prompt]");
+box.addEventListener("prompt:submit", async (e) => {
+  const { text, files } = e.detail;     // call e.preventDefault() to keep the text
+  const p = yeet.prompt(box);
+  p.setBusy(true);                      // send ↑ becomes stop ■
+  await askYourAPI(text, files);
+  p.setBusy(false);
+});
+box.addEventListener("prompt:stop", () => controller.abort());` }],
+    api: [
+      ["[data-prompt]", "attribute", "On a <form>. Leave it empty and it builds the textarea, 📎, hint and send button."],
+      ["data-placeholder / data-tools / data-accept / data-max-files", "attribute", "Placeholder, comma list of toggle chips, allowed file types, file limit (6)."],
+      [".y-prompt__input / __files / __bar / __tool / __send", "element", "Parts, for hand-written markup."],
+      ["Keyboard", "attribute", "Enter sends, Shift+Enter new line, works with IME composition."],
+      ["prompt:submit", "event", "{ text, files }. Cancelable: preventDefault keeps the draft."],
+      ["prompt:stop / prompt:files", "event", "Stop pressed while busy / files added."],
+      ["yeet.prompt(form)", "js", "{ value, files, clear, focus, setBusy, addFiles, busy }."],
+    ],
+  },
+  {
+    id: "spinner", name: "Spinner", emoji: "🌀", category: "Feedback", color: "mint",
+    desc: "Loading indicators with personality: ring, bouncing dots, equalizer bars, orbit, ping, flipping box, morphing blob and a spinning emoji. Pure CSS, sized with --s and colored with --c.",
+    mini: `<span class="y-spinner y-spinner--dots"><i></i><i></i><i></i></span><span class="y-spinner y-spinner--bars"><i></i><i></i><i></i><i></i></span><span class="y-spinner y-spinner--blob"></span>`,
+    groups: [
+      { label: "Styles", html: `
+<span class="y-spinner" role="status" aria-label="Loading"></span>
+<span class="y-spinner y-spinner--dots" role="status" aria-label="Loading"><i></i><i></i><i></i></span>
+<span class="y-spinner y-spinner--bars" role="status" aria-label="Loading"><i></i><i></i><i></i><i></i></span>
+<span class="y-spinner y-spinner--orbit" role="status" aria-label="Loading"><i></i><i></i><i></i></span>
+<span class="y-spinner y-spinner--pulse" role="status" aria-label="Loading"></span>
+<span class="y-spinner y-spinner--flip" role="status" aria-label="Loading"></span>
+<span class="y-spinner y-spinner--blob" role="status" aria-label="Loading"></span>
+<span class="y-spinner y-spinner--emoji" role="status" aria-label="Loading">✦</span>` },
+      { label: "Sizes + colors", html: `
+<span class="y-spinner y-spinner--sm" role="status" aria-label="Loading"></span>
+<span class="y-spinner" style="--c:var(--y-pink);--c2:var(--y-yellow)" role="status" aria-label="Loading"></span>
+<span class="y-spinner y-spinner--lg" style="--c:var(--y-blue);--c2:var(--y-mint)" role="status" aria-label="Loading"></span>
+<span class="y-spinner y-spinner--emoji y-spinner--lg" role="status" aria-label="Loading">🍩</span>` },
+      { label: "In context", html: `
+<span class="y-loading" role="status"><span class="y-spinner y-spinner--dots y-spinner--sm"><i></i><i></i><i></i></span> Cooking your results…</span>
+<button class="y-btn y-btn--ink" disabled style="opacity:1"><span class="y-spinner y-spinner--sm" style="--c:var(--y-lime);--c2:#3a3842"></span> Uploading</button>` },
+    ],
+    api: [
+      [".y-spinner", "class", "Ring by default. Add role=\"status\" + aria-label."],
+      [".y-spinner--dots / --bars / --orbit", "modifier", "Need 3 / 4 / 3 empty <i> children."],
+      [".y-spinner--pulse / --flip / --blob / --emoji", "modifier", "No children (emoji: put the emoji inside)."],
+      [".y-spinner--sm / --lg", "modifier", "20px / 56px."],
+      ["--s / --c / --c2", "css var", "Size, main color, second color."],
+      [".y-loading", "class", "Spinner + text row."],
     ],
   },
 ];

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wander ✦ travel site template</title>
+  <meta name="description" content="A tourist / travel booking site built with yeet/ui." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Gaegu:wght@700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body class="ex-travel">
+  <header class="tv-top">
+    <nav class="y-bar tv-bar" aria-label="Main">
+      <a class="y-bar__logo" href="#top">wander<span style="color:var(--y-orange)">✦</span></a>
+      <div class="y-bar__links"><a href="#places">Places</a><a href="#plan">Plan</a><a href="#trip">Itinerary</a><a href="#faq">FAQ</a></div>
+      <button class="y-btn y-btn--sm y-btn--ink" data-dialog-open="signin">Sign in</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO + SEARCH -->
+    <section class="tv-hero">
+      <div class="tv-sky" aria-hidden="true">
+        <span class="tv-sun"></span>
+        <span class="tv-cloud" style="--x:8%;--y:20%;--s:1"></span>
+        <span class="tv-cloud" style="--x:58%;--y:9%;--s:.6"></span>
+        <span class="tv-plane">✈️</span>
+        <svg class="tv-waves" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0 70 C 180 20 360 120 540 70 S 900 20 1080 70 S 1360 120 1440 80 V160 H0Z" fill="#3d5afe"/><path d="M0 100 C 200 60 380 140 600 100 S 980 60 1180 100 S 1380 130 1440 110 V160 H0Z" fill="#8ecbff" stroke="#111014" stroke-width="3"/></svg>
+      </div>
+      <div class="ex-wrap tv-hero__inner">
+        <span class="y-badge y-badge--tilt" style="--bg:var(--y-yellow)">☀️ summer '27 drops are live</span>
+        <h1 class="tv-hero__title">Go somewhere<br /><span class="tv-loud">loud.</span></h1>
+        <p class="tv-hero__sub">Handpicked trips with tiny groups, local guides and zero boring bus tours.</p>
+        <form class="tv-search" id="search" novalidate>
+          <div class="y-field"><label class="y-label">Where to?</label><input class="y-input" name="where" list="places" placeholder="🌍 Anywhere fun" autocomplete="off" /></div>
+          <datalist id="places"><option value="Lisbon, Portugal"><option value="Kyoto, Japan"><option value="Bali, Indonesia"><option value="Reykjavík, Iceland"><option value="Mexico City"><option value="Cape Town"></datalist>
+          <div class="y-field"><label class="y-label">When?</label><div data-datepicker data-mode="range" data-presets data-min="today" data-week-start="1"><input class="y-input" name="when" /></div></div>
+          <div class="y-field"><label class="y-label">Who?</label><select class="y-select" name="who"><option>2 travelers</option><option>Just me</option><option>3–4 friends</option><option>Family (5+)</option></select></div>
+          <button class="y-btn y-btn--lg y-btn--pink tv-go" type="submit" id="goBtn">Find trips →</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="y-marquee" data-marquee style="--bg:var(--y-orange);--fg:var(--y-ink)">
+      <div class="y-marquee__track"><span class="y-marquee__item">🌊 Bali</span><span class="y-marquee__item">⛩️ Kyoto</span><span class="y-marquee__item">🌋 Iceland</span><span class="y-marquee__item">🌮 CDMX</span><span class="y-marquee__item">🐧 Cape Town</span><span class="y-marquee__item">🚋 Lisbon</span></div>
+    </div>
+
+    <!-- PLACES -->
+    <section class="ex-sec" id="places">
+      <div class="ex-wrap">
+        <div class="tv-head" data-reveal>
+          <div><span class="ex-kicker" style="--bg:var(--y-mint)">trending places</span><h2 class="ex-h2">Where the group chat<br />wants to go</h2></div>
+          <p class="tv-count" id="resultCount" aria-live="polite">6 trips</p>
+        </div>
+        <div class="y-tabs y-tabs--line tv-tabs" data-tabs id="placeTabs">
+          <div class="y-tabs__list" role="tablist">
+            <span class="y-tabs__pill"></span>
+            <button class="y-tabs__tab" role="tab" aria-selected="true" data-kind="all">All</button>
+            <button class="y-tabs__tab" role="tab" aria-selected="false" data-kind="beach">🏖️ Beach</button>
+            <button class="y-tabs__tab" role="tab" aria-selected="false" data-kind="city">🏙️ City</button>
+            <button class="y-tabs__tab" role="tab" aria-selected="false" data-kind="wild">🏔️ Wild</button>
+          </div>
+          <div class="y-tabs__panel" role="tabpanel"><div class="tv-grid" id="grid"></div></div>
+          <div class="y-tabs__panel" role="tabpanel" hidden></div>
+          <div class="y-tabs__panel" role="tabpanel" hidden></div>
+          <div class="y-tabs__panel" role="tabpanel" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAN -->
+    <section class="ex-sec tv-plan" id="plan">
+      <div class="ex-wrap tv-plan__inner">
+        <div data-reveal>
+          <span class="ex-kicker" style="--bg:var(--y-yellow)">trip planner</span>
+          <h2 class="ex-h2">Scrapbook your<br />whole trip.</h2>
+          <p class="ex-lead">Every booking lands on your planner as tape, tickets and polaroids. Tap a day to add plans, drag stickers on for the vibes.</p>
+          <div class="tv-planstats">
+            <article class="y-card y-card--stat"><span class="y-card__label">days away</span><span class="y-card__big" data-countup="9">9</span></article>
+            <article class="y-card y-card--stat" style="--bg:var(--y-lime)"><span class="y-card__label" style="color:var(--y-ink)">budget left</span><span class="y-card__big" data-countup="1240" data-prefix="$">$1,240</span></article>
+          </div>
+        </div>
+        <div class="y-cal" data-cal data-theme="blue" data-week-start="1" data-stickers="✈️,🌊,🍜,📸,⭐,PASSPORT" style="--w:640px" id="planner" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- ITINERARY -->
+    <section class="ex-sec" id="trip">
+      <div class="ex-wrap tv-trip">
+        <div data-reveal>
+          <span class="ex-kicker" style="--bg:var(--y-pink)">sample itinerary</span>
+          <h2 class="ex-h2">Kyoto in 3 days</h2>
+          <p class="ex-lead">Small group, max 8 people. Local guide, hand-picked ryokan, one very serious matcha ceremony.</p>
+          <button class="y-btn y-btn--lg y-btn--3d" style="margin-top:1.6rem" data-book="kyoto">Book Kyoto · $1,180</button>
+        </div>
+        <div class="y-tabs y-tabs--folder" data-tabs data-reveal>
+          <div class="y-tabs__list" role="tablist">
+            <button class="y-tabs__tab" role="tab" aria-selected="true">Day 1</button>
+            <button class="y-tabs__tab" role="tab" aria-selected="false">Day 2</button>
+            <button class="y-tabs__tab" role="tab" aria-selected="false">Day 3</button>
+          </div>
+          <div class="y-tabs__panel" role="tabpanel"><ol class="tv-steps"><li><b>08:00</b> Fushimi Inari before the crowds ⛩️</li><li><b>12:30</b> Nishiki market snack crawl 🍡</li><li><b>16:00</b> Check in to the ryokan, onsen time ♨️</li><li><b>19:00</b> Kaiseki dinner, 9 tiny courses</li></ol></div>
+          <div class="y-tabs__panel" role="tabpanel" hidden style="--panel:#fff0fa"><ol class="tv-steps"><li><b>07:30</b> Arashiyama bamboo grove 🎋</li><li><b>11:00</b> Monkey park (they're cheeky) 🐒</li><li><b>15:00</b> Matcha ceremony in Uji 🍵</li><li><b>20:00</b> Gion lantern walk</li></ol></div>
+          <div class="y-tabs__panel" role="tabpanel" hidden style="--panel:#eafff8"><ol class="tv-steps"><li><b>09:00</b> Kinkaku-ji, the golden one ✨</li><li><b>12:00</b> Ramen-making class 🍜</li><li><b>15:00</b> Vintage shopping on Teramachi</li><li><b>18:00</b> Sayonara karaoke 🎤</li></ol></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="ex-sec tv-reviews">
+      <div class="ex-wrap">
+        <span class="ex-kicker" style="--bg:var(--y-white)">reviews</span>
+        <h2 class="ex-h2" data-reveal>Travelers, unfiltered</h2>
+        <div class="tv-review-grid" data-reveal>
+          <div class="y-msg"><span class="y-msg__avatar" style="--bg:var(--y-yellow)">🐙</span><div class="y-msg__body"><div class="y-msg__header"><b>Priya</b><small>Bali · ⭐⭐⭐⭐⭐</small></div><div class="y-msg__bubble"><p>Our guide knew a waterfall with literally nobody there. I cried a little. 10/10.</p></div></div></div>
+          <div class="y-msg"><span class="y-msg__avatar" style="--bg:var(--y-mint)">🦖</span><div class="y-msg__body"><div class="y-msg__header"><b>Tom</b><small>Iceland · ⭐⭐⭐⭐⭐</small></div><div class="y-msg__bubble"><p>Saw the northern lights on night two. The hot chocolate stop was elite.</p></div></div></div>
+          <div class="y-msg"><span class="y-msg__avatar" style="--bg:var(--y-pink)">🦩</span><div class="y-msg__body"><div class="y-msg__header"><b>Lu</b><small>CDMX · ⭐⭐⭐⭐</small></div><div class="y-msg__bubble"><p>Ate 31 tacos in 4 days. Would do again. Bring stretchy pants.</p></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ + NEWSLETTER -->
+    <section class="ex-sec" id="faq">
+      <div class="ex-wrap tv-faq">
+        <div data-reveal>
+          <span class="ex-kicker" style="--bg:var(--y-lime)">faq</span>
+          <h2 class="ex-h2">Good questions</h2>
+          <div class="y-accordion" data-accordion>
+            <div class="y-accordion__item"><button class="y-accordion__trigger" aria-expanded="false">Can I cancel? <span class="y-accordion__icon">+</span></button><div class="y-accordion__panel"><div class="y-accordion__inner">Free cancellation up to 30 days before you fly. After that, you can move your trip once for free.</div></div></div>
+            <div class="y-accordion__item"><button class="y-accordion__trigger" aria-expanded="false">How big are the groups? <span class="y-accordion__icon">+</span></button><div class="y-accordion__panel"><div class="y-accordion__inner">Max 8 travelers plus a local guide. Small enough to fit in one ramen shop.</div></div></div>
+            <div class="y-accordion__item"><button class="y-accordion__trigger" aria-expanded="false">Are flights included? <span class="y-accordion__icon">+</span></button><div class="y-accordion__panel"><div class="y-accordion__inner">Nope, you book your own flights. We handle everything from the airport pickup on.</div></div></div>
+          </div>
+        </div>
+        <form class="tv-news" id="news" novalidate data-reveal>
+          <span class="tv-news__stamp" aria-hidden="true">✉️</span>
+          <h3>Postcards from Wander</h3>
+          <p>One email a month. Secret deals and places before they blow up.</p>
+          <div class="y-field">
+            <label class="y-label sr-only">Email</label>
+            <div class="y-input-group"><input class="y-input" type="email" required placeholder="you@email.com" aria-label="Email" /><button class="y-btn" type="submit">Join</button></div>
+          </div>
+          <label class="y-toggle y-toggle--sm"><input type="checkbox" checked /><span class="y-toggle__track"><span class="y-toggle__thumb"></span></span>Only send me last-minute deals</label>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ex-foot"><div class="ex-wrap"><span>© 2027 Wander, a made-up travel company. Built with yeet/ui.</span>
+    <nav class="y-dock" data-dock aria-label="Socials" style="height:62px"><a class="y-dock__item" href="#top" data-label="Instagram" style="--bg:var(--y-pink);width:42px;height:42px;font-size:1.2rem">📸</a><a class="y-dock__item" href="#top" data-label="TikTok" style="--bg:var(--y-mint);width:42px;height:42px;font-size:1.2rem">🎵</a><a class="y-dock__item" href="#top" data-label="YouTube" style="--bg:var(--y-yellow);width:42px;height:42px;font-size:1.2rem">▶️</a></nav>
+  </div></footer>
+
+  <!-- booking dialog -->
+  <dialog class="y-dialog" id="book" aria-labelledby="bookT">
+    <form method="dialog" class="y-dialog__panel tv-book">
+      <button class="y-dialog__x" type="button" data-dialog-close aria-label="Close">✕</button>
+      <div class="y-dialog__head"><span class="y-dialog__icon" id="bookEmoji" style="--tone:var(--y-mint)">🌊</span><div><h2 class="y-dialog__title" id="bookT">Book trip</h2><p class="y-dialog__desc" id="bookDesc">Pick your dates and crew.</p></div></div>
+      <div class="y-dialog__body">
+        <div class="y-field"><label class="y-label">Dates</label><div data-datepicker data-mode="range" data-presets data-min="today" data-week-start="1" id="bookDates"><input class="y-input" name="dates" required /></div></div>
+        <div class="y-field"><label class="y-label">Travelers</label>
+          <div class="y-btn-group" data-btn-group id="bookPeople" role="group" aria-label="Travelers"><button class="y-btn y-btn--sm" type="button" aria-pressed="false" value="1">1</button><button class="y-btn y-btn--sm" type="button" aria-pressed="true" value="2">2</button><button class="y-btn y-btn--sm" type="button" aria-pressed="false" value="3">3</button><button class="y-btn y-btn--sm" type="button" aria-pressed="false" value="4">4</button></div>
+        </div>
+        <label class="y-toggle"><input type="checkbox" id="bookIns" /><span class="y-toggle__track"><span class="y-toggle__thumb"></span></span>Add chill-cancel insurance (+$39 pp)</label>
+        <div class="tv-total"><span>Total</span><b id="bookTotal">$0</b></div>
+      </div>
+      <div class="y-dialog__actions"><button class="y-btn y-btn--ghost" value="cancel" formnovalidate>Not yet</button><button class="y-btn y-btn--pink" value="book">Book it ✈️</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="y-dialog" id="signin" aria-labelledby="signT">
+    <form method="dialog" class="y-dialog__panel">
+      <button class="y-dialog__x" type="button" data-dialog-close aria-label="Close">✕</button>
+      <div class="y-dialog__head"><span class="y-dialog__icon">👋</span><div><h2 class="y-dialog__title" id="signT">Welcome back</h2><p class="y-dialog__desc">We'll email you a magic link. No passwords.</p></div></div>
+      <div class="y-dialog__body"><div class="y-field"><label class="y-label">Email</label><input class="y-input" type="email" name="email" required placeholder="you@email.com" /></div></div>
+      <div class="y-dialog__actions"><button class="y-btn y-btn--block y-btn--ink" value="send">Send magic link ✨</button></div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/src/templates/travel.js"></script>
+</body>
+</html>
