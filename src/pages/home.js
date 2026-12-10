@@ -1,3 +1,4 @@
+import { track } from "../analytics.js";
 import { $, $$, gsap, ScrollTrigger, reduced, splitChars, initShell, components, yeet } from "../shell.js";
 
 /* ---------- headliners: 4 showpiece components, live ---------- */
@@ -50,7 +51,7 @@ await initShell();
 /* install pill: copy + a little pop */
 $(".hero__install").addEventListener("click", async (e) => {
   const b = e.currentTarget, label = $("i", b);
-  try { await navigator.clipboard.writeText(b.dataset.copy); } catch {}
+  try { await navigator.clipboard.writeText(b.dataset.copy); track("install_command_copied"); } catch {}
   label.textContent = "copied ✓";
   yeet.sound?.play?.("pop");
   gsap.fromTo(b, { scale: 0.94 }, { scale: 1, duration: 0.5, ease: "elastic.out(1.2, 0.4)" });

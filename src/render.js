@@ -110,8 +110,8 @@ export function docSection(c, i) {
     preview.dataset.bg = b.dataset.bg;
     gsap.fromTo(b, { scale: 0.6 }, { scale: 1, duration: 0.5, ease: "elastic.out(1.2, 0.4)" });
   }));
-  $("[data-copy]", sec).addEventListener("click", () => copy(blocks[0].src));
-  $$("[data-copy-block]", sec).forEach((b) => b.addEventListener("click", () => copy(blocks[+b.dataset.copyBlock].src)));
+  $("[data-copy]", sec).addEventListener("click", () => copy(blocks[0].src, undefined, { component_id: c.id, code_lang: blocks[0].lang }));
+  $$("[data-copy-block]", sec).forEach((b) => b.addEventListener("click", () => copy(blocks[+b.dataset.copyBlock].src, undefined, { component_id: c.id, code_lang: blocks[+b.dataset.copyBlock].lang })));
   return sec;
 }
 
