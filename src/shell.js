@@ -21,7 +21,7 @@ import { Draggable } from "gsap/Draggable";
 import { InertiaPlugin } from "gsap/InertiaPlugin";
 import { yeet } from "./components.js";
 import { components, colors } from "./registry.js";
-import { track } from "./analytics.js";
+import { track, log } from "./analytics.js";
 
 gsap.registerPlugin(ScrollTrigger, Flip, Draggable, InertiaPlugin);
 
@@ -52,9 +52,14 @@ export const hlCSS = (code) => esc(code)
   .replace(/(\/\*[\s\S]*?\*\/)/g, '<span class="c">$1</span>')
   .replace(/(--[\w-]+)(?=\s*:)/g, '<span class="a">$1</span>')
   .replace(/:\s*([^;\n{]+);/g, ': <span class="s">$1</span>;');
-export async function copy(text, label = "Copied! Go ship it.") {
-  try { await navigator.clipboard.writeText(text); yeet.toast(label, { emoji: "📋", bg: "var(--y-lime)" }); }
-  catch { yeet.toast("Clipboard said no 😭", { emoji: "🚫", bg: "var(--y-pink)" }); }
+export async function copy(text, label = "Copied! Go ship it.", meta = {}) {
+  try {
+    await navigator.clipboard.writeText(text);
+    track("snippet_copied", { page: nameFor(location.pathname), ...meta });
+    log("info", "snippet copied to clipboard", { page: nameFor(location.pathname), ...meta });
+    yeet.toast(label, { emoji: "📋", bg: "var(--y-lime)" });
+  }
+  catch { log("warn", "clipboard write blocked", { page: nameFor(location.pathname) }); yeet.toast("Clipboard said no 😭", { emoji: "🚫", bg: "var(--y-pink)" }); }
 }
 export function splitChars(node, cls = "char") {
   [...node.childNodes].forEach((child) => {
