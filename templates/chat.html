@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 </head>
-<body class="ex-chat">
+<body class="ex-chat cz-grain">
   <div class="chat">
     <div class="chat__scrim" data-side-close></div>
     <aside class="chat__side" id="side" aria-label="Chats">
@@ -47,15 +47,17 @@
             <option value="chaos">🌀 yeet-chaos · unhinged</option>
           </select>
         </label>
+        <span class="chat__buddy" aria-hidden="true" title="yeet"><span class="chat__eyes"><i><b></b></i><i><b></b></i></span></span>
         <div class="chat__top-actions">
           <button class="y-btn y-btn--sm y-btn--outline" data-dialog-open="share">↗ Share</button>
         </div>
       </header>
 
       <section class="chat__scroll" data-thread-scroll>
+        <div class="chat__blobs" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="chat__empty" id="empty">
-          <span class="chat__orb" aria-hidden="true">✦</span>
-          <h1 class="chat__hello"><span id="greet">Hey</span>, Mika.<br />What are we making?</h1>
+          <span class="chat__orb" aria-hidden="true"><span class="chat__eyes"><i><b></b></i><i><b></b></i></span><span class="chat__mouth"></span></span>
+          <h1 class="chat__hello" data-bouncy><span id="greet">Hey</span>, Mika.<br />What are we making?</h1>
           <div class="chat__ideas">
             <button class="chat__idea" style="--c:var(--y-lime)" data-idea="Write a hype launch tweet for our chrome hoodie drop"><i>🛍️</i><b>Hype a launch</b><small>tweet for a hoodie drop</small></button>
             <button class="chat__idea" style="--c:var(--y-pink)" data-idea="Show me a GSAP stagger animation for a card grid"><i>⚡</i><b>Code a stagger</b><small>GSAP card grid entrance</small></button>

@@ -1,8 +1,9 @@
 /* Wander travel site: built from yeet/ui
    bar · field + datepicker (range) + select · tabs (line, folder) · product cards + likes · spinner
    scrapbook calendar · stat cards · messages · accordion · input group · dialogs · toggle · dock */
-import { $, $$, gsap, yeet, reduced, boot, reveal } from "./base.js";
+import { $, $$, gsap, ScrollTrigger, yeet, reduced, boot, reveal } from "./base.js";
 import "./travel.css";
+import { cursor, bouncy, stickers, magnetic, skew, scrubRows, rain, spinBadge, rand } from "./crazy.js";
 
 const TRIPS = [
   { id: "bali", name: "Bali Waterfalls", where: "Indonesia", kind: "beach", emoji: "🌊", price: 890, days: 6, rating: 4.9, g: "#3dffc5,#3d5afe", tag: "best seller" },
@@ -17,22 +18,35 @@ const money = (n) => `$${n.toLocaleString()}`;
 /* render the trip cards before yeet.init() so tilt + like get wired */
 const card = (t) => `
   <article class="y-card y-card--product tv-card" data-tilt data-kind="${t.kind}">
-    <div class="y-card__media" style="--media:linear-gradient(135deg,${t.g})">${t.emoji}<span class="y-card__price">${money(t.price)} <small>/ person</small></span><span class="y-badge y-badge--tilt tv-tag">${t.tag}</span></div>
+    <div class="y-card__media" style="--media:linear-gradient(135deg,${t.g})"><span class="tv-emo">${t.emoji}</span><span class="y-card__price">${money(t.price)} <small>/ person</small></span><span class="y-badge y-badge--tilt tv-tag">${t.tag}</span></div>
     <h3 class="y-card__title">${t.name}</h3>
     <div class="y-card__meta"><span>📍 ${t.where}</span><span>· ${t.days} days</span><span class="tv-rating">· ⭐ ${t.rating.toFixed(1)}</span></div>
     <div class="y-card__row"><button class="y-btn y-btn--sm" data-book="${t.id}">Book trip</button><button class="y-like" aria-pressed="false" aria-label="Save ${t.name}">♡</button></div>
   </article>`;
 $("#grid").innerHTML = TRIPS.map(card).join("");
 
+$(".tv-hero").append(spinBadge("go loud ✦ go far ✦ go loud ✦ go far ✦ ", { size: 150, bg: "var(--y-lime)", emoji: "🧳" }));
 boot();
+bouncy(".tv-hero__title");
+$$(".tv-loud .cz-ch").forEach((c, i) => c.style.setProperty("--c", ["var(--y-orange)", "var(--y-pink)", "var(--y-lime)", "var(--y-blue)", "var(--y-yellow)"][i % 5]));
 reveal();
+cursor({ trail: ["✈️", "🌴", "☀️", "🌊", "🍹"] });
+stickers(".tv-stickers .cz-drag", { bounds: ".tv-hero" });
+magnetic(".tv-go, #spinBtn, .tv-hero .cz-badge");
+skew(".tv-card, .tv-review-grid .y-msg");
+scrubRows();
 
 /* hero motion */
 if (!reduced()) {
-  gsap.from(".tv-hero__inner > *", { y: 40, opacity: 0, duration: 0.8, ease: "power3.out", stagger: 0.1 });
-  gsap.to(".tv-plane", { x: "120vw", y: -60, rotation: -8, duration: 16, ease: "none", repeat: -1, delay: 0.6 });
+  gsap.from(".tv-hero__inner > *:not(h1)", { y: 40, opacity: 0, duration: 0.8, ease: "power3.out", stagger: 0.1, delay: 0.5 });
+  gsap.fromTo(".tv-plane", { x: () => -$(".tv-plane").offsetWidth - 40 }, { x: () => innerWidth + 40, y: -40, duration: 18, ease: "none", repeat: -1, delay: 0.6, invalidateOnRefresh: true });
+  gsap.to(".tv-plane__ico", { rotation: -8, y: -4, yoyo: true, repeat: -1, duration: 0.9, ease: "sine.inOut" });
+  gsap.to(".tv-sun__face", { scaleY: 0.1, duration: 0.08, yoyo: true, repeat: -1, repeatDelay: 3, ease: "none" });
+  /* cards flip in like boarding passes being dealt */
+  ScrollTrigger.batch(".tv-card", { start: "top 88%", once: true,
+    onEnter: (els) => gsap.from(els, { rotationY: -80, rotation: () => rand(-10, 10), y: 80, opacity: 0, transformPerspective: 900, duration: 0.9, ease: "back.out(1.6)", stagger: 0.1 }) });
   gsap.to(".tv-cloud", { x: 40, duration: 6, yoyo: true, repeat: -1, ease: "sine.inOut", stagger: 1.2 });
-  gsap.to(".tv-sun", { rotation: 360, duration: 40, repeat: -1, ease: "none" });
+  gsap.to(".tv-sun", { scale: 1.06, yoyo: true, repeat: -1, duration: 1.6, ease: "sine.inOut" });
 }
 
 /* tabs filter the same grid (it moves into the active panel) */
@@ -105,6 +119,7 @@ $("#bookIns").addEventListener("change", total);
 book.addEventListener("dialog:submit", (e) => {
   if (e.detail.value !== "book") return;
   yeet.burst({ x: innerWidth / 2, y: innerHeight / 2 }, { count: 30, spread: 180 });
+  rain([trip.emoji, "✈️", "🎉", "🧳"], 34);
   yeet.sound.play("chaching");
   yeet.toast(`${trip.name} booked! Pack light.`, { emoji: "✈️", bg: "var(--y-lime)" });
   const v = dates.value;
@@ -122,3 +137,50 @@ $("#news").addEventListener("submit", (e) => {
   yeet.toast("You're on the list. Postcards incoming!", { emoji: "📮", bg: "var(--y-yellow)" });
   input.value = "";
 });
+
+/* ---------- spin the globe: a 3-reel slot machine ---------- */
+const REELS = {
+  where: TRIPS.map((t) => [t.emoji, t.where, t.id]),
+  do: [["🍜", "eat everything"], ["🎤", "karaoke"], ["🏄", "surf badly"], ["📸", "photo walk"], ["🛶", "kayak"], ["🕺", "dance all night"]],
+  vibe: [["😌", "slow + cozy"], ["🔥", "full chaos"], ["💸", "fancy mode"], ["🎒", "backpacker"], ["🧘", "zen"], ["🤠", "yeehaw"]],
+};
+const LOOPS = 6;
+$$(".tv-reel").forEach((r) => {
+  const items = REELS[r.dataset.reel];
+  const cells = Array.from({ length: LOOPS }, () => items).flat();
+  r.innerHTML = `<div class="tv-reel__strip">${cells.map(([e, l]) => `<div class="tv-reel__cell"><i>${e}</i>${l}</div>`).join("")}</div>`;
+  r._pos = 0;
+});
+let spinning = false;
+function spin() {
+  if (spinning) return;
+  spinning = true;
+  $("#slotBook").hidden = true;
+  $("#slotOut").textContent = "spinning…";
+  yeet.sound.play("tick");
+  if (!reduced()) gsap.fromTo("#lever", { rotation: 0 }, { rotation: 160, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.in" });
+  const res = {};
+  const tl = gsap.timeline({ onComplete: done });
+  $$(".tv-reel").forEach((r, i) => {
+    const items = REELS[r.dataset.reel], n = items.length, h = r.offsetHeight;
+    const idx = Math.floor(Math.random() * n);
+    res[r.dataset.reel] = items[idx];
+    const strip = r.firstChild;
+    gsap.set(strip, { y: -r._pos * h });
+    tl.to(strip, { y: -((LOOPS - 1) * n + idx) * h, duration: reduced() ? 0 : 1.6 + i * 0.5, ease: "power4.out",
+      onComplete: () => { yeet.sound.play("thud"); if (!reduced()) gsap.fromTo(r, { y: -6 }, { y: 0, duration: 0.4, ease: "bounce.out" }); } }, 0);
+    r._pos = idx;
+  });
+  function done() {
+    spinning = false;
+    const pick = TRIPS.find((t) => t.id === res.where[2]);
+    $("#slotOut").textContent = `${pick.where}: ${res.do[1]}, ${res.vibe[1]} ${res.vibe[0]}`;
+    $("#slotBook").hidden = false;
+    $("#slotBook").dataset.book = pick.id;
+    yeet.burst($("#slotOut"), { count: 26, spread: 160 });
+    yeet.sound.play("chaching");
+    if (!reduced()) gsap.fromTo("#slot", { rotation: -1.5 }, { rotation: 0, duration: 0.6, ease: "elastic.out(1.5, 0.3)" });
+  }
+}
+$("#spinBtn").addEventListener("click", spin);
+$("#lever").addEventListener("click", spin);

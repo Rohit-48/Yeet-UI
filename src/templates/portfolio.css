@@ -52,3 +52,24 @@
   .pf-sticker { font-size: .78rem; }
   .pf-hero__art { max-width: 280px; }
 }
+
+/* ---------- crazy layer ---------- */
+.pf-hero { position: relative; }
+.pf-hero__title { font-size: clamp(2.8rem, 7.6vw, 6.4rem); }
+.pf-hero__title .ex-scribble { color: var(--y-ink); }
+.pf-hero__title .ex-scribble .cz-ch { color: var(--y-ink); }
+.pf-wiggle .cz-ch { color: var(--y-pink); -webkit-text-stroke: 2px var(--y-ink); paint-order: stroke fill; text-shadow: 4px 4px 0 var(--y-ink); }
+.pf-wiggle { -webkit-text-stroke: 0; text-shadow: none; }
+.pf-sticker { z-index: 3; }
+.pf-sticker--round { width: 74px; height: 74px; padding: 0; display: grid; place-items: center; border-radius: 50%; font-size: 2.1rem; }
+.pf-face { z-index: 1; animation: pf-bob 3s ease-in-out infinite; }
+@keyframes pf-bob { 50% { translate: 0 -12px; rotate: 3deg; } }
+.pf-eyes { position: absolute; z-index: 2; left: 50%; top: 13%; translate: -50% 0; display: flex; gap: 10px; pointer-events: none; }
+.pf-eye { width: 54px; height: 54px; border-radius: 50%; background: #fff; border: var(--y-border); display: grid; place-items: center; box-shadow: 3px 3px 0 var(--y-ink); }
+.pf-eye i { width: 22px; height: 22px; border-radius: 50%; background: var(--y-ink); }
+.pf-hero .cz-badge { left: 50%; bottom: -30px; }
+.pf-proj .y-card__media { transition: filter .3s; }
+.pf-proj:hover .y-card__media { filter: saturate(1.4) hue-rotate(-12deg); }
+.ex-folio.is-night .cz-giant__row { -webkit-text-stroke-color: var(--y-paper); }
+@media (max-width: 860px) { .pf-hero .cz-badge { display: none; } }
+@media (max-width: 560px) { .pf-eye { width: 40px; height: 40px; } .pf-eye i { width: 16px; height: 16px; } .pf-sticker--round { width: 56px; height: 56px; font-size: 1.5rem; } }

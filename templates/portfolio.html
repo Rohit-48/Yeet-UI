@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 </head>
-<body class="ex-folio">
+<body class="ex-folio cz-grain">
   <header class="pf-top">
     <nav class="y-bar pf-bar" aria-label="Main">
       <a class="y-bar__logo" href="#top">rae<span style="color:var(--y-pink)">✦</span>okafor</a>
@@ -24,7 +24,7 @@
     <section class="pf-hero ex-wrap">
       <div class="pf-hero__text">
         <span class="y-badge y-badge--dot" style="--bg:var(--y-mint)">available from Feb 2027</span>
-        <h1 class="pf-hero__title">I design + build <span class="ex-scribble">loud</span> websites<br />that people <span class="pf-wiggle">remember</span>.</h1>
+        <h1 class="pf-hero__title" data-bouncy>I design + build <span class="ex-scribble">loud</span> websites<br />that people <span class="pf-wiggle">remember</span>.</h1>
         <p class="ex-lead">Rae Okafor. Independent designer and front-end dev in Lisbon. Brands, launches and interactive sites for teams who'd rather be fun than forgettable.</p>
         <div class="pf-hero__cta">
           <a class="y-btn y-btn--lg y-btn--pink y-btn--wiggle" href="#work"><span class="y-btn__emoji">👀</span> See the work</a>
@@ -32,19 +32,28 @@
         </div>
       </div>
       <div class="pf-hero__art" aria-hidden="true">
+        <div class="pf-eyes"><span class="pf-eye"><i></i></span><span class="pf-eye"><i></i></span></div>
         <div class="pf-blob"></div>
         <div class="pf-face">🧑🏾‍🎨</div>
-        <span class="pf-sticker" style="--x:2%;--y:8%;--r:-12deg;background:var(--y-lime)">10 yrs</span>
-        <span class="pf-sticker" style="--x:66%;--y:2%;--r:10deg;background:var(--y-yellow)">GSAP nerd</span>
-        <span class="pf-sticker" style="--x:70%;--y:78%;--r:-6deg;background:var(--y-pink)">40+ launches</span>
+        <span class="pf-sticker cz-drag" style="--x:2%;--y:8%;--r:-12deg;background:var(--y-lime)">10 yrs</span>
+        <span class="pf-sticker cz-drag" style="--x:66%;--y:2%;--r:10deg;background:var(--y-yellow)">GSAP nerd</span>
+        <span class="pf-sticker cz-drag" style="--x:70%;--y:78%;--r:-6deg;background:var(--y-pink)">40+ launches</span>
+        <span class="pf-sticker cz-drag" style="--x:-6%;--y:46%;--r:8deg;background:#8ecbff">☕ x118</span>
+        <span class="pf-sticker cz-drag pf-sticker--round" style="--x:80%;--y:26%;--r:-10deg;background:var(--y-mint)">🎧</span>
+        <span class="pf-sticker cz-drag pf-sticker--round" style="--x:18%;--y:84%;--r:14deg;background:var(--y-orange)">🔥</span>
         <span class="pf-emoji" style="--x:8%;--y:72%">✦</span>
         <span class="pf-emoji" style="--x:88%;--y:40%">💿</span>
       </div>
     </section>
 
-    <div class="y-marquee" data-marquee style="--bg:var(--y-ink);--fg:var(--y-lime)">
-      <div class="y-marquee__track">
-        <span class="y-marquee__item">Brand identity ✦</span><span class="y-marquee__item">Web design ✦</span><span class="y-marquee__item">Creative dev ✦</span><span class="y-marquee__item">Motion ✦</span><span class="y-marquee__item">Design systems ✦</span><span class="y-marquee__item">Launch sites ✦</span>
+    <div class="cz-x" aria-hidden="true">
+      <div class="y-marquee" data-marquee style="--bg:var(--y-ink);--fg:var(--y-lime)">
+        <div class="y-marquee__track">
+          <span class="y-marquee__item">Brand identity ✦</span><span class="y-marquee__item">Web design ✦</span><span class="y-marquee__item">Creative dev ✦</span><span class="y-marquee__item">Motion ✦</span><span class="y-marquee__item">Design systems ✦</span><span class="y-marquee__item">Launch sites ✦</span>
+        </div>
+      </div>
+      <div class="y-marquee" data-marquee data-reverse style="--bg:var(--y-pink);--fg:var(--y-ink)">
+        <div class="y-marquee__track"><span class="y-marquee__item">no boring websites 🚫</span><span class="y-marquee__item">pixels with personality ✦</span><span class="y-marquee__item">ship it loud 📣</span></div>
       </div>
     </div>
 
@@ -61,37 +70,37 @@
           </div>
         </div>
         <div class="pf-grid" id="projects">
-          <article class="y-card y-card--product pf-proj" data-tilt data-tags="web motion">
+          <article class="y-card y-card--product pf-proj" data-tilt data-cursor="view ↗" data-tags="web motion">
             <div class="y-card__media" style="--media:linear-gradient(135deg,#ffe14d,#ff7a1a)">🍋<span class="y-card__price">2026</span></div>
             <h3 class="y-card__title">Sour Club</h3>
             <div class="y-card__meta"><span>Launch site</span><span>· +212% signups</span></div>
             <div class="y-card__row"><span class="pf-tags"><span class="y-badge">web</span><span class="y-badge" style="--bg:var(--y-pink)">motion</span></span><button class="y-btn y-btn--icon y-btn--sm" data-case="Sour Club" aria-label="Open Sour Club case study">↗</button></div>
           </article>
-          <article class="y-card y-card--product pf-proj" data-tilt data-tags="brand">
+          <article class="y-card y-card--product pf-proj" data-tilt data-cursor="view ↗" data-tags="brand">
             <div class="y-card__media" style="--media:linear-gradient(135deg,#3dffc5,#3d5afe)">🐸<span class="y-card__price">2025</span></div>
             <h3 class="y-card__title">Ribbit Café</h3>
             <div class="y-card__meta"><span>Brand identity</span><span>· 3 locations</span></div>
             <div class="y-card__row"><span class="pf-tags"><span class="y-badge" style="--bg:var(--y-mint)">brand</span></span><button class="y-btn y-btn--icon y-btn--sm" data-case="Ribbit Café" aria-label="Open Ribbit Café case study">↗</button></div>
           </article>
-          <article class="y-card y-card--product pf-proj" data-tilt data-tags="web">
+          <article class="y-card y-card--product pf-proj" data-tilt data-cursor="view ↗" data-tags="web">
             <div class="y-card__media" style="--media:linear-gradient(135deg,#ffd1e8,#9b5cff)">🎧<span class="y-card__price">2025</span></div>
             <h3 class="y-card__title">Loopkit</h3>
             <div class="y-card__meta"><span>Product site + docs</span><span>· Awwwards SOTD</span></div>
             <div class="y-card__row"><span class="pf-tags"><span class="y-badge">web</span></span><button class="y-btn y-btn--icon y-btn--sm" data-case="Loopkit" aria-label="Open Loopkit case study">↗</button></div>
           </article>
-          <article class="y-card y-card--product pf-proj" data-tilt data-tags="motion brand">
+          <article class="y-card y-card--product pf-proj" data-tilt data-cursor="view ↗" data-tags="motion brand">
             <div class="y-card__media" style="--media:linear-gradient(135deg,#c6ff3d,#3dffc5)">🌀<span class="y-card__price">2024</span></div>
             <h3 class="y-card__title">Swirl Studio</h3>
             <div class="y-card__meta"><span>Logo + motion kit</span><span>· 24 animations</span></div>
             <div class="y-card__row"><span class="pf-tags"><span class="y-badge" style="--bg:var(--y-mint)">brand</span><span class="y-badge" style="--bg:var(--y-pink)">motion</span></span><button class="y-btn y-btn--icon y-btn--sm" data-case="Swirl Studio" aria-label="Open Swirl Studio case study">↗</button></div>
           </article>
-          <article class="y-card y-card--product pf-proj" data-tilt data-tags="web">
+          <article class="y-card y-card--product pf-proj" data-tilt data-cursor="view ↗" data-tags="web">
             <div class="y-card__media" style="--media:linear-gradient(135deg,#8ecbff,#3d5afe)">🛸<span class="y-card__price">2024</span></div>
             <h3 class="y-card__title">Orbit Bank</h3>
             <div class="y-card__meta"><span>Fintech onboarding</span><span>· -38% drop-off</span></div>
             <div class="y-card__row"><span class="pf-tags"><span class="y-badge">web</span></span><button class="y-btn y-btn--icon y-btn--sm" data-case="Orbit Bank" aria-label="Open Orbit Bank case study">↗</button></div>
           </article>
-          <article class="y-card y-card--product pf-proj" data-tilt data-tags="motion">
+          <article class="y-card y-card--product pf-proj" data-tilt data-cursor="view ↗" data-tags="motion">
             <div class="y-card__media" style="--media:linear-gradient(135deg,#ff4fd8,#ff7a1a)">🎬<span class="y-card__price">2023</span></div>
             <h3 class="y-card__title">Neon Nights</h3>
             <div class="y-card__meta"><span>Festival titles</span><span>· 1.2M views</span></div>
@@ -107,6 +116,11 @@
       <article class="y-card y-card--stat" style="--bg:var(--y-yellow)"><span class="y-card__label" style="color:var(--y-ink)">avg. conversion lift</span><span class="y-card__big" data-countup="64" data-suffix="%">64%</span><span class="y-badge y-card__delta" style="--bg:var(--y-white)">▲ measured</span></article>
       <article class="y-card y-card--stat" style="--bg:var(--y-ink);color:var(--y-paper)"><span class="y-card__label" style="color:#b7b1bf">coffees / project</span><span class="y-card__big" data-countup="118">118</span><span class="y-badge y-card__delta" style="--bg:var(--y-pink)">send help</span></article>
     </section>
+
+    <div class="cz-giant" aria-hidden="true">
+      <div class="cz-giant__row">make it <b>loud</b> ✦ make it <b>weird</b> ✦ make it <b>loud</b></div>
+      <div class="cz-giant__row" style="--fill:var(--y-lime)">ship it <b>🚀</b> ship it <b>🚀</b> ship it <b>🚀</b></div>
+    </div>
 
     <!-- ABOUT -->
     <section class="ex-sec" id="about">

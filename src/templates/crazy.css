@@ -1,0 +1,49 @@
+/* crazy.js extras */
+.cz-has-cursor, .cz-has-cursor * { cursor: none !important; }
+.cz-cursor { position: fixed; left: 0; top: 0; z-index: 9999; width: 22px; height: 22px; margin: -11px 0 0 -11px; pointer-events: none; display: grid; place-items: center;
+  border-radius: 50%; background: var(--y-pink); border: 3px solid var(--y-ink); transition: width .25s var(--y-ease-bounce), height .25s var(--y-ease-bounce), margin .25s var(--y-ease-bounce), background .2s; }
+.cz-cursor.is-hot { width: 54px; height: 54px; margin: -27px 0 0 -27px; background: var(--y-lime); mix-blend-mode: multiply; }
+.cz-cursor.is-label { width: 96px; height: 96px; margin: -48px 0 0 -48px; background: var(--y-yellow); mix-blend-mode: normal; }
+.cz-cursor span { font: 800 .82rem/1 var(--y-font-display); text-transform: uppercase; letter-spacing: .02em; color: var(--y-ink); text-align: center; }
+.cz-trail, .cz-rain { position: fixed; z-index: 9998; pointer-events: none; font-style: normal; line-height: 1; translate: -50% -50%; }
+.cz-trail { font-size: 1.4rem; }
+.cz-rain { top: 0; z-index: 9997; filter: drop-shadow(3px 3px 0 rgb(17 16 20 / .35)); }
+
+.cz-ch { display: inline-block; will-change: transform; }
+.cz-w { white-space: nowrap; }
+
+.cz-drag { position: absolute; z-index: 5; touch-action: none; user-select: none; cursor: grab; }
+.cz-drag:active { cursor: grabbing; }
+.cz-stk { display: inline-flex; align-items: center; gap: .35em; padding: .45em .85em; font: 800 1rem/1 var(--y-font-display); white-space: nowrap; color: var(--y-ink);
+  background: var(--bg, var(--y-yellow)); border: var(--y-border); border-radius: 14px; box-shadow: 4px 4px 0 var(--y-ink); }
+.cz-stk--round { width: 92px; height: 92px; justify-content: center; border-radius: 50%; font-size: 2.6rem; padding: 0; }
+.cz-stk--stamp { padding: .6em .9em; border-style: dashed; border-radius: 6px; font: 700 .9rem var(--y-font-mono); letter-spacing: .1em; text-transform: uppercase; }
+
+.cz-badge { position: absolute; width: var(--size); height: var(--size); display: grid; place-items: center; z-index: 4; }
+.cz-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; background: var(--bg); border: var(--y-border); box-shadow: 5px 5px 0 var(--y-ink); animation: cz-spin 12s linear infinite; overflow: visible; }
+.cz-badge text { font: 800 18px var(--y-font-mono); letter-spacing: 1.5px; text-transform: uppercase; fill: var(--y-ink); }
+.cz-badge b { position: relative; font-size: calc(var(--size) * .3); line-height: 1; }
+@keyframes cz-spin { to { rotate: 360deg; } }
+
+/* two marquee bands crossing in an X */
+.cz-x { position: relative; height: 210px; overflow: clip; display: grid; place-items: center; }
+.cz-x > .y-marquee { position: absolute; left: -5%; width: 110%; }
+.cz-x > .y-marquee:first-child { rotate: -4deg; }
+.cz-x > .y-marquee:last-child { rotate: 3.5deg; }
+.cz-x .y-marquee__item { font-size: clamp(1.4rem, 3vw, 2.2rem); }
+
+/* giant outline words that scrub sideways */
+.cz-giant { overflow: clip; padding: 1rem 0; pointer-events: none; user-select: none; }
+.cz-giant__row { white-space: nowrap; font: 800 clamp(4.5rem, 14vw, 12rem)/.95 var(--y-font-display); letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 3px var(--y-ink); }
+.cz-giant__row b { color: var(--fill, var(--y-pink)); -webkit-text-stroke: 3px var(--y-ink); paint-order: stroke fill; }
+
+/* grain over everything for a printed-poster feel */
+.cz-grain::after { content: ""; position: fixed; inset: 0; z-index: 9990; pointer-events: none; opacity: .07; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+@media (prefers-reduced-motion: reduce) { .cz-badge svg { animation: none; } }
+@media (max-width: 640px) {
+  .cz-x { height: 150px; }
+  .cz-stk { font-size: .8rem; }
+  .cz-stk--round { width: 64px; height: 64px; font-size: 1.8rem; }
+}

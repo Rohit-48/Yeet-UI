@@ -1,19 +1,41 @@
 /* Rae Okafor portfolio: built from yeet/ui
    bar · buttons · cards (product, stat) · btn-group filter · marquee · tabs (folder, line) · toggle
    messages · fieldset + fields + datepicker · dock · dialogs · toast + confetti */
-import { $, $$, gsap, yeet, reduced, boot, reveal } from "./base.js";
+import { $, $$, gsap, ScrollTrigger, yeet, reduced, boot, reveal } from "./base.js";
 import "./portfolio.css";
+import { cursor, bouncy, stickers, magnetic, skew, scrubRows, rain, spinBadge, rand } from "./crazy.js";
 
+$(".pf-hero").append(spinBadge("for hire ✦ say hi ✦ for hire ✦ say hi ✦ ", { size: 140, bg: "var(--y-yellow)", emoji: "👋" }));
 boot();
+bouncy(".pf-hero__title", { delay: 0.2 });
 reveal();
+cursor({ trail: ["✦", "✏️", "🎨", "💿", "⭐"] });
+stickers(".pf-hero__art .cz-drag", { bounds: ".pf-hero" });
+magnetic(".pf-hero__cta .y-btn, .pf-hero .cz-badge, #sendBtn");
+skew(".pf-proj");
+scrubRows();
+
+/* googly eyes follow the pointer */
+const pupils = $$(".pf-eye i");
+if (!reduced()) {
+  const movers = pupils.map((p) => ({ p, x: gsap.quickTo(p, "x", { duration: 0.3 }), y: gsap.quickTo(p, "y", { duration: 0.3 }) }));
+  addEventListener("pointermove", (e) => movers.forEach(({ p, x, y }) => {
+    const r = p.parentElement.getBoundingClientRect(), a = Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2);
+    x(Math.cos(a) * 11); y(Math.sin(a) * 11);
+  }), { passive: true });
+  gsap.to(".pf-eye", { scaleY: 0.1, duration: 0.07, yoyo: true, repeat: -1, repeatDelay: 2.8, ease: "none" });
+}
+
+/* project cards get dealt onto the table */
+if (!reduced()) ScrollTrigger.batch(".pf-proj", { start: "top 88%", once: true,
+  onEnter: (els) => gsap.from(els, { y: 140, x: () => rand(-80, 80), rotation: () => rand(-25, 25), opacity: 0, duration: 0.9, ease: "back.out(1.5)", stagger: 0.09 }) });
 
 /* hero entrance */
 if (!reduced()) {
   gsap.timeline()
-    .from(".pf-hero__text > *", { y: 40, opacity: 0, duration: 0.8, ease: "power3.out", stagger: 0.1 })
+    .from(".pf-hero__text > *:not(h1)", { y: 40, opacity: 0, duration: 0.8, ease: "power3.out", stagger: 0.1 })
     .from(".pf-face", { scale: 0, rotation: -30, duration: 0.9, ease: "back.out(2)" }, 0.2)
-    .from(".pf-sticker, .pf-emoji", { scale: 0, rotation: () => gsap.utils.random(-40, 40), duration: 0.6, ease: "back.out(3)", stagger: 0.08 }, 0.5);
-  gsap.to(".pf-wiggle", { rotation: 3, yoyo: true, repeat: -1, duration: 0.9, ease: "sine.inOut" });
+    .from(".pf-emoji, .pf-eyes", { scale: 0, rotation: () => gsap.utils.random(-40, 40), duration: 0.6, ease: "back.out(3)", stagger: 0.08 }, 0.5);
   gsap.to(".pf-emoji", { y: -14, yoyo: true, repeat: -1, duration: 1.6, ease: "sine.inOut", stagger: 0.4 });
 }
 
@@ -34,7 +56,10 @@ $$("[data-case]").forEach((b) => b.addEventListener("click", () => {
 }));
 
 /* night owl toggle */
-$("#nightToggle").addEventListener("change", (e) => document.body.classList.toggle("is-night", e.target.checked));
+$("#nightToggle").addEventListener("change", (e) => {
+  document.body.classList.toggle("is-night", e.target.checked);
+  rain(e.target.checked ? ["🌙", "⭐", "🦉", "✨"] : ["☀️", "🌼", "🐝"], 24);
+});
 
 /* hire dialog */
 $("#hire").addEventListener("dialog:submit", (e) => {
@@ -59,6 +84,7 @@ $("#contactForm").addEventListener("submit", (e) => {
   setTimeout(() => {
     btn.innerHTML = "Sent ✓";
     yeet.burst(btn, { count: 24, spread: 120 });
+    rain(["🚀", "💌", "✨", "🎉"], 30);
     yeet.sound.play("chaching");
     yeet.toast(`Thanks ${form.elements.namedItem("name").value.split(" ")[0]}! Talk soon.`, { emoji: "🎉", bg: "var(--y-lime)" });
     setTimeout(() => { form.reset(); form.querySelectorAll(".is-ok").forEach((f) => f.classList.remove("is-ok")); btn.innerHTML = label; btn.disabled = false; btn.style.opacity = ""; }, 2200);

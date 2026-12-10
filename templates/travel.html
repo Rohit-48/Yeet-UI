@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Gaegu:wght@700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 </head>
-<body class="ex-travel">
+<body class="ex-travel cz-grain">
   <header class="tv-top">
     <nav class="y-bar tv-bar" aria-label="Main">
       <a class="y-bar__logo" href="#top">wander<span style="color:var(--y-orange)">✦</span></a>
@@ -23,15 +23,22 @@
     <!-- HERO + SEARCH -->
     <section class="tv-hero">
       <div class="tv-sky" aria-hidden="true">
-        <span class="tv-sun"></span>
+        <span class="tv-rays"></span><span class="tv-sun"><i class="tv-sun__face">◕‿◕</i></span>
         <span class="tv-cloud" style="--x:8%;--y:20%;--s:1"></span>
         <span class="tv-cloud" style="--x:58%;--y:9%;--s:.6"></span>
-        <span class="tv-plane">✈️</span>
+        <span class="tv-plane"><span class="tv-plane__rope"></span><span class="tv-plane__flag">book before it blows up ✦</span><span class="tv-plane__ico">✈️</span></span>
         <svg class="tv-waves" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0 70 C 180 20 360 120 540 70 S 900 20 1080 70 S 1360 120 1440 80 V160 H0Z" fill="#3d5afe"/><path d="M0 100 C 200 60 380 140 600 100 S 980 60 1180 100 S 1380 130 1440 110 V160 H0Z" fill="#8ecbff" stroke="#111014" stroke-width="3"/></svg>
+      </div>
+      <div class="tv-stickers" aria-hidden="true">
+        <span class="cz-drag cz-stk cz-stk--round" style="--bg:var(--y-mint);right:40%;top:47%;rotate:-10deg">🌴</span>
+        <span class="cz-drag cz-stk cz-stk--stamp" style="--bg:#fff;right:6%;top:52%;rotate:8deg;color:var(--y-blue)">no bus tours</span>
+        <span class="cz-drag cz-stk" style="--bg:var(--y-pink);right:12%;top:63%;rotate:-6deg">☀️ 32°C</span>
+        <span class="cz-drag cz-stk cz-stk--round" style="--bg:var(--y-yellow);right:4%;top:38%;rotate:12deg">🍹</span>
+        <span class="cz-drag cz-stk cz-stk--stamp" style="--bg:var(--y-lime);right:3%;top:72%;rotate:-4deg">passport ✓</span>
       </div>
       <div class="ex-wrap tv-hero__inner">
         <span class="y-badge y-badge--tilt" style="--bg:var(--y-yellow)">☀️ summer '27 drops are live</span>
-        <h1 class="tv-hero__title">Go somewhere<br /><span class="tv-loud">loud.</span></h1>
+        <h1 class="tv-hero__title" data-bouncy>Go somewhere<br /><span class="tv-loud">loud.</span></h1>
         <p class="tv-hero__sub">Handpicked trips with tiny groups, local guides and zero boring bus tours.</p>
         <form class="tv-search" id="search" novalidate>
           <div class="y-field"><label class="y-label">Where to?</label><input class="y-input" name="where" list="places" placeholder="🌍 Anywhere fun" autocomplete="off" /></div>
@@ -43,8 +50,13 @@
       </div>
     </section>
 
-    <div class="y-marquee" data-marquee style="--bg:var(--y-orange);--fg:var(--y-ink)">
-      <div class="y-marquee__track"><span class="y-marquee__item">🌊 Bali</span><span class="y-marquee__item">⛩️ Kyoto</span><span class="y-marquee__item">🌋 Iceland</span><span class="y-marquee__item">🌮 CDMX</span><span class="y-marquee__item">🐧 Cape Town</span><span class="y-marquee__item">🚋 Lisbon</span></div>
+    <div class="cz-x" aria-hidden="true">
+      <div class="y-marquee" data-marquee style="--bg:var(--y-orange);--fg:var(--y-ink)">
+        <div class="y-marquee__track"><span class="y-marquee__item">🌊 Bali</span><span class="y-marquee__item">⛩️ Kyoto</span><span class="y-marquee__item">🌋 Iceland</span><span class="y-marquee__item">🌮 CDMX</span><span class="y-marquee__item">🐧 Cape Town</span><span class="y-marquee__item">🚋 Lisbon</span></div>
+      </div>
+      <div class="y-marquee" data-marquee data-reverse style="--bg:var(--y-ink);--fg:var(--y-lime)">
+        <div class="y-marquee__track"><span class="y-marquee__item">no bus tours ✦</span><span class="y-marquee__item">tiny groups ✦</span><span class="y-marquee__item">local guides ✦</span><span class="y-marquee__item">zero itinerary guilt ✦</span></div>
+      </div>
     </div>
 
     <!-- PLACES -->
@@ -66,6 +78,31 @@
           <div class="y-tabs__panel" role="tabpanel" hidden></div>
           <div class="y-tabs__panel" role="tabpanel" hidden></div>
           <div class="y-tabs__panel" role="tabpanel" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPIN THE GLOBE -->
+    <section class="ex-sec tv-spin" id="spin">
+      <div class="ex-wrap tv-spin__inner">
+        <div data-reveal>
+          <span class="ex-kicker" style="--bg:var(--y-yellow)">can't decide?</span>
+          <h2 class="ex-h2" style="color:#fff">Spin the<br />globe.</h2>
+          <p class="ex-lead" style="color:#d9dcff">Pull the lever. Wherever it lands, you go. (You can re-spin. We won't tell.)</p>
+        </div>
+        <div class="tv-slot" id="slot">
+          <div class="tv-slot__top"><b>WANDER-O-MATIC</b><span class="tv-slot__bulbs"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="tv-slot__win">
+            <div class="tv-reel" data-reel="where"></div>
+            <div class="tv-reel" data-reel="do"></div>
+            <div class="tv-reel" data-reel="vibe"></div>
+          </div>
+          <p class="tv-slot__out" id="slotOut" aria-live="polite">Pull it. Go on.</p>
+          <div class="tv-slot__row">
+            <button class="y-btn y-btn--lg y-btn--pink" id="spinBtn" data-cursor="spin!">🎰 Spin it</button>
+            <button class="y-btn y-btn--lg" id="slotBook" hidden>Book this →</button>
+          </div>
+          <button class="tv-lever" id="lever" aria-label="Pull the lever"><span></span></button>
         </div>
       </div>
     </section>
@@ -107,6 +144,11 @@
         </div>
       </div>
     </section>
+
+    <div class="cz-giant" aria-hidden="true">
+      <div class="cz-giant__row">go loud <b>✦</b> go far <b>✦</b> go loud <b>✦</b> go far <b>✦</b></div>
+      <div class="cz-giant__row" style="--fill:var(--y-lime)">eat tacos <b>🌮</b> chase lights <b>🌌</b> eat tacos <b>🌮</b></div>
+    </div>
 
     <!-- REVIEWS -->
     <section class="ex-sec tv-reviews">

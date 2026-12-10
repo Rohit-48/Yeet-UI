@@ -2,6 +2,7 @@
    sidebar · thread (Message) · Prompt Input · Dialog · Toggle · Field · Button group · Spinner */
 import { $, $$, gsap, yeet, reduced, boot } from "./base.js";
 import "./chat.css";
+import { bouncy, rain, rand } from "./crazy.js";
 
 boot();
 const { thread: makeThread, prompt: makePrompt, toast, sound } = yeet;
@@ -13,7 +14,40 @@ let name = "Mika", streaming = null, stream = true;
 /* ---------- greeting by time of day ---------- */
 const h = new Date().getHours();
 $("#greet").textContent = h < 5 ? "Up late" : h < 12 ? "Morning" : h < 18 ? "Hey" : "Evening";
-if (!reduced()) gsap.from(".chat__empty > *", { y: 24, opacity: 0, duration: 0.7, ease: "back.out(1.6)", stagger: 0.08 });
+bouncy(".chat__hello", { delay: 0.25 });
+if (!reduced()) {
+  gsap.from(".chat__empty > :not(h1)", { y: 24, opacity: 0, duration: 0.7, ease: "back.out(1.6)", stagger: 0.08 });
+  gsap.from(".chat__orb", { scale: 0, rotation: -200, duration: 1.1, ease: "elastic.out(1, 0.45)" });
+}
+
+/* ---------- the mascot: eyes follow you, it blinks, spins while thinking, hops when done ---------- */
+const pupils = $$(".chat__eyes b");
+if (!reduced()) {
+  const movers = pupils.map((p) => ({ p, x: gsap.quickTo(p, "x", { duration: 0.25 }), y: gsap.quickTo(p, "y", { duration: 0.25 }) }));
+  addEventListener("pointermove", (e) => movers.forEach(({ p, x, y }) => {
+    const r = p.parentElement.getBoundingClientRect();
+    if (!r.width) return;
+    const a = Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2), d = r.width * 0.22;
+    x(Math.cos(a) * d); y(Math.sin(a) * d);
+  }), { passive: true });
+  gsap.to(".chat__eyes i", { scaleY: 0.1, duration: 0.07, yoyo: true, repeat: -1, repeatDelay: 3.2, ease: "none" });
+}
+let think = null;
+const buddy = {
+  think() { if (reduced()) return; think?.kill(); think = gsap.to(".chat__buddy", { rotation: "+=360", duration: 0.9, ease: "none", repeat: -1 }); },
+  done() {
+    think?.kill(); think = null;
+    if (reduced()) return;
+    gsap.timeline().to(".chat__buddy", { rotation: 0, y: -16, scaleY: 1.15, duration: 0.2, ease: "power2.out" }).to(".chat__buddy", { y: 0, scaleY: 1, duration: 0.6, ease: "bounce.out" });
+  },
+};
+$(".chat__orb").addEventListener("click", () => {
+  if (reduced()) return;
+  gsap.fromTo(".chat__orb", { rotation: 0 }, { rotation: 360, duration: 0.8, ease: "back.inOut(2)" });
+  yeet.burst($(".chat__orb"), { count: 18, spread: 110 });
+  sound.play("pop");
+});
+$(".chat__orb").style.cursor = "pointer";
 
 /* ---------- tiny markdown → html (paragraphs, lists, code, bold, inline code) ---------- */
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -107,7 +141,7 @@ function addActions(msg, text) {
       const on = b.getAttribute("aria-pressed") !== "true";
       foot.querySelectorAll("[data-act=good],[data-act=bad]").forEach((x) => x.setAttribute("aria-pressed", "false"));
       b.setAttribute("aria-pressed", String(on));
-      if (on && b.dataset.act === "good") yeet.burst(b, { count: 10, spread: 40 });
+      if (on && b.dataset.act === "good") { yeet.burst(b, { count: 10, spread: 40 }); rain(["💖", "👍", "✨"], 14); }
       sound.play("pop");
     }
     if (b.dataset.act === "retry" && !box.busy) { msg.remove(); answer(lastQ); }
@@ -116,6 +150,7 @@ function addActions(msg, text) {
 async function answer(q) {
   const text = reply(q) + ($("#model").value === "chaos" ? "\n\n(chaos mode says: add a cat. always add a cat. 🐈)" : "");
   box.setBusy(true);
+  buddy.think();
   t.typing(true, { avatar: "✦", bg: "var(--y-lime)", variant: "plain" });
   await new Promise((r) => setTimeout(r, $("#model").value === "think" ? 1600 : 700));
   if (!box.busy) { t.typing(false); return; }
@@ -129,6 +164,8 @@ async function answer(q) {
     addActions(t.add({ ...ai, html: md(text) }), text);
   }
   box.setBusy(false);
+  buddy.done();
+  if ($("#model").value === "chaos") rain(["🐈", "🌀", "✨", "🙀", "🎉"], 26);
   box.focus();
 }
 function ask(q, files = []) {
@@ -161,7 +198,17 @@ function addHistory(q) {
 
 $("#prompt").addEventListener("prompt:submit", (e) => ask(e.detail.text, e.detail.files));
 $("#prompt").addEventListener("prompt:stop", () => { if (streaming) streaming.stop(); else { t.typing(false); box.setBusy(false); } });
-$$("[data-idea]").forEach((b) => b.addEventListener("click", () => { box.value = b.dataset.idea; $("#prompt").requestSubmit(); }));
+/* idea cards fly into the composer before sending */
+$$("[data-idea]").forEach((b) => b.addEventListener("click", () => {
+  if (reduced()) { box.value = b.dataset.idea; $("#prompt").requestSubmit(); return; }
+  const a = b.getBoundingClientRect(), z = $("#prompt").getBoundingClientRect();
+  const ghost = b.cloneNode(true);
+  Object.assign(ghost.style, { position: "fixed", left: `${a.left}px`, top: `${a.top}px`, width: `${a.width}px`, margin: 0, zIndex: 999, animation: "none", pointerEvents: "none" });
+  document.body.append(ghost);
+  gsap.to(ghost, { x: z.left + z.width / 2 - a.left - a.width / 2, y: z.top - a.top, scale: 0.3, rotation: rand(-40, 40), opacity: 0.2, duration: 0.55, ease: "power3.in",
+    onComplete: () => { ghost.remove(); box.value = b.dataset.idea; $("#prompt").requestSubmit(); gsap.fromTo("#prompt", { scale: 0.96 }, { scale: 1, duration: 0.6, ease: "elastic.out(1.4, 0.35)" }); } });
+  sound.play("swish");
+}));
 
 function newChat() {
   if (streaming) streaming.stop();
@@ -233,5 +280,14 @@ $("#copyLink").addEventListener("click", async () => {
   yeet.dialog($("#share")).close("copied");
   toast("Link copied. Go share it.", { emoji: "🔗", bg: "var(--y-lime)" });
 });
-$("#model").addEventListener("change", (e) => toast(`Switched to ${e.target.selectedOptions[0].textContent.split("·")[0].trim()}`, { emoji: "🔀", duration: 1.4 }));
+$("#model").addEventListener("change", (e) => {
+  const chaos = e.target.value === "chaos";
+  document.body.classList.toggle("is-chaos", chaos);
+  if (chaos) {
+    rain(["🌀", "🐈", "🙀", "✨", "🔥", "🎉"], 40);
+    if (!reduced()) gsap.fromTo(".chat__main", { rotation: -2 }, { rotation: 0, duration: 1, ease: "elastic.out(1.6, 0.25)" });
+    sound.play("bonk");
+    toast("yeet-chaos unlocked. good luck.", { emoji: "🌀", bg: "var(--y-pink)", duration: 1.8 });
+  } else toast(`Switched to ${e.target.selectedOptions[0].textContent.split("·")[0].trim()}`, { emoji: "🔀", duration: 1.4 });
+});
 box.focus();
