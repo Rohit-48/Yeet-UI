@@ -22,6 +22,7 @@ This repo contains the library and a five-page showcase site with live demos, co
 
 - [Quick start](#quick-start)
 - [Use it in your project](#use-it-in-your-project)
+- [React and Next.js](#react-and-nextjs)
 - [Components](#components)
 - [The headliners](#the-headliners)
 - [Templates](#templates)
@@ -100,6 +101,51 @@ Added markup after page load? Call `yeet.init(container)` on the new element.
 ```
 
 The docs page has copy-paste HTML and a full API table for every component.
+
+## React and Next.js
+
+`yeet-ui/react` wraps the same plain-JS components, so behaviour, motion and sound are identical. It works with server rendering: the markup renders on the server and the motion code loads in the browser. The components are marked `"use client"` for the Next.js App Router.
+
+```jsx
+// app/layout.jsx
+import "yeet-ui/styles.css";
+```
+
+```jsx
+import { useState } from "react";
+import { VendingSelect, Tabs, toast } from "yeet-ui/react";
+
+export default function Snacks() {
+  const [snack, setSnack] = useState("donut");
+  return (
+    <>
+      <VendingSelect
+        label="Pick a snack"
+        value={snack}
+        onChange={({ value }) => setSnack(value)}
+        options={[
+          { value: "chips", label: "Chips", emoji: "🍟", price: "$1.50" },
+          { value: "donut", label: "Donut", emoji: "🍩", price: "$2.25" },
+          { value: "gum", label: "Gum", emoji: "🍬", disabled: true },
+        ]}
+      />
+      <Tabs items={[{ label: "For you", content: <Feed /> }, { label: "Trending", content: <Trending /> }]} />
+      <button onClick={() => toast("Shipped!", { emoji: "🚀" })}>Ship it</button>
+    </>
+  );
+}
+```
+
+Available now: `Button`, `Toggle`, `VendingSelect`, `RadioGroup`, `DropdownMenu`, `Popover`, `OtpInput`, `Pagination`, `FileUpload`, `DataTable`, `Marquee`, `Tabs`, `Accordion`, `Alert`, plus the `toast()` and `alert()` helpers. More components are on the way.
+
+- **Events:** every handler gets the component's event detail, for example `onChange={({ value }) => …}` and `onComplete={({ value, ok }) => …}`.
+- **Controlled values:** `value` (VendingSelect, RadioGroup) and `page` (Pagination) stay in sync with your state.
+- **Rich content:** tab panels, accordion answers, popover bodies and alert text are real React, so state, hooks and context work inside them.
+- **Changing structure:** options, rows and items are read on the first render. To rebuild a component from new ones, change its `key`.
+- **The API object:** `ref` gives you the plain-JS API, for example `ref.current.open()` on a VendingSelect.
+- **Fonts:** load them the same way as the plain-JS setup, with the Google Fonts link or `next/font`.
+
+To build the package: `npm run build:lib` outputs `dist-lib/` (`yeet-ui`, `yeet-ui/react`, `yeet-ui/styles.css`). Try every React component in StrictMode at `/playground/react.html` on the dev server.
 
 ## Components
 

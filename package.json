@@ -3,17 +3,49 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "description": "Loud, playful UI components with motion and sound. Plain JS, plus React wrappers.",
+  "main": "./dist-lib/index.js",
+  "module": "./dist-lib/index.js",
+  "exports": {
+    ".": "./dist-lib/index.js",
+    "./react": "./dist-lib/react.js",
+    "./styles.css": "./dist-lib/yeet.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist-lib"
+  ],
+  "sideEffects": [
+    "*.css",
+    "./dist-lib/index.js",
+    "./dist-lib/components-*.js"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:lib": "vite build -c vite.lib.config.js"
   },
   "dependencies": {
     "gsap": "^3.15.1",
     "pdfjs-dist": "^6.5.438",
     "posthog-js": "^1.456.2"
   },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
   "devDependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "vite": "^8.3.8"
   }
 }

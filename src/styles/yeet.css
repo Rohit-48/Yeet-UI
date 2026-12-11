@@ -1,0 +1,15 @@
+/* yeet-ui: every library style in one file (no site chrome). import "yeet-ui/styles.css" */
+@import "./tokens.css";
+@import "./components.css";
+@import "./widgets.css";
+@import "./recorder.css";
+@import "./pos.css";
+@import "./kbd.css";
+@import "./calendar.css";
+@import "./pdf.css";
+@import "./vending.css";
+@import "./core.css";
+@import "./kit.css";
+
+/* React hosts and portal slots don't add boxes of their own */
+.y-react, .y-react__slot { display: contents; }

@@ -13,7 +13,7 @@ import { kbd, kbdTest } from "./kbd.js";
 import { calendar } from "./calendar.js";
 import { pdfViewer } from "./pdf.js";
 import { vending } from "./vending.js";
-import { coreInit, arcade, menu, popover, otp, stepper, createAlert, dismissAlert, skeleton, pagination, dropzone, table } from "./core.js";
+import { coreInit, arcade, menu, popover, otp, stepper, createAlert, dismissAlert, alertBox, skeleton, pagination, dropzone, table } from "./core.js";
 import { kitInit, burst, toggleFx, datepicker, dialog, confirmDialog, field, message, thread, prompt, dock, tabbar } from "./kit.js";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -73,6 +73,8 @@ function tilt(el, max = 12) {
 
 /* ---------- Tabs ---------- */
 function tabs(root) {
+  if (root._tabs) return;
+  root._tabs = true;
   const tabsEls = $$(".y-tabs__tab", root);
   const panels = $$(".y-tabs__panel", root);
   const pill = root.querySelector(".y-tabs__pill");
@@ -116,6 +118,8 @@ function tabs(root) {
 
 /* ---------- Accordion ---------- */
 function accordion(root) {
+  if (root._acc) return;
+  root._acc = true;
   const items = $$(".y-accordion__item", root);
   const close = (item) => {
     item.classList.remove("is-open");
@@ -195,6 +199,8 @@ function ensureMarqueeEngine() {
   });
 }
 function marquee(el) {
+  if (el._marquee) return;
+  el._marquee = true;
   const track = el.querySelector(".y-marquee__track");
   const items = [...track.children];
   // repeat content until it is at least 2x the viewport, then duplicate once for a seamless loop
@@ -952,5 +958,5 @@ function init(root = document) {
     }));
 }
 
-export const yeet = { init, toast, openModal, closeModal, magnetic, tilt, nav, filebox, folderHTML, folderItemsHTML, markSlots, sound, widgets, aclock, zoned, formatNum, weatherIcons, recorder, blueprint, pos, receiptHTML, bag, productHTML, kbd, kbdTest, calendar, pdf: pdfViewer, vending, arcade, menu, popover, otp, stepper, alert: createAlert, dismissAlert, skeleton, pagination, dropzone, table, burst, toggleFx, datepicker, dialog, confirm: confirmDialog, field, message, thread, prompt, dock, tabbar, search: createSearch };
+export const yeet = { init, toast, openModal, closeModal, magnetic, tilt, nav, filebox, folderHTML, folderItemsHTML, markSlots, sound, widgets, aclock, zoned, formatNum, weatherIcons, recorder, blueprint, pos, receiptHTML, bag, productHTML, kbd, kbdTest, calendar, pdf: pdfViewer, vending, arcade, menu, popover, otp, stepper, alert: createAlert, dismissAlert, alertBox, tabs, accordion, marquee, skeleton, pagination, dropzone, table, burst, toggleFx, datepicker, dialog, confirm: confirmDialog, field, message, thread, prompt, dock, tabbar, search: createSearch };
 window.yeet = yeet;
