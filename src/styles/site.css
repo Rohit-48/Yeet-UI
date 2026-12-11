@@ -147,6 +147,8 @@ code { font: 600 .88em var(--y-font-mono); background: rgba(17,16,20,.07); paddi
 
 /* ================= DOC SECTION ================= */
 .doc { margin-bottom: 6rem; scroll-margin-top: 7rem; }
+/* off-screen sections skip style, layout and paint; "auto" remembers each one's real height once it has rendered */
+.doc { content-visibility: auto; contain-intrinsic-size: auto 1400px; }
 .doc.is-hidden { display: none; }
 .doc__head { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: start; margin-bottom: 1.6rem; }
 .doc__num { font: 800 5rem/.8 var(--y-font-display); color: transparent; -webkit-text-stroke: 2.5px var(--y-ink); letter-spacing: -.05em; }

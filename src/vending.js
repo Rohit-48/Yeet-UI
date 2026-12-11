@@ -97,7 +97,11 @@ export function vending(el, opts = {}) {
     if (i < 0) { input.removeAttribute("aria-activedescendant"); lcd.textContent = "READY"; return; }
     input.setAttribute("aria-activedescendant", `${id}-${i}`);
     lcd.textContent = lcdFor(items[i]);
-    if (isOpen()) slots[i].scrollIntoView({ block: "nearest" });
+    if (isOpen()) { // scroll the glass only, never the page
+      const glass = grid.parentElement, b = glass.getBoundingClientRect(), r = slots[i].getBoundingClientRect();
+      if (r.top < b.top) glass.scrollTop += r.top - b.top - 6;
+      else if (r.bottom > b.bottom) glass.scrollTop += r.bottom - b.bottom + 6;
+    }
   }
 
   function show(i) { // reflect the selection in the closed control

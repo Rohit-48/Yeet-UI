@@ -1,5 +1,5 @@
-import { $, $$, h, gsap, ScrollTrigger, reduced, catColor, initShell, onBeforeJump, components } from "../shell.js";
-import { docSection, docReveal } from "../render.js";
+import { $, $$, h, gsap, ScrollTrigger, reduced, catColor, initShell, onBeforeJump, jumpTo, components, yeet } from "../shell.js";
+import { docSection, docReveal, fillDemos } from "../render.js";
 import { categories } from "../registry.js";
 
 const library = $("#library");
@@ -40,8 +40,14 @@ sideNav.append(h(`<p class="empty">Nothing matches 👀<br/><small>Esc to clear<
 $("#sideTotal").textContent = String(components.length).padStart(2, "0");
 
 /* ================= doc sections ================= */
-const sections = ordered.map((c, i) => docSection(c, i)); // same order + numbering as the sidebar
+// same order + numbering as the sidebar. The live demos are filled in only when a section gets close to the
+// viewport: 43 sections of keyboards, PDF viewers and calendars built up front froze the page for seconds.
+const sections = ordered.map((c, i) => docSection(c, i, { lazy: true }));
 library.append(...sections);
+const fill = (sec) => sec && fillDemos(sec, (root) => yeet.init(root));
+const near = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { near.unobserve(e.target); fill(e.target); } }), { rootMargin: "1200px 0px" });
+sections.forEach((sec) => near.observe(sec));
+const sectionOf = (hash) => { try { return document.querySelector(hash)?.closest(".doc"); } catch { return null; } };
 
 /* ================= active state: sliding pill + sub-links + counter ================= */
 let activeId = null;
@@ -112,21 +118,42 @@ function toggleGroup(group, open) {
   if (open) gsap.from($$(".side__link:not(.is-hidden)", items), { x: -14, opacity: 0, stagger: 0.03, duration: 0.3 * D, ease: "power2.out", clearProps: "all" });
 }
 $$(".side__gh", sideNav).forEach((btn) => btn.addEventListener("click", () => toggleGroup(btn.closest(".side__group"))));
+// sidebar links go through jumpTo: it builds the target's demos first and corrects the landing,
+// since lazily rendered sections change height as the page scrolls past them
+sideNav.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  e.preventDefault();
+  jumpTo(a.getAttribute("href"));
+});
 
-sections.forEach((sec) => ScrollTrigger.create({
-  trigger: sec, start: "top 45%", end: "bottom 45%",
-  onToggle: ({ isActive }) => isActive && setActive(sec.id),
-}));
+// scroll-spy on a line 45% down the viewport. IntersectionObserver instead of a ScrollTrigger per section:
+// it needs no re-measuring when lazily rendered sections change height (see content-visibility on .doc)
+const spy = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: "-45% 0px -55% 0px" });
+sections.forEach((sec) => spy.observe(sec));
 
 // sub-link scroll-spy (examples + API)
+const subFor = new Map();
+const subSpy = new IntersectionObserver((entries) => entries.forEach((e) => subFor.get(e.target)?.classList.toggle("is-on", e.isIntersecting)), { rootMargin: "-55% 0px -45% 0px" });
 $$(".side__sub", sideNav).forEach((sub) => {
   const target = $(sub.getAttribute("href"));
   if (!target) return;
-  ScrollTrigger.create({ trigger: target, start: "top 55%", end: "bottom 55%", toggleClass: { targets: sub, className: "is-on" } });
+  subFor.set(target, sub);
+  subSpy.observe(target);
 });
 
 // reading progress across all docs
-gsap.to("#sideBar", { scaleX: 1, ease: "none", scrollTrigger: { trigger: library, start: "top 40%", end: "bottom bottom", scrub: 0.4 } });
+{
+  const setBar = gsap.quickTo("#sideBar", "scaleX", { duration: 0.4, ease: "power2.out" });
+  let queued = false;
+  const progress = () => {
+    queued = false;
+    const r = library.getBoundingClientRect(), vh = innerHeight;
+    setBar(Math.min(1, Math.max(0, (0.4 * vh - r.top) / Math.max(1, r.height - 0.6 * vh))));
+  };
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(progress); } }, { passive: true });
+  progress();
+}
 
 /* ================= filter ================= */
 function filter() {
@@ -150,10 +177,21 @@ function filter() {
 }
 search.addEventListener("input", filter);
 search.addEventListener("keydown", (e) => e.key === "Escape" && ((search.value = ""), filter(), search.blur()));
-onBeforeJump((hash) => { if (document.querySelector(hash)?.closest(".is-hidden")) { search.value = ""; filter(); } });
+onBeforeJump((hash) => {
+  if (document.querySelector(hash)?.closest(".is-hidden")) { search.value = ""; filter(); }
+  fill(sectionOf(hash)); // build the target's demos before measuring where to scroll
+});
 
 await initShell();
 sections.forEach(docReveal);
+// sections render lazily (content-visibility), so their real heights land as you scroll.
+// The few ScrollTriggers left (header, footer) get re-measured once scrolling stops, only if a height changed.
+{
+  let dirty = false;
+  const ro = new ResizeObserver(() => (dirty = true));
+  sections.forEach((s) => ro.observe(s));
+  ScrollTrigger.addEventListener("scrollEnd", () => { if (dirty) { dirty = false; ScrollTrigger.refresh(); } });
+}
 if (!activeId) setActive(ordered[0].id);
 document.fonts?.ready.then(() => placePill(true));
 

@@ -199,7 +199,13 @@ export function pdfViewer(el, opts = {}) {
     pageInput.value = n;
     thumbsEl.querySelectorAll(".y-pdf__thumb").forEach((t) => t.classList.toggle("is-on", +t.dataset.n === n));
     const on = thumbsEl.querySelector(".is-on");
-    if (on && showThumbs) on.scrollIntoView({ block: "nearest", behavior: reduced() ? "auto" : "smooth" });
+    // scroll only the thumbnail strip: scrollIntoView would also scroll the page to this viewer
+    if (on && showThumbs) {
+      const b = thumbsEl.getBoundingClientRect(), r = on.getBoundingClientRect();
+      const dy = r.top < b.top ? r.top - b.top : r.bottom > b.bottom ? r.bottom - b.bottom : 0;
+      const dx = r.left < b.left ? r.left - b.left : r.right > b.right ? r.right - b.right : 0;
+      if (dx || dy) thumbsEl.scrollBy({ top: dy, left: dx, behavior: reduced() ? "auto" : "smooth" });
+    }
     el.classList.toggle("is-first", n === 1);
     el.classList.toggle("is-last", doc && n === doc.numPages);
     if (!quiet) emit("pdf:page", { page: n });

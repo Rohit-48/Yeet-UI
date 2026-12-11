@@ -29,7 +29,7 @@ export function tileHover(tiles) {
 }
 
 /* ---------- full doc section ---------- */
-export function docSection(c, i) {
+export function docSection(c, i, { lazy = false } = {}) {
   const htmlCode = c.groups.map((g) => `<!-- ${g.label} -->\n${dedent(g.html)}`).join("\n\n");
   const blocks = [{ lang: "html", label: "html", src: htmlCode }, ...(c.extraCode || []).map((b) => ({ ...b, src: dedent(b.src) }))];
   const sec = h(`
@@ -64,7 +64,7 @@ export function docSection(c, i) {
             ${c.groups.map((g, gi) => `
               <div class="vgroup ${g.flush ? "is-flush" : ""}" id="${c.id}-g${gi}">
                 <div class="vgroup__label">${g.label}${g.hint ? `<i>${g.hint}</i>` : ""}</div>
-                <div class="vgroup__items ${g.layout ? `is-${g.layout}` : ""}">${g.html}</div>
+                <div class="vgroup__items ${g.layout ? `is-${g.layout}` : ""}"${lazy ? ` data-lazy="${gi}"` : ""}>${lazy ? "" : g.html}</div>
               </div>`).join("")}
           </div>
           <div class="stage__code">
@@ -115,16 +115,36 @@ export function docSection(c, i) {
   return sec;
 }
 
+// one shared observer plays each section's entrance once (cheaper than a ScrollTrigger per section, and it
+// doesn't go stale when lazily rendered sections change height)
+const revealIO = typeof IntersectionObserver === "function" && new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (!e.isIntersecting) return;
+  revealIO.unobserve(e.target);
+  e.target._reveal?.play();
+}), { rootMargin: "0px 0px -20% 0px" });
+const onEnter = (el, tl) => { if (!revealIO) return tl.progress(1); el._reveal = tl; revealIO.observe(el); };
+
 export function docReveal(sec) {
   if (reduced) return;
-  const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: "top 80%", once: true } });
+  const tl = gsap.timeline({ paused: true });
+  onEnter(sec, tl);
   tl.from($(".doc__num", sec), { yPercent: 60, rotate: -12, opacity: 0, duration: 0.8, ease: "back.out(2)" })
     .from($(".doc__head > div:last-child", sec).children, { x: -40, opacity: 0, stagger: 0.08, duration: 0.6, ease: "power4.out" }, "-=0.6")
     // no tilt on narrow screens: on tall stages a 1.2° rotation swings the corners ~60px sideways and causes page-level horizontal scroll
     .from($(".stage", sec), { y: 70, rotate: matchMedia("(max-width: 720px)").matches ? 0 : 1.2, opacity: 0, duration: 0.9, ease: "back.out(1.3)", clearProps: "transform" }, "-=0.4")
     .from($$(".vgroup", sec), { x: 30, opacity: 0, stagger: 0.08, duration: 0.5, ease: "power3.out", clearProps: "all" }, "-=0.5");
   const rows = $$(".api tbody tr", sec);
-  if (rows.length) gsap.from([$(".api h3", sec), ...rows], { y: 18, opacity: 0, stagger: 0.05, duration: 0.45, ease: "power3.out", clearProps: "all", scrollTrigger: { trigger: $(".api", sec), start: "top 88%", once: true } });
+  if (rows.length) onEnter($(".api", sec), gsap.from([$(".api h3", sec), ...rows], { y: 18, opacity: 0, stagger: 0.05, duration: 0.45, ease: "power3.out", clearProps: "all", paused: true }));
+}
+
+/** Fill a lazily rendered doc section's live demos and wire them up. Returns true if it did anything. */
+export function fillDemos(sec, init) {
+  const slots = $$(".vgroup__items[data-lazy]", sec);
+  if (!slots.length) return false;
+  const c = components.find((x) => x.id === sec.id);
+  slots.forEach((el) => { el.innerHTML = c.groups[+el.dataset.lazy].html; el.removeAttribute("data-lazy"); });
+  init($(".stage__preview", sec));
+  return true;
 }
 
 export { components };

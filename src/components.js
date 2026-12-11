@@ -167,6 +167,19 @@ function closeModal(modal) {
 /* All marquees share ONE scroll-velocity reader + ONE ticker that eases their speed,
    instead of each creating fresh tweens on every scroll event. Off-screen ones pause. */
 const marquees = new Set();
+
+/* Run endless animations only while their element is on screen. One shared IntersectionObserver:
+   unlike ScrollTrigger it never goes stale when content above changes height. */
+const looping = new Map(); // element -> animations
+const loopIO = typeof IntersectionObserver === "function" && new IntersectionObserver((entries) => entries.forEach((e) => {
+  looping.get(e.target)?.forEach((a) => (e.isIntersecting ? a.resume() : a.pause()));
+}));
+export function whileVisible(el, anim) {
+  if (!loopIO) return anim;
+  if (!looping.has(el)) { looping.set(el, []); loopIO.observe(el); }
+  looping.get(el).push(anim);
+  return anim;
+}
 let boostTarget = 1, boost = 1, velocityReader = null;
 function ensureMarqueeEngine() {
   if (velocityReader) return;
@@ -198,7 +211,7 @@ function marquee(el) {
   marquees.add(tween);
   ensureMarqueeEngine();
   // only run while on screen
-  ScrollTrigger.create({ trigger: el, start: "top bottom", end: "bottom top", onToggle: ({ isActive }) => (isActive ? tween.play() : tween.pause()) });
+  whileVisible(el, tween);
 }
 
 /* ---------- Navbar ----------
@@ -533,7 +546,7 @@ function boxCat(el, sfx) {
     .to(paw, { yPercent: 0, duration: 0.2, ease: "bounce.out" });
 
   if (!rm) {
-    gsap.to(wrap, { yPercent: -3, duration: 1.8, yoyo: true, repeat: -1, ease: "sine.inOut" }); // breathing
+    whileVisible(wrap, gsap.to(wrap, { yPercent: -3, duration: 1.8, yoyo: true, repeat: -1, ease: "sine.inOut" })); // breathing
     const blink = () => {
       gsap.to(eyes, { scaleY: 0.08, transformOrigin: "50% 50%", duration: 0.07, yoyo: true, repeat: 1, ease: "power1.in" });
       gsap.delayedCall(gsap.utils.random(2.2, 5.5), blink);

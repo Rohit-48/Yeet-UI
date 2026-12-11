@@ -21,7 +21,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Flip } from "gsap/Flip";
 import { Draggable } from "gsap/Draggable";
 import { InertiaPlugin } from "gsap/InertiaPlugin";
-import { yeet } from "./components.js";
+import { yeet, whileVisible } from "./components.js";
 import { components, colors } from "./registry.js";
 import { track } from "./analytics.js";
 
@@ -264,10 +264,37 @@ function search() {
 }
 
 export function jumpTo(hash) {
-  const target = hash && document.querySelector(hash);
+  let target = null;
+  try { target = hash && document.querySelector(hash); } catch { /* not a valid selector */ }
   if (!target) return;
+  beforeJump?.(hash);
   history.replaceState(null, "", hash);
-  target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  // glide for short hops; jump straight there for long ones (a long glide through lazily rendered
+  // sections drifts as they change height on the way past)
+  const far = Math.abs(target.getBoundingClientRect().top) > innerHeight * 3;
+  target.scrollIntoView({ behavior: reduced || far ? "instant" : "smooth", block: "start" });
+  // sections lower on the page render lazily and change height while we glide past them, so a long
+  // smooth scroll can land a little off: snap onto the target once it settles
+  const fix = () => {
+    const want = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    if (Math.abs(target.getBoundingClientRect().top - want) > 4) target.scrollIntoView({ behavior: "instant", block: "start" });
+  };
+  // re-check a few times while nearby sections finish building, but never fight the user's own scrolling
+  let settled = false, userMoved = false;
+  const stop = () => (userMoved = true);
+  const opts = { passive: true, once: true };
+  ["wheel", "touchstart", "keydown", "pointerdown"].forEach((t) => addEventListener(t, stop, opts));
+  const check = () => { if (!userMoved) fix(); };
+  const land = () => {
+    if (settled) return;
+    settled = true;
+    removeEventListener("scrollend", land);
+    check();
+    setTimeout(check, 350);
+    setTimeout(() => { check(); ["wheel", "touchstart", "keydown", "pointerdown"].forEach((t) => removeEventListener(t, stop, opts)); }, 1000);
+  };
+  addEventListener("scrollend", land);
+  setTimeout(land, 1400);
   setTimeout(() => flash(target.matches(".doc") ? $(".doc__title", target) : target.querySelector("h2, h3") || target), reduced ? 0 : 700);
 }
 
@@ -362,7 +389,7 @@ function pageHead() {
     .from($$(".ph__sub, .ph__meta > *", head), { y: 24, opacity: 0, stagger: 0.07, duration: 0.6, ease: "back.out(1.6)" }, "-=0.5")
     .from($$(".ph__prop", head), { scale: 0, rotate: -120, stagger: 0.1, duration: 0.9, ease: "back.out(2)" }, "-=0.7");
   $$(".ph__prop", head).forEach((p, i) => {
-    gsap.to(p, { y: "+=16", duration: 2.2 + i * 0.4, yoyo: true, repeat: -1, ease: "sine.inOut" });
+    whileVisible(head, gsap.to(p, { y: "+=16", duration: 2.2 + i * 0.4, yoyo: true, repeat: -1, ease: "sine.inOut" }));
     gsap.to(p, { yPercent: -60 * (i + 1), rotate: (i % 2 ? 1 : -1) * 40, ease: "none", scrollTrigger: { trigger: head, start: "top top", end: "bottom top", scrub: 0.6 } });
   });
 }
