@@ -10,7 +10,7 @@ yeet/ui is our in-house component library: loud colors, chunky ink borders, hard
 
 This repo contains the library and a five-page showcase site with live demos, copy-paste code, API tables, design tokens, a theme remixer and ⌘K search.
 
-- **32 components**, from buttons and modals to a PDF viewer, a date picker, chat messages, a prompt input, a working tape recorder, a POS receipt machine, a mechanical keyboard and a scrapbook calendar
+- **43 components**, from buttons and modals to a PDF viewer, a data table, a stepper, a vending-machine select, a date picker, chat messages, a prompt input, a working tape recorder, a POS receipt machine, a mechanical keyboard and a scrapbook calendar
 - **3 site templates** built only from yeet/ui parts: an AI chat app, a portfolio and a travel site
 - **No build step required**: CSS classes, `data-*` attributes and one init call
 - **Sounds built in**: every click, beep and printer buzz is synthesized with the Web Audio API, so there are no audio files to ship

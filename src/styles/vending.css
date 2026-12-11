@@ -1,0 +1,90 @@
+/* ============================================
+   Vending Select — needs tokens.css + components.css. Behaviour: src/vending.js
+   ============================================ */
+.y-vend { position: relative; display: inline-block; width: 100%; max-width: 340px; }
+.y-vend__native { position: absolute !important; width: 1px; height: 1px; opacity: 0; pointer-events: none; clip-path: inset(50%); }
+.y-vend__control { position: relative; }
+.y-vend__input.y-input { width: 100%; padding-left: 3.7rem; padding-right: 3.2rem; cursor: pointer; text-overflow: ellipsis; }
+.y-vend__input:not([readonly]) { cursor: text; }
+.y-vend.is-disabled { opacity: .55; }
+.y-vend__code {
+  position: absolute; left: .45rem; top: 50%; translate: 0 -50%; z-index: 1;
+  display: grid; place-items: center; min-width: 2.7rem; height: 34px; padding: 0 .35rem;
+  font: 700 .85rem/1 var(--y-font-mono); letter-spacing: .06em; color: var(--y-lime);
+  background: var(--y-ink); border-radius: 8px; pointer-events: none;
+  text-shadow: 0 0 6px rgba(198, 255, 61, .6);
+}
+.y-vend:not(.has-value) .y-vend__code { color: #6f7a5a; text-shadow: none; }
+.y-vend__coin {
+  position: absolute; right: .45rem; top: 50%; translate: 0 -50%; z-index: 1;
+  display: grid; place-items: center; width: 34px; height: 34px;
+  border: 2px solid var(--y-ink); border-radius: 10px; background: var(--y-orange); cursor: pointer;
+  transition: transform .2s var(--y-ease-bounce);
+}
+.y-vend__coin span { width: 4px; height: 17px; border-radius: 2px; background: var(--y-ink); }
+.y-vend__coin:hover { transform: rotate(-8deg) scale(1.06); }
+.y-vend.is-open .y-vend__coin { background: var(--y-lime); }
+.y-vend__control:focus-within .y-vend__code, .y-vend__control:focus-within .y-vend__coin { translate: -2px calc(-50% - 2px); }
+
+/* ---- the machine ---- */
+.y-vend__pop { position: absolute; z-index: 60; top: calc(100% + 12px); left: 0; width: 340px; max-width: calc(100vw - 32px); }
+.y-vend__pop[hidden] { display: none; }
+.y-vend__pop[popover] { position: fixed; inset: auto; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; font: inherit; }
+.y-vend__machine {
+  position: relative; padding: .7rem; background: var(--y-pink);
+  border: var(--y-border); border-radius: 22px 22px 14px 14px; box-shadow: var(--y-shadow-lg);
+}
+.y-vend__top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .55rem; }
+.y-vend__top b { font: 800 1rem/1 var(--y-font-display); letter-spacing: .02em; color: var(--y-white); -webkit-text-stroke: 1.2px var(--y-ink); paint-order: stroke fill; text-shadow: 2px 2px 0 var(--y-ink); }
+.y-vend__lcd {
+  min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  padding: .3rem .55rem; font: 700 .72rem/1 var(--y-font-mono); letter-spacing: .08em;
+  color: var(--y-lime); background: var(--y-ink); border-radius: 6px; text-shadow: 0 0 6px rgba(198, 255, 61, .55);
+}
+.y-vend__glass {
+  max-height: min(340px, 48vh); overflow: auto; overscroll-behavior: contain; padding: .5rem .4rem;
+  border: var(--y-border); border-radius: 12px;
+  background: linear-gradient(125deg, #e3f7ff 0 40%, #f7fdff 40% 47%, #e3f7ff 47% 70%, #f2fbff 70% 73%, #e3f7ff 73%);
+}
+.y-vend__grid { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: .45rem .35rem; }
+.y-vend__slot {
+  position: relative; display: grid; justify-items: center; align-content: end; gap: .2rem;
+  padding: .4rem .2rem .3rem; border: 2px solid transparent; border-radius: 10px; cursor: pointer;
+}
+.y-vend__slot[hidden] { display: none; }
+.y-vend__slot.is-active { border-color: var(--y-ink); background: rgba(255, 255, 255, .75); }
+.y-vend__item { font-size: 1.9rem; line-height: 1; transition: transform .25s var(--y-ease-bounce); }
+.y-vend__slot.is-active .y-vend__item { transform: translateY(-4px) rotate(-8deg) scale(1.08); }
+.y-vend__coil {
+  width: 84%; height: 8px; border-radius: 4px;
+  background: repeating-linear-gradient(112deg, #8f99a4 0 3px, transparent 3px 7px);
+  border-bottom: 3px solid #5d6670;
+}
+.y-vend__tag {
+  max-width: 100%; padding: .1rem .3rem; text-align: center;
+  font: 700 .68rem/1.25 var(--y-font-body); overflow-wrap: anywhere;
+  background: var(--y-white); border: 1.5px solid var(--y-ink); border-radius: 6px;
+}
+.y-vend__tag b { font-family: var(--y-font-mono); }
+.y-vend__tag i { display: block; font-style: normal; font-family: var(--y-font-mono); color: var(--y-muted); }
+.y-vend__slot[aria-selected="true"] .y-vend__tag { background: var(--y-lime); }
+.y-vend__slot[aria-disabled="true"] { cursor: not-allowed; }
+.y-vend__slot[aria-disabled="true"] .y-vend__item { filter: grayscale(1); opacity: .4; }
+.y-vend__sold {
+  position: absolute; top: 26%; left: 50%; translate: -50% -50%; rotate: -12deg; white-space: nowrap;
+  padding: .1rem .35rem; font: 800 .6rem/1 var(--y-font-mono); text-transform: uppercase;
+  background: var(--y-orange); border: 2px solid var(--y-ink); border-radius: 4px;
+}
+.y-vend__empty { margin: 0; padding: 1.2rem .5rem; text-align: center; font-weight: 700; }
+.y-vend__empty[hidden] { display: none; }
+.y-vend__tray { display: grid; place-items: center; height: 48px; margin-top: .6rem; background: var(--y-ink); border: var(--y-border); border-radius: 10px; }
+.y-vend__flap {
+  display: grid; place-items: center; width: 86%; height: 30px; border-radius: 6px;
+  font: 700 .68rem/1 var(--y-font-mono); letter-spacing: .35em; text-transform: uppercase;
+  color: #b9b4c0; background: #2d2a33;
+}
+.y-vend__fly { position: absolute; z-index: 3; font-size: 1.9rem; line-height: 1; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .y-vend__item, .y-vend__coin { transition: none; }
+}

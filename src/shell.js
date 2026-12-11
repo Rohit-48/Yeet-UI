@@ -11,6 +11,8 @@ import "./styles/pos.css";
 import "./styles/kbd.css";
 import "./styles/calendar.css";
 import "./styles/pdf.css";
+import "./styles/vending.css";
+import "./styles/core.css";
 import "./styles/kit.css";
 import "./styles/site.css";
 import "./styles/pages.css";

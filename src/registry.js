@@ -1284,6 +1284,451 @@ document.querySelector("#doc").addEventListener("pdf:load", (e) => console.log(e
     ],
   },
   {
+    id: "vending-select", name: "Vending Select", emoji: "🥤", category: "Forms", tile: "tall", color: "pink",
+    desc: "A select that works like a vending machine. Open it, browse the glass, punch in a code like B2 and the snack drops into the tray. Under the hood it is your plain <select>, so forms, the change event and screen readers all keep working.",
+    mini: `<div class="y-vend__machine" style="width:178px;padding:.45rem;box-shadow:5px 5px 0 var(--y-ink)"><div class="y-vend__glass" style="padding:.35rem .25rem;overflow:hidden"><div class="y-vend__grid" style="--cols:3;gap:.3rem .2rem">${[["🍟", "A1"], ["🍫", "A2"], ["🥤", "A3"], ["🍩", "B1"], ["🍬", "B2"], ["🧃", "B3"]].map(([e, c], i) => `<div class="y-vend__slot${i === 4 ? " is-active" : ""}" style="padding:.2rem .1rem"><span class="y-vend__item" style="font-size:1.3rem">${e}</span><span class="y-vend__coil"></span><span class="y-vend__tag" style="font-size:.55rem"><b>${c}</b></span></div>`).join("")}</div></div><div class="y-vend__tray" style="height:30px;margin-top:.4rem"><span class="y-vend__flap" style="height:18px;font-size:.5rem">push</span></div></div>`,
+    groups: [
+      { label: "Snack machine", hint: "click or Enter to open · arrows · type a code like B2 · Enter drops it", html: `
+<div class="y-field" style="width:320px">
+  <label class="y-label" for="snack">Pick a snack</label>
+  <div data-vending>
+    <select id="snack" name="snack">
+      <option value="">Insert choice…</option>
+      <option value="chips" data-emoji="🍟" data-price="$1.50">Chips</option>
+      <option value="choc" data-emoji="🍫" data-price="$2.00">Choco bar</option>
+      <option value="soda" data-emoji="🥤" data-price="$1.75">Fizzy soda</option>
+      <option value="donut" data-emoji="🍩" data-price="$2.25">Donut</option>
+      <option value="gum" data-emoji="🍬" data-price="$0.50" disabled>Gum</option>
+      <option value="juice" data-emoji="🧃" data-price="$1.25">Juice box</option>
+      <option value="cookie" data-emoji="🍪" data-price="$1.00">Cookie</option>
+      <option value="pretzel" data-emoji="🥨" data-price="$1.50">Pretzel</option>
+      <option value="noodles" data-emoji="🍜" data-price="$3.00">Cup noodles</option>
+    </select>
+  </div>
+  <span class="y-hint">gum is sold out. try it anyway.</span>
+</div>` },
+      { label: "Searchable", hint: "type to filter the glass · ↑ ↓ · Enter", html: `
+<div class="y-field" style="width:320px">
+  <label class="y-label" for="fruit">Favourite fruit</label>
+  <div data-vending data-search data-cols="4">
+    <select id="fruit" name="fruit">
+      <option value="">Type a fruit…</option>
+      <option value="apple" data-emoji="🍎">Apple</option>
+      <option value="banana" data-emoji="🍌">Banana</option>
+      <option value="cherry" data-emoji="🍒">Cherry</option>
+      <option value="grape" data-emoji="🍇">Grapes</option>
+      <option value="kiwi" data-emoji="🥝">Kiwi</option>
+      <option value="lemon" data-emoji="🍋">Lemon</option>
+      <option value="mango" data-emoji="🥭">Mango</option>
+      <option value="melon" data-emoji="🍉">Watermelon</option>
+      <option value="peach" data-emoji="🍑">Peach</option>
+      <option value="pear" data-emoji="🍐">Pear</option>
+      <option value="pineapple" data-emoji="🍍">Pineapple</option>
+      <option value="strawberry" data-emoji="🍓">Strawberry</option>
+    </select>
+  </div>
+</div>` },
+      { label: "Small menu, preselected", hint: "two columns · starts with a value", html: `
+<div class="y-field" style="width:300px">
+  <label class="y-label" for="ship">Shipping</label>
+  <div data-vending data-cols="2">
+    <select id="ship" name="shipping">
+      <option value="snail" data-emoji="🐌" data-price="free">Snail mail</option>
+      <option value="bike" data-emoji="🚲" data-price="$4" selected>Bike courier</option>
+      <option value="rocket" data-emoji="🚀" data-price="$19">Rocket</option>
+      <option value="teleport" data-emoji="🌀" data-price="$99" disabled>Teleport</option>
+    </select>
+  </div>
+</div>` },
+    ],
+    extraCode: [{ lang: "js", label: "from JS", src: `
+const vs = yeet.vending(document.querySelector("[data-vending]"));
+vs.set("donut");          // drop it in without the animation
+vs.value;                 // "donut"  (same as the <select>)
+vs.item;                  // { value, label, code: "B1", emoji: "🍩" }
+vs.el.addEventListener("vending:change", (e) => {
+  console.log(e.detail);  // { value, label, code, emoji }
+});` }],
+    api: [
+      ["[data-vending]", "attribute", "Wrapper around a normal <select>. The select stays in the form and keeps its name and value."],
+      ["data-emoji / data-price", "attribute", "On each <option>: the snack in the slot and its price tag."],
+      ["<option disabled>", "attribute", "Sold out. Shows a stamp, bonks if you try it."],
+      ["<option value=\"\">", "attribute", "Its text becomes the placeholder."],
+      ["data-cols", "attribute", "Slots per shelf (default 3). Codes follow it: A1, A2… B1."],
+      ["data-search", "attribute", "Type to filter (name or code)."],
+      ["data-label", "attribute", "Accessible name when there is no <label for>."],
+      ["Keyboard", "attribute", "Enter / Space / ↓ opens, arrows move around the glass, Home / End, type a code or name to jump, Enter vends, Esc closes."],
+      ["vending:change", "event", "{ value, label, code, emoji }. The <select> also fires a normal change."],
+      ["yeet.vending(el, opts)", "js", "Returns { open, close, set, clear, value, item }."],
+    ],
+  },
+  {
+    id: "radio-group", name: "Radio Group", emoji: "🕹️", category: "Forms", color: "lime",
+    desc: "Chunky arcade buttons. Press one and it sinks and lights up while the others pop back. They are real radio inputs, so arrow keys, Tab and forms all work with zero JS. The JS only adds the squash and the click.",
+    mini: `<div class="y-arcade" style="gap:.7rem;padding:.7rem .8rem;box-shadow:4px 4px 0 var(--y-ink)">${["var(--y-lime)", "var(--y-pink)", "var(--y-blue)"].map((c, i) => `<span class="y-arcade__btn" style="--c:${c}"><span class="y-arcade__cap" style="width:38px;height:38px${i === 1 ? ";translate:0 5px;filter:none;box-shadow:0 2px 0 #000,0 0 18px 3px " + c : ""}"></span></span>`).join("")}</div>`,
+    groups: [
+      { label: "Pick a level", hint: "click · or Tab in and use the arrow keys", html: `
+<fieldset class="y-arcade" data-arcade>
+  <legend>Difficulty</legend>
+  <label class="y-arcade__btn" style="--c:var(--y-mint)"><input type="radio" name="level" value="chill" checked><span class="y-arcade__cap"></span><span class="y-arcade__label">Chill</span></label>
+  <label class="y-arcade__btn" style="--c:var(--y-lime)"><input type="radio" name="level" value="normal"><span class="y-arcade__cap"></span><span class="y-arcade__label">Normal</span></label>
+  <label class="y-arcade__btn" style="--c:var(--y-orange)"><input type="radio" name="level" value="spicy"><span class="y-arcade__cap"></span><span class="y-arcade__label">Spicy</span></label>
+  <label class="y-arcade__btn" style="--c:var(--y-pink)"><input type="radio" name="level" value="chaos"><span class="y-arcade__cap"></span><span class="y-arcade__label">Chaos</span></label>
+</fieldset>` },
+      { label: "Light panel", hint: "one is disabled", html: `
+<fieldset class="y-arcade y-arcade--light" data-arcade>
+  <legend>Plan</legend>
+  <label class="y-arcade__btn" style="--c:var(--y-yellow)"><input type="radio" name="plan" value="free"><span class="y-arcade__cap"></span><span class="y-arcade__label">Free</span></label>
+  <label class="y-arcade__btn" style="--c:var(--y-blue)"><input type="radio" name="plan" value="pro" checked><span class="y-arcade__cap"></span><span class="y-arcade__label">Pro</span></label>
+  <label class="y-arcade__btn" style="--c:var(--y-purple)"><input type="radio" name="plan" value="team" disabled><span class="y-arcade__cap"></span><span class="y-arcade__label">Team</span></label>
+</fieldset>` },
+    ],
+    extraCode: [{ lang: "js", label: "listen", src: `
+document.querySelector("[data-arcade]").addEventListener("arcade:change", (e) => {
+  console.log(e.detail);   // { value: "spicy", name: "level" }
+});` }],
+    api: [
+      [".y-arcade[data-arcade]", "class", "A <fieldset> (with <legend>) holding the buttons. data-arcade adds the squash + sound."],
+      [".y-arcade__btn", "class", "A <label> wrapping a native radio, the .y-arcade__cap and a .y-arcade__label."],
+      ["--c", "css var", "Button colour, set per label."],
+      [".y-arcade--light", "class", "Cream panel instead of the dark one."],
+      ["Keyboard", "attribute", "Native radio: Tab into the group, arrows move and select."],
+      ["arcade:change", "event", "{ value, name }. The native change event fires too."],
+    ],
+  },
+  {
+    id: "dropdown-menu", name: "Dropdown Menu", emoji: "🪭", category: "Overlays", color: "yellow",
+    desc: "A menu button that unfolds like a paper fan. Arrow keys, Home / End, type-to-jump and Esc all work, checkable items tick on and off, and the menu flips up when there is no room below.",
+    mini: `<div class="y-menu" style="min-width:170px;box-shadow:4px 4px 0 var(--y-ink)"><button tabindex="-1">✏️ Rename</button><button tabindex="-1" style="background:var(--y-yellow);border-color:var(--y-ink)">📋 Duplicate</button><hr><button tabindex="-1" class="is-danger">🗑️ Delete</button></div>`,
+    groups: [
+      { label: "Actions", hint: "click · or focus and press ↓ / ↑ · type a letter to jump", html: `
+<div data-menu>
+  <button class="y-btn" data-menu-trigger>Project ▾</button>
+  <div class="y-menu">
+    <button data-value="rename"><span aria-hidden="true">✏️</span> Rename <kbd>R</kbd></button>
+    <button data-value="duplicate"><span aria-hidden="true">📋</span> Duplicate <kbd>D</kbd></button>
+    <button data-value="share"><span aria-hidden="true">🔗</span> Copy link</button>
+    <button data-value="archive" aria-disabled="true"><span aria-hidden="true">📦</span> Archive</button>
+    <hr>
+    <button data-value="delete" class="is-danger"><span aria-hidden="true">🗑️</span> Delete</button>
+  </div>
+</div>` },
+      { label: "Checkable · right aligned", html: `
+<div data-menu data-align="end">
+  <button class="y-btn y-btn--pink" data-menu-trigger>View ⚙️</button>
+  <div class="y-menu">
+    <div class="y-menu__label" aria-hidden="true">Show</div>
+    <button role="menuitemcheckbox" aria-checked="true">Grid lines</button>
+    <button role="menuitemcheckbox" aria-checked="false">Rulers</button>
+    <button role="menuitemcheckbox" aria-checked="true">Sound effects</button>
+  </div>
+</div>` },
+    ],
+    extraCode: [{ lang: "js", label: "listen", src: `
+const m = yeet.menu(document.querySelector("[data-menu]"));
+m.el.addEventListener("menu:select", (e) => {
+  console.log(e.detail.value, e.detail.checked);   // "rename" · or "Rulers", true
+});
+m.open();  m.close();` }],
+    api: [
+      ["[data-menu]", "attribute", "Wrapper with a trigger button and a .y-menu."],
+      ["[data-menu-trigger]", "attribute", "The button that opens it (gets aria-haspopup / aria-expanded)."],
+      [".y-menu", "class", "The panel. Direct <button>/<a> children become menuitems, <hr> becomes a separator."],
+      ["role=\"menuitemcheckbox\" + aria-checked", "attribute", "Toggle item; the menu stays open."],
+      ["aria-disabled=\"true\"", "attribute", "Greyed out and skipped by the keyboard."],
+      ["data-value", "attribute", "Value sent with menu:select (defaults to the item text)."],
+      ["data-align=\"end\"", "attribute", "Line the menu up with the trigger's right edge."],
+      [".y-menu__label / <kbd>", "class", "A small section label, and a shortcut hint on the right."],
+      ["Keyboard", "attribute", "↓ / ↑ open, arrows move (wrapping), Home / End, type to jump, Esc closes and returns focus."],
+      ["menu:select", "event", "{ value, item, checked? }."],
+      ["yeet.menu(el)", "js", "Returns { open, close }."],
+    ],
+  },
+  {
+    id: "popover", name: "Popover", emoji: "📝", category: "Overlays", color: "orange",
+    desc: "A sticky note on a spring. Click the trigger and the note slaps onto the page with a strip of tape. It can hold anything, even a small form. Esc or a click outside peels it off and puts focus back.",
+    mini: `<div class="y-popover" style="width:180px;padding:1rem .8rem .7rem;font-size:.8rem;box-shadow:4px 4px 0 var(--y-ink)"><b>psst 👀</b><br>notes on a spring</div>`,
+    groups: [
+      { label: "Sticky notes", hint: "click · Esc or click outside to close", html: `
+<div data-popover>
+  <button class="y-btn y-btn--sm" data-popover-trigger>What's this?</button>
+  <div class="y-popover" aria-label="About shipping">
+    <h4>Free shipping 🚚</h4>
+    <p>Orders over $40 ship free. Under that it's a flat $4.</p>
+  </div>
+</div>
+<div data-popover>
+  <button class="y-btn y-btn--sm y-btn--pink" data-popover-trigger>Rename</button>
+  <div class="y-popover y-popover--pink" aria-label="Rename file">
+    <h4>New name</h4>
+    <p><input class="y-input" value="final-final-v3.fig" style="width:100%"></p>
+    <button class="y-btn y-btn--sm y-btn--ink" data-popover-close>Save</button>
+  </div>
+</div>
+<div data-popover>
+  <button class="y-btn y-btn--sm y-btn--ghost" data-popover-trigger>Tip 💡</button>
+  <div class="y-popover y-popover--mint" aria-label="Tip">
+    <p>Hold <kbd>Shift</kbd> while dragging to snap at 15°.</p>
+  </div>
+</div>` },
+    ],
+    extraCode: [{ lang: "js", label: "from JS", src: `
+const p = yeet.popover(document.querySelector("[data-popover]"));
+p.open();
+p.close();` }],
+    api: [
+      ["[data-popover]", "attribute", "Wrapper with a trigger and a .y-popover."],
+      ["[data-popover-trigger]", "attribute", "Toggles the note (gets aria-expanded / aria-controls)."],
+      [".y-popover", "class", "The note (role=dialog). Give it an aria-label. Focus moves to the first control inside."],
+      [".y-popover--pink / --mint", "class", "Other sticky-note colours."],
+      ["[data-popover-close]", "attribute", "Any element inside that closes it."],
+      ["data-align", "attribute", "center (default), start or end."],
+      ["yeet.popover(el)", "js", "Returns { open, close }."],
+    ],
+  },
+  {
+    id: "otp-input", name: "OTP Input", emoji: "🔐", category: "Forms", color: "purple",
+    desc: "One-time codes on a safe. Each digit rolls in like a combination wheel and the dial spins as you type. Paste the whole code and it fills every box. Get it right and the door swings open; get it wrong and the wheels shake and reset.",
+    mini: `<div class="y-otp" style="padding:.5rem .6rem;gap:.4rem;box-shadow:4px 4px 0 var(--y-ink)">${["4", "2", "4", ""].map((v) => `<span class="y-otp__cell" style="display:grid;place-items:center;width:1.9rem;height:2.4rem;font-size:1.2rem">${v}</span>`).join("")}<span class="y-otp__door" style="width:32px;height:38px;font-size:1rem">🔒</span></div>`,
+    groups: [
+      { label: "Crack the safe", hint: "the code is 424242 · try a wrong one too · paste works", html: `
+<div class="y-field">
+  <span class="y-label">Enter the 6-digit code we texted you</span>
+  <div data-otp data-length="6" data-expect="424242" data-label="Login code"><input name="code"></div>
+</div>` },
+      { label: "Letters + numbers", hint: "4 characters, no checker · listen for otp:complete", html: `
+<div data-otp data-length="4" data-type="alnum" data-label="Invite code"><input name="invite"></div>` },
+    ],
+    extraCode: [{ lang: "js", label: "check on the server", src: `
+yeet.otp(document.querySelector("[data-otp]"), {
+  check: async (code) => (await fetch("/verify?code=" + code)).ok,   // true opens the safe
+});
+document.addEventListener("otp:complete", (e) => console.log(e.detail)); // { value, ok }` }],
+    api: [
+      ["[data-otp]", "attribute", "Wrapper. An <input name> inside becomes a hidden input holding the full code."],
+      ["data-length", "attribute", "Number of boxes (default 6)."],
+      ["data-type=\"alnum\"", "attribute", "Allow letters (uppercased). Default is digits only."],
+      ["data-expect", "attribute", "Demo checker: the code that opens the safe. Use opts.check in real apps."],
+      ["data-label", "attribute", "Accessible name for the group and each box."],
+      ["autocomplete=\"one-time-code\"", "attribute", "Set on the first box, so phones offer the code from SMS."],
+      ["Keyboard", "attribute", "Type to advance, Backspace goes back, ← / → move, paste fills everything."],
+      ["otp:change / otp:complete", "event", "{ value } · complete adds ok when a checker ran."],
+      ["yeet.otp(el, { check })", "js", "check(code) returns true/false or a promise. Returns { clear, focus, value }."],
+    ],
+  },
+  {
+    id: "stepper", name: "Stepper", emoji: "🛗", category: "Navigation", tile: "wide", color: "blue",
+    desc: "A multi-step form that rides an elevator. Press Next and the doors slide shut, the floor display ticks over, and the doors open on the next step. It checks the current step's fields first, so you cannot leave a required one empty.",
+    mini: `<div class="y-stepper__panel" style="padding:.5rem .6rem;gap:.6rem;box-shadow:3px 3px 0 var(--y-ink)"><div class="y-stepper__display" style="font-size:1rem">▲ 2</div>${[1, 2, 3].map((n) => `<span class="y-stepper__num" style="width:28px;height:28px;font-size:.75rem${n === 1 ? ";background:var(--y-lime)" : n === 2 ? ";background:#ffb020;box-shadow:0 0 12px 2px rgba(255,176,32,.8)" : ""}">${n}</span>`).join("")}</div>`,
+    groups: [
+      { label: "Checkout", hint: "Next checks the email field · press a floor to jump back", layout: "block", html: `
+<form data-stepper data-linear style="margin:0 auto" onsubmit="return false">
+  <section data-step="You">
+    <div class="y-field"><label class="y-label" for="st-email">Email</label><input class="y-input" id="st-email" type="email" required placeholder="you@yeet.ui"></div>
+  </section>
+  <section data-step="Address">
+    <div class="y-field"><label class="y-label" for="st-city">City</label><input class="y-input" id="st-city" placeholder="Lisbon"></div>
+  </section>
+  <section data-step="Pay">
+    <p style="margin:0">Total: <b>$48.00</b>. Card on file ending 4242 (it's a demo).</p>
+  </section>
+  <div class="y-stepper__foot">
+    <button type="button" class="y-btn y-btn--sm y-btn--ghost" data-step-prev>← Back</button>
+    <button type="button" class="y-btn y-btn--sm" data-step-next data-finish="Place order ✦">Next →</button>
+  </div>
+</form>` },
+    ],
+    extraCode: [{ lang: "js", label: "events", src: `
+const s = yeet.stepper(document.querySelector("[data-stepper]"));
+s.el.addEventListener("stepper:change", (e) => console.log(e.detail)); // { index, label }
+s.el.addEventListener("stepper:finish", () => submitOrder());
+s.go(2);  s.next();  s.prev();  s.index;` }],
+    api: [
+      ["[data-stepper]", "attribute", "Wrapper (a <form> works great). The floor panel is built for you."],
+      ["[data-step=\"Label\"]", "attribute", "One per step, in order. The label shows on its floor button."],
+      ["[data-step-prev] / [data-step-next]", "attribute", "Back / next buttons. Next becomes the finish button on the last step."],
+      ["data-finish", "attribute", "On the next button: its label on the last step (default \"Finish ✦\")."],
+      ["data-linear", "attribute", "Floors you haven't reached yet are disabled."],
+      ["Validation", "attribute", "Moving forward runs native validation (required, type, pattern…) on the current step."],
+      ["stepper:change / stepper:finish", "event", "{ index, label } · finish fires on the last Next."],
+      ["yeet.stepper(el)", "js", "Returns { go, next, prev, index }."],
+    ],
+  },
+  {
+    id: "alert", name: "Alert", emoji: "🚧", category: "Feedback", color: "orange",
+    desc: "Inline messages that stay on the page until dealt with. Info, success, warning in caution tape, and error in stamped capitals. The ✕ tears it off. Use role=\"alert\" only for the urgent ones so screen readers don't get shouted at.",
+    mini: `<div class="y-alert y-alert--warning" style="width:220px;padding:1.1rem .7rem;gap:.5rem;box-shadow:4px 4px 0 var(--y-ink)"><span class="y-alert__icon" style="width:28px;height:28px;font-size:.9rem">🚧</span><div class="y-alert__body"><b style="font-size:.85rem">Wet floor</b></div></div>`,
+    groups: [
+      { label: "Tones", layout: "block", hint: "✕ tears it off", html: `
+<div style="display:grid;gap:.8rem;max-width:560px">
+  <div class="y-alert" role="status"><span class="y-alert__icon" aria-hidden="true">💡</span><div class="y-alert__body"><b>New: keyboard shortcuts</b><p>Press ? anywhere to see them all.</p></div><button class="y-alert__x" aria-label="Dismiss">✕</button></div>
+  <div class="y-alert y-alert--success" role="status"><span class="y-alert__icon" aria-hidden="true">✅</span><div class="y-alert__body"><b>Saved</b><p>Your changes are live.</p></div><button class="y-alert__x" aria-label="Dismiss">✕</button></div>
+  <div class="y-alert y-alert--warning" role="alert"><span class="y-alert__icon" aria-hidden="true">🚧</span><div class="y-alert__body"><b>Maintenance tonight</b><p>Uploads pause from 2 to 3 am UTC.</p></div><button class="y-alert__x" aria-label="Dismiss">✕</button></div>
+  <div class="y-alert y-alert--error" role="alert"><span class="y-alert__icon" aria-hidden="true">🚨</span><div class="y-alert__body"><b>Payment failed</b><p>The card was declined. Try another one.</p></div><button class="y-alert__x" aria-label="Dismiss">✕</button></div>
+</div>` },
+      { label: "From JS", hint: "they land in the box below and tear off after 6s", layout: "block", html: `
+<div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem">
+  <button class="y-btn y-btn--sm" data-alert-demo="success|Copied|The link is on your clipboard." data-into="#alertSpot">Success</button>
+  <button class="y-btn y-btn--sm y-btn--ink" data-alert-demo="warning|Low storage|You have 200 MB left." data-into="#alertSpot">Warning</button>
+  <button class="y-btn y-btn--sm y-btn--pink" data-alert-demo="error|Nope|That file is too big." data-into="#alertSpot">Error</button>
+</div>
+<div id="alertSpot" style="display:grid;gap:.8rem;max-width:560px;min-height:20px"></div>` },
+    ],
+    extraCode: [{ lang: "js", label: "from JS", src: `
+yeet.alert({ tone: "warning", title: "Low storage", text: "You have 200 MB left.", into: "#alerts", timeout: 6000 });
+yeet.dismissAlert(el);     // tear one off
+el.addEventListener("alert:close", () => {});` }],
+    api: [
+      [".y-alert", "class", "Icon + .y-alert__body (b + p) + optional .y-alert__x close button."],
+      [".y-alert--success / --warning / --error", "class", "Tones. Default is info."],
+      ["role=\"status\" / role=\"alert\"", "attribute", "status for info/success (polite); alert only for urgent warnings and errors."],
+      ["alert:close", "event", "Fires when it is torn off."],
+      ["yeet.alert({ tone, title, text, into, timeout, dismissible })", "js", "Builds one, drops it in, returns the element."],
+    ],
+  },
+  {
+    id: "skeleton", name: "Skeleton", emoji: "🎨", category: "Feedback", color: "mint",
+    desc: "Placeholders that look like wet paint while content loads, with a shine sliding across. Wrap the ghost and the real content together, set aria-busy, and call done() when the data lands so the real thing fades in.",
+    mini: `<div style="display:grid;gap:.4rem;width:180px;padding:.7rem;background:var(--y-white);border:var(--y-border);border-radius:14px;box-shadow:4px 4px 0 var(--y-ink)"><span class="y-skel" style="height:56px;border-radius:10px"></span><span class="y-skel" style="height:10px"></span><span class="y-skel" style="height:10px;width:60%"></span></div>`,
+    groups: [
+      { label: "Wet paint", hint: "press the button to finish loading", layout: "block", html: `
+<div style="display:grid;gap:1rem;max-width:360px">
+  <div class="y-skelwrap y-card" id="skelCard" data-skeleton aria-busy="true" style="padding:1rem">
+    <div class="y-skelwrap__ghost">
+      <div style="display:flex;gap:.8rem;align-items:center;margin-bottom:.8rem"><span class="y-skel y-skel--circle"></span><span style="flex:1"><span class="y-skel y-skel--title"></span><span class="y-skel__sign">wet paint</span></span></div>
+      <span class="y-skel y-skel--img"></span>
+      <span class="y-skel y-skel--text"></span><span class="y-skel y-skel--text"></span>
+    </div>
+    <div class="y-skelwrap__real">
+      <div style="display:flex;gap:.8rem;align-items:center;margin-bottom:.8rem"><span style="display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:2.5px solid var(--y-ink);background:var(--y-pink);font-size:1.6rem">🐸</span><b style="font-family:var(--y-font-display);font-size:1.2rem">Froggy Studio</b></div>
+      <div style="height:140px;border-radius:14px;border:2.5px solid var(--y-ink);background:linear-gradient(135deg,var(--y-lime),var(--y-mint));display:grid;place-items:center;font-size:3rem">🪷</div>
+      <p style="margin:.8rem 0 0">Tiny pond, big ideas. New drop every Friday.</p>
+    </div>
+  </div>
+  <button class="y-btn y-btn--sm" data-skeleton-toggle="#skelCard" style="justify-self:start">Finish loading</button>
+</div>` },
+      { label: "Blueprint", html: `
+<div style="display:grid;gap:.5rem;width:280px;padding:1rem;background:#2f4fd8;border:var(--y-border);border-radius:16px" aria-hidden="true">
+  <span class="y-skel y-skel--blueprint y-skel--title"></span>
+  <span class="y-skel y-skel--blueprint y-skel--text"></span>
+  <span class="y-skel y-skel--blueprint y-skel--text"></span>
+  <span class="y-skel y-skel--blueprint y-skel--btn"></span>
+</div>` },
+    ],
+    extraCode: [{ lang: "js", label: "from JS", src: `
+const s = yeet.skeleton(document.querySelector("[data-skeleton]"));
+const data = await fetch("/api/profile").then((r) => r.json());
+render(data);
+s.done();        // ghost out, real content fades in
+s.loading();     // back to wet paint` }],
+    api: [
+      [".y-skel", "class", "A placeholder block. 1em tall by default, full width."],
+      [".y-skel--text / --title / --circle / --img / --btn", "class", "Common shapes."],
+      [".y-skel--blueprint", "class", "Blue grid version for dark or blue surfaces."],
+      [".y-skel__sign", "class", "A little \"wet paint\" sign."],
+      [".y-skelwrap[aria-busy]", "class", "Holds .y-skelwrap__ghost and .y-skelwrap__real; aria-busy picks which one shows."],
+      ["[data-skeleton]", "attribute", "Lets yeet.skeleton animate the swap."],
+      ["yeet.skeleton(el)", "js", "Returns { done, loading, busy }."],
+    ],
+  },
+  {
+    id: "pagination", name: "Pagination", emoji: "🎟️", category: "Navigation", color: "pink",
+    desc: "A deli counter for your pages. The red display shows the number being served, pages are tickets, and the current one is the red stub. On small screens it shrinks to Prev, 3 / 12, Next. Use buttons, or pass a URL pattern for real links.",
+    mini: `<div class="y-pages" style="gap:.5rem"><div class="y-pages__led" style="padding:.25rem .5rem"><b style="font-size:1.1rem">03</b></div>${[2, 3, 4].map((n) => `<span class="y-pages__ticket" style="min-width:34px;height:36px;font-size:.8rem${n === 3 ? ";background:#ff4d3d;color:#fff" : ""}">${n}</span>`).join("")}</div>`,
+    groups: [
+      { label: "Ticket counter", hint: "12 pages · try Next a few times", html: `
+<nav data-pagination data-total="12" data-page="3" aria-label="Search results pages"></nav>` },
+      { label: "Short list", html: `
+<nav data-pagination data-total="4" data-page="1" aria-label="Gallery pages"></nav>` },
+    ],
+    extraCode: [{ lang: "html", label: "real links", src: `
+<nav data-pagination data-total="20" data-page="5" data-href="/blog?page={n}" aria-label="Blog pages"></nav>` }, { lang: "js", label: "events", src: `
+const p = yeet.pagination(document.querySelector("[data-pagination]"));
+p.el.addEventListener("pagination:change", (e) => load(e.detail.page));
+p.go(7);  p.page;  p.total = 30;` }],
+    api: [
+      ["[data-pagination]", "attribute", "Put it on a <nav> with an aria-label. Everything inside is built for you."],
+      ["data-total / data-page", "attribute", "Number of pages and the current page (1-based)."],
+      ["data-siblings", "attribute", "Pages shown either side of the current one (default 1)."],
+      ["data-href", "attribute", "URL pattern with {n}: renders links instead of buttons."],
+      ["aria-current=\"page\"", "attribute", "Set on the current ticket automatically."],
+      ["pagination:change", "event", "{ page } (button mode)."],
+      ["yeet.pagination(el, opts)", "js", "Returns { go, page, total }."],
+    ],
+  },
+  {
+    id: "file-upload", name: "File Upload", emoji: "📬", category: "Forms", tile: "tall", color: "blue",
+    desc: "Drop files in the mailbox. The lid opens as you drag over, each letter slides into the slot and the flag pops up. Files that are the wrong type or too big come back stamped \"returned to sender\". The real file input stays in your form.",
+    mini: `<div class="y-drop__box" style="padding:.8rem;gap:.7rem;width:200px;box-shadow:4px 4px 0 var(--y-ink)"><span class="y-drop__mailbox" style="transform:scale(.75);margin:-8px"><span class="y-drop__lid"></span><span class="y-drop__slot"></span><span class="y-drop__flag is-up"></span><span class="y-drop__post"></span></span><span class="y-drop__text"><b style="font-size:.85rem">Drop it in</b></span></div>`,
+    groups: [
+      { label: "Mailbox", hint: "drag files on, or click · images and PDFs up to 5 MB · uploads are simulated", layout: "block", html: `
+<div data-dropzone data-accept="image/*,.pdf" data-max-size="5MB" data-multiple data-simulate data-title="Drop your files in the mailbox">
+  <input type="file" name="attachments">
+</div>` },
+    ],
+    extraCode: [{ lang: "js", label: "real uploads", src: `
+yeet.dropzone(document.querySelector("[data-dropzone]"), {
+  upload: (file, progress) => new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.upload.onprogress = (e) => progress(e.loaded / e.total);
+    xhr.onload = () => (xhr.status < 300 ? resolve() : reject(new Error("server said no")));
+    xhr.onerror = () => reject(new Error("network"));
+    xhr.open("POST", "/upload");
+    const body = new FormData(); body.append("file", file); xhr.send(body);
+  }),
+});` }],
+    api: [
+      ["[data-dropzone]", "attribute", "Wrapper around a normal <input type=\"file\">, which keeps the accepted files for your form."],
+      ["data-accept", "attribute", "Comma list: image/*, .pdf, application/zip…"],
+      ["data-max-size / data-max-files", "attribute", "Size per file (\"5MB\", \"800KB\") and how many files in total."],
+      ["data-multiple", "attribute", "Allow more than one file."],
+      ["data-simulate", "attribute", "Fake progress bars for demos."],
+      ["data-title", "attribute", "Headline inside the drop area."],
+      ["Keyboard", "attribute", "The file input is focusable: Enter / Space opens the picker. Each file has a Remove button."],
+      ["dropzone:change", "event", "{ files } — the accepted File objects."],
+      ["yeet.dropzone(el, { upload })", "js", "upload(file, progress) returns a promise. Returns { add, clear, files }."],
+    ],
+  },
+  {
+    id: "data-table", name: "Data Table", emoji: "📒", category: "Display", tile: "wide", color: "yellow",
+    desc: "A ledger for your rows. Click a heading to sort (the arrow gets stamped in red), search to filter, and tick rows to select them. It starts from a plain <table>, scrolls sideways on small screens and keeps the header stuck while you scroll.",
+    mini: `<div style="width:220px;border:var(--y-border);border-radius:12px;overflow:hidden;box-shadow:4px 4px 0 var(--y-ink);background:var(--y-white);font:600 .65rem/1 var(--y-font-mono)"><div style="display:flex;justify-content:space-between;padding:.45rem .6rem;background:var(--y-yellow);border-bottom:2px solid var(--y-ink)"><span>ORDER</span><span style="color:#d1132a">TOTAL ▼</span></div>${[["#1042", "$128"], ["#1039", "$96"], ["#1044", "$54"]].map(([a, b], i) => `<div style="display:flex;justify-content:space-between;padding:.45rem .6rem;border-bottom:1.5px solid #c9dcef${i === 1 ? ";background:rgba(198,255,61,.45)" : ""}"><span>${a}</span><span>${b}</span></div>`).join("")}</div>`,
+    groups: [
+      { label: "Orders", hint: "sort by any heading · search · tick rows", layout: "block", html: `
+<div data-table data-search data-select data-label="Orders">
+  <table>
+    <thead><tr><th>Order</th><th>Customer</th><th>Status</th><th data-type="number">Items</th><th data-type="number">Total</th><th data-sort="false">Note</th></tr></thead>
+    <tbody>
+      <tr><td>#1042</td><td>Mo Okafor</td><td><span class="y-tag" style="--c:var(--y-lime)">paid</span></td><td>3</td><td>$128.00</td><td>gift wrap 🎁</td></tr>
+      <tr><td>#1043</td><td>Ana Lima</td><td><span class="y-tag" style="--c:var(--y-yellow)">pending</span></td><td>1</td><td>$24.50</td><td>—</td></tr>
+      <tr><td>#1039</td><td>Kenji Sato</td><td><span class="y-tag" style="--c:var(--y-lime)">paid</span></td><td>2</td><td>$96.00</td><td>leave at door</td></tr>
+      <tr><td>#1044</td><td>Priya Nair</td><td><span class="y-tag" style="--c:var(--y-blue);color:#fff">shipped</span></td><td>4</td><td>$54.20</td><td>—</td></tr>
+      <tr><td>#1040</td><td>Lou Martin</td><td><span class="y-tag" style="--c:#ff8a8a">refunded</span></td><td>1</td><td>$18.00</td><td>wrong size</td></tr>
+      <tr><td>#1045</td><td>Zoe Park</td><td><span class="y-tag" style="--c:var(--y-yellow)">pending</span></td><td>6</td><td>$212.75</td><td>rush 🚀</td></tr>
+      <tr><td>#1041</td><td>Sam Reyes</td><td><span class="y-tag" style="--c:var(--y-blue);color:#fff">shipped</span></td><td>2</td><td>$61.40</td><td>—</td></tr>
+    </tbody>
+  </table>
+</div>` },
+    ],
+    extraCode: [{ lang: "js", label: "events", src: `
+const t = yeet.table(document.querySelector("[data-table]"));
+t.el.addEventListener("table:select", (e) => console.log(e.detail.rows.length));
+t.el.addEventListener("table:sort", (e) => console.log(e.detail)); // { column, dir }
+t.selected;   // <tr> elements` }],
+    api: [
+      ["[data-table]", "attribute", "Wrapper around a plain <table> with <thead> and <tbody>."],
+      ["data-search", "attribute", "Adds a search box that filters rows by their text."],
+      ["data-select", "attribute", "Adds row checkboxes and a select-all box (only affects visible rows)."],
+      ["data-label", "attribute", "Name for the scroll region and search box."],
+      ["<th data-type=\"number\">", "attribute", "Sort as numbers and right-align. Detected automatically when every cell is a number."],
+      ["<th data-sort=\"false\">", "attribute", "Column can't be sorted."],
+      ["<td data-value>", "attribute", "Sort by this instead of the cell text (dates, sizes…)."],
+      ["Sorting", "attribute", "Click cycles ascending → descending → original order, with aria-sort set on the header."],
+      ["table:sort / table:select", "event", "{ column, dir } · { rows }."],
+      ["yeet.table(el)", "js", "Returns { rows, selected }."],
+    ],
+  },
+  {
     id: "date-picker", name: "Date Picker", emoji: "📅", category: "Forms", color: "pink",
     desc: "Click the field and a bouncy month pops out. Pick one date or a range with a live hover preview, jump with presets, block past days or weekends, and drive it all from the keyboard. Works with plain forms through a hidden ISO value.",
     mini: `<div class="y-dp__cal" style="padding:.5rem;width:190px;box-shadow:4px 4px 0 var(--y-ink)"><div class="y-dp__head" style="margin:0 0 .3rem"><b class="y-dp__title" style="font-size:.85rem">December</b><span>📅</span></div><div class="y-dp__grid">${Array.from({ length: 14 }, (_, i) => `<span class="y-dp__day" ${i === 9 ? 'aria-selected="true"' : ""} style="font-size:.65rem">${i + 7}</span>`).join("")}</div></div>`,

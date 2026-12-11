@@ -12,6 +12,8 @@ import { pos, receiptHTML, bag, productHTML } from "./pos.js";
 import { kbd, kbdTest } from "./kbd.js";
 import { calendar } from "./calendar.js";
 import { pdfViewer } from "./pdf.js";
+import { vending } from "./vending.js";
+import { coreInit, arcade, menu, popover, otp, stepper, createAlert, dismissAlert, skeleton, pagination, dropzone, table } from "./core.js";
 import { kitInit, burst, toggleFx, datepicker, dialog, confirmDialog, field, message, thread, prompt, dock, tabbar } from "./kit.js";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -815,6 +817,8 @@ function init(root = document) {
   $$("[data-kbd-test]", root).forEach(kbdTest);
   $$("[data-cal]", root).forEach((el) => calendar(el));
   $$(".y-pdf, [data-pdf]", root).forEach((el) => pdfViewer(el));
+  $$("[data-vending]", root).forEach((el) => vending(el));
+  coreInit(root);
   kitInit(root);
   // <button data-pos-add="#pos" data-name="Hoodie" data-price="48"> / <button data-pos-checkout="#pos">
   $$("[data-pos-add]", root).forEach((b) => b.addEventListener("click", () => {
@@ -935,5 +939,5 @@ function init(root = document) {
     }));
 }
 
-export const yeet = { init, toast, openModal, closeModal, magnetic, tilt, nav, filebox, folderHTML, folderItemsHTML, markSlots, sound, widgets, aclock, zoned, formatNum, weatherIcons, recorder, blueprint, pos, receiptHTML, bag, productHTML, kbd, kbdTest, calendar, pdf: pdfViewer, burst, toggleFx, datepicker, dialog, confirm: confirmDialog, field, message, thread, prompt, dock, tabbar, search: createSearch };
+export const yeet = { init, toast, openModal, closeModal, magnetic, tilt, nav, filebox, folderHTML, folderItemsHTML, markSlots, sound, widgets, aclock, zoned, formatNum, weatherIcons, recorder, blueprint, pos, receiptHTML, bag, productHTML, kbd, kbdTest, calendar, pdf: pdfViewer, vending, arcade, menu, popover, otp, stepper, alert: createAlert, dismissAlert, skeleton, pagination, dropzone, table, burst, toggleFx, datepicker, dialog, confirm: confirmDialog, field, message, thread, prompt, dock, tabbar, search: createSearch };
 window.yeet = yeet;

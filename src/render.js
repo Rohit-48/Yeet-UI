@@ -42,7 +42,7 @@ export function docSection(c, i) {
             <small>${c.groups.length} ${c.groups.length === 1 ? "example" : "examples"} · ${c.api.length} props</small>
           </div>
           <h2 class="doc__title">${c.emoji} ${c.name}</h2>
-          <p class="doc__desc">${c.desc}</p>
+          <p class="doc__desc">${esc(c.desc)}</p>
         </div>
       </header>
       <div class="stage">
@@ -120,7 +120,8 @@ export function docReveal(sec) {
   const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: "top 80%", once: true } });
   tl.from($(".doc__num", sec), { yPercent: 60, rotate: -12, opacity: 0, duration: 0.8, ease: "back.out(2)" })
     .from($(".doc__head > div:last-child", sec).children, { x: -40, opacity: 0, stagger: 0.08, duration: 0.6, ease: "power4.out" }, "-=0.6")
-    .from($(".stage", sec), { y: 70, rotate: 1.2, opacity: 0, duration: 0.9, ease: "back.out(1.3)", clearProps: "transform" }, "-=0.4")
+    // no tilt on narrow screens: on tall stages a 1.2° rotation swings the corners ~60px sideways and causes page-level horizontal scroll
+    .from($(".stage", sec), { y: 70, rotate: matchMedia("(max-width: 720px)").matches ? 0 : 1.2, opacity: 0, duration: 0.9, ease: "back.out(1.3)", clearProps: "transform" }, "-=0.4")
     .from($$(".vgroup", sec), { x: 30, opacity: 0, stagger: 0.08, duration: 0.5, ease: "power3.out", clearProps: "all" }, "-=0.5");
   const rows = $$(".api tbody tr", sec);
   if (rows.length) gsap.from([$(".api h3", sec), ...rows], { y: 18, opacity: 0, stagger: 0.05, duration: 0.45, ease: "power3.out", clearProps: "all", scrollTrigger: { trigger: $(".api", sec), start: "top 88%", once: true } });
